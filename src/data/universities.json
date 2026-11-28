@@ -135,6 +135,27 @@
         "abbreviation": "GRIFFITH",
         "original_city": "Brisbane",
         "english_city": "Brisbane"
+      },
+      "University of Technology Sydney": {
+        "original_name": "University of Technology Sydney",
+        "english_name": "University of Technology Sydney",
+        "abbreviation": "UTS",
+        "original_city": "Sydney",
+        "english_city": "Sydney"
+      },
+      "Monash University": {
+        "original_name": "Monash University",
+        "english_name": "Monash University",
+        "abbreviation": "Monash",
+        "original_city": "Melbourne",
+        "english_city": "Melbourne"
+      },
+      "Deakin University": {
+        "original_name": "Deakin University",
+        "english_name": "Deakin University",
+        "abbreviation": "Deakin",
+        "original_city": "Melbourne",
+        "english_city": "Melbourne"
       }
     },
     "Belgium": {
@@ -475,6 +496,20 @@
         "abbreviation": "York",
         "original_city": "Toronto",
         "english_city": "Toronto"
+      },
+      "Queen's University": {
+        "original_name": "Queen's University",
+        "english_name": "Queen's University",
+        "abbreviation": "Queen's",
+        "original_city": "Kingston",
+        "english_city": "Kingston"
+      },
+      "Western University": {
+        "original_name": "Western University",
+        "english_name": "Western University",
+        "abbreviation": "Western",
+        "original_city": "London",
+        "english_city": "London"
       }
     },
     "Chile": {
@@ -723,6 +758,13 @@
         "abbreviation": "UC Syddanmark",
         "original_city": "Kolding",
         "english_city": "Kolding"
+      },
+      "Copenhagen Business School": {
+        "original_name": "Copenhagen Business School",
+        "english_name": "Copenhagen Business School",
+        "abbreviation": "CBS",
+        "original_city": "København",
+        "english_city": "Copenhagen"
       }
     },
     "Ecuador": {
@@ -1672,6 +1714,69 @@
         "abbreviation": "NEOMA",
         "original_city": "Rouen",
         "english_city": "Rouen"
+      },
+      "Grenoble École de Management": {
+        "original_name": "Grenoble École de Management",
+        "english_name": "Grenoble Ecole de Management",
+        "abbreviation": "GEM",
+        "original_city": "Grenoble",
+        "english_city": "Grenoble"
+      },
+      "KEDGE Business School": {
+        "original_name": "KEDGE Business School",
+        "english_name": "KEDGE Business School",
+        "abbreviation": "KEDGE",
+        "original_city": "Marseille",
+        "english_city": "Marseille"
+      },
+      "Sciences Po": {
+        "original_name": "Sciences Po",
+        "english_name": "Sciences Po",
+        "abbreviation": "Sciences Po",
+        "original_city": "Paris",
+        "english_city": "Paris"
+      },
+      "ESCP Business School": {
+        "original_name": "ESCP Business School",
+        "english_name": "ESCP Business School",
+        "abbreviation": "ESCP",
+        "original_city": "Paris",
+        "english_city": "Paris"
+      },
+      "EDHEC Business School": {
+        "original_name": "EDHEC Business School",
+        "english_name": "EDHEC Business School",
+        "abbreviation": "EDHEC",
+        "original_city": "Lille",
+        "english_city": "Lille"
+      },
+      "Sciences Po Bordeaux": {
+        "original_name": "Sciences Po Bordeaux",
+        "english_name": "Bordeaux Institute of Political Studies",
+        "abbreviation": "Sciences Po Bordeaux",
+        "original_city": "Bordeaux",
+        "english_city": "Bordeaux"
+      },
+      "Sciences Po Grenoble": {
+        "original_name": "Sciences Po Grenoble",
+        "english_name": "Grenoble Institute of Political Studies",
+        "abbreviation": "Sciences Po Grenoble",
+        "original_city": "Grenoble",
+        "english_city": "Grenoble"
+      },
+      "Audencia": {
+        "original_name": "Audencia",
+        "english_name": "Audencia Business School",
+        "abbreviation": "Audencia",
+        "original_city": "Nantes",
+        "english_city": "Nantes"
+      },
+      "HEC Paris": {
+        "original_name": "HEC Paris",
+        "english_name": "HEC Paris",
+        "abbreviation": "HEC",
+        "original_city": "Jouy-en-Josas",
+        "english_city": "Jouy-en-Josas"
       }
     },
     "Faroe Islands": {
@@ -1804,6 +1909,27 @@
         "abbreviation": "PolyU",
         "original_city": "Hong Kong",
         "english_city": "Hong Kong"
+      },
+      "Hong Kong Baptist University": {
+        "original_name": "Hong Kong Baptist University",
+        "english_name": "Hong Kong Baptist University",
+        "abbreviation": "HKBU",
+        "original_city": "Hong Kong",
+        "english_city": "Hong Kong"
+      },
+      "The Hong Kong University of Science and Technology": {
+        "original_name": "The Hong Kong University of Science and Technology",
+        "english_name": "The Hong Kong University of Science and Technology",
+        "abbreviation": "HKUST",
+        "original_city": "Hong Kong",
+        "english_city": "Hong Kong"
+      },
+      "City University of Hong Kong": {
+        "original_name": "City University of Hong Kong",
+        "english_name": "City University of Hong Kong",
+        "abbreviation": "CityU",
+        "original_city": "Hong Kong",
+        "english_city": "Hong Kong"
       }
     },
     "India": {
@@ -1915,6 +2041,13 @@
         "abbreviation": "NUI Maynooth",
         "original_city": "Maynooth",
         "english_city": "Maynooth"
+      },
+      "University of Limerick": {
+        "original_name": "University of Limerick",
+        "english_name": "University of Limerick",
+        "abbreviation": "UL",
+        "original_city": "Limerick",
+        "english_city": "Limerick"
       }
     },
     "Iceland": {
@@ -1964,6 +2097,13 @@
         "clean_spellings": [
           "Reykjavik"
         ]
+      },
+      "Háskólinn á Hólum": {
+        "original_name": "Háskólinn á Hólum",
+        "english_name": "Hólar University",
+        "abbreviation": "Hólar",
+        "original_city": "Hólar",
+        "english_city": "Hólar"
       }
     },
     "Italy": {
@@ -2341,6 +2481,27 @@
         "abbreviation": "IULM",
         "original_city": "Milano",
         "english_city": "Milan"
+      },
+      "Libera Università Internazionale degli Studi Sociali Guido Carli": {
+        "original_name": "Libera Università Internazionale degli Studi Sociali Guido Carli",
+        "english_name": "LUISS Guido Carli University",
+        "abbreviation": "LUISS",
+        "original_city": "Roma",
+        "english_city": "Rome"
+      },
+      "Università Commerciale Luigi Bocconi": {
+        "original_name": "Università Commerciale Luigi Bocconi",
+        "english_name": "Bocconi University",
+        "abbreviation": "Bocconi",
+        "original_city": "Milano",
+        "english_city": "Milan"
+      },
+      "Università Carlo Cattaneo - LIUC": {
+        "original_name": "Università Carlo Cattaneo - LIUC",
+        "english_name": "LIUC - Carlo Cattaneo University",
+        "abbreviation": "LIUC",
+        "original_city": "Castellanza",
+        "english_city": "Castellanza"
       }
     },
     "Japan": {
@@ -2441,6 +2602,20 @@
         "abbreviation": "University of Toyama",
         "original_city": "Toyama",
         "english_city": "Toyama"
+      },
+      "Kansai Gaidai University": {
+        "original_name": "Kansai Gaidai University",
+        "english_name": "Kansai Gaidai University",
+        "abbreviation": "Kansai Gaidai",
+        "original_city": "Hirakata",
+        "english_city": "Hirakata"
+      },
+      "Keio University": {
+        "original_name": "Keio University",
+        "english_name": "Keio University",
+        "abbreviation": "Keio",
+        "original_city": "Tokyo",
+        "english_city": "Tokyo"
       }
     },
     "Kazakhstan": {
@@ -2531,6 +2706,20 @@
         "abbreviation": "XAUAT",
         "original_city": "Xi'an",
         "english_city": "Xi'an"
+      },
+      "Peking University": {
+        "original_name": "Peking University",
+        "english_name": "Peking University",
+        "abbreviation": "PKU",
+        "original_city": "Beijing",
+        "english_city": "Beijing"
+      },
+      "Xi'an Jiaotong-Liverpool University": {
+        "original_name": "Xi'an Jiaotong-Liverpool University",
+        "english_name": "Xi'an Jiaotong-Liverpool University",
+        "abbreviation": "XJTLU",
+        "original_city": "Suzhou",
+        "english_city": "Suzhou"
       }
     },
     "Croatia": {
@@ -2697,6 +2886,13 @@
         "abbreviation": "UiTM",
         "original_city": "Shah Alam",
         "english_city": "Shah Alam"
+      },
+      "Universiti Sains Malaysia": {
+        "original_name": "Universiti Sains Malaysia",
+        "english_name": "Universiti Sains Malaysia",
+        "abbreviation": "USM",
+        "original_city": "Pulau Pinang",
+        "english_city": "Penang"
       }
     },
     "Mali": {
@@ -2903,6 +3099,20 @@
         "abbreviation": "Rotterdam University of Applied Sciences",
         "original_city": "Rotterdam",
         "english_city": "Rotterdam"
+      },
+      "Vrije Universiteit Amsterdam": {
+        "original_name": "Vrije Universiteit Amsterdam",
+        "english_name": "Vrije Universiteit Amsterdam",
+        "abbreviation": "VU",
+        "original_city": "Amsterdam",
+        "english_city": "Amsterdam"
+      },
+      "Tilburg University": {
+        "original_name": "Tilburg University",
+        "english_name": "Tilburg University",
+        "abbreviation": "TiU",
+        "original_city": "Tilburg",
+        "english_city": "Tilburg"
       }
     },
     "Nepal": {
@@ -2942,6 +3152,20 @@
         "abbreviation": "Ara Institute of Canterbury",
         "original_city": "Christchurch",
         "english_city": "Christchurch"
+      },
+      "The University of Waikato": {
+        "original_name": "The University of Waikato",
+        "english_name": "The University of Waikato",
+        "abbreviation": "Waikato",
+        "original_city": "Hamilton",
+        "english_city": "Hamilton"
+      },
+      "Auckland University of Technology": {
+        "original_name": "Auckland University of Technology",
+        "english_name": "Auckland University of Technology",
+        "abbreviation": "AUT",
+        "original_city": "Auckland",
+        "english_city": "Auckland"
       }
     },
     "Nicaragua": {
@@ -3297,6 +3521,27 @@
         "abbreviation": "ULisboa",
         "original_city": "Lisboa",
         "english_city": "Lisbon"
+      },
+      "Universidade Católica Portuguesa": {
+        "original_name": "Universidade Católica Portuguesa",
+        "english_name": "Catholic University of Portugal",
+        "abbreviation": "UCP",
+        "original_city": "Lisboa",
+        "english_city": "Lisbon"
+      },
+      "ISCTE - Instituto Universitário de Lisboa": {
+        "original_name": "ISCTE - Instituto Universitário de Lisboa",
+        "english_name": "ISCTE - University Institute of Lisbon",
+        "abbreviation": "ISCTE",
+        "original_city": "Lisboa",
+        "english_city": "Lisbon"
+      },
+      "Instituto Politécnico de Santarém": {
+        "original_name": "Instituto Politécnico de Santarém",
+        "english_name": "Polytechnic Institute of Santarém",
+        "abbreviation": "IPSantarém",
+        "original_city": "Santarém",
+        "english_city": "Santarém"
       }
     },
     "Romania": {
@@ -3435,6 +3680,13 @@
         "original_name": "Nanyang Technological University",
         "english_name": "Nanyang Technological University",
         "abbreviation": "NTU",
+        "original_city": "Singapore",
+        "english_city": "Singapore"
+      },
+      "Singapore Management University": {
+        "original_name": "Singapore Management University",
+        "english_name": "Singapore Management University",
+        "abbreviation": "SMU",
         "original_city": "Singapore",
         "english_city": "Singapore"
       }
@@ -3834,6 +4086,13 @@
         "abbreviation": "CMV",
         "original_city": "Bilbao",
         "english_city": "Bilbao"
+      },
+      "ESADE": {
+        "original_name": "ESADE",
+        "english_name": "ESADE Business School",
+        "abbreviation": "ESADE",
+        "original_city": "Barcelona",
+        "english_city": "Barcelona"
       }
     },
     "United Kingdom": {
@@ -4081,6 +4340,41 @@
         "abbreviation": "CSM",
         "original_city": "London",
         "english_city": "London"
+      },
+      "Kingston University": {
+        "original_name": "Kingston University",
+        "english_name": "Kingston University",
+        "abbreviation": "KU",
+        "original_city": "London",
+        "english_city": "London"
+      },
+      "Liverpool John Moores University": {
+        "original_name": "Liverpool John Moores University",
+        "english_name": "Liverpool John Moores University",
+        "abbreviation": "LJMU",
+        "original_city": "Liverpool",
+        "english_city": "Liverpool"
+      },
+      "University of Hertfordshire": {
+        "original_name": "University of Hertfordshire",
+        "english_name": "University of Hertfordshire",
+        "abbreviation": "UH",
+        "original_city": "Hatfield",
+        "english_city": "Hatfield"
+      },
+      "Aberystwyth University": {
+        "original_name": "Aberystwyth University",
+        "english_name": "Aberystwyth University",
+        "abbreviation": "AU",
+        "original_city": "Aberystwyth",
+        "english_city": "Aberystwyth"
+      },
+      "York St John University": {
+        "original_name": "York St John University",
+        "english_name": "York St John University",
+        "abbreviation": "YSJ",
+        "original_city": "York",
+        "english_city": "York"
       }
     },
     "Switzerland": {
@@ -4200,6 +4494,13 @@
         "original_name": "Pädagogische Hochschule des Kantons St. Gallen",
         "english_name": "University of Teacher Education St. Gallen",
         "abbreviation": "PHSG",
+        "original_city": "St. Gallen",
+        "english_city": "St. Gallen"
+      },
+      "Universität St. Gallen": {
+        "original_name": "Universität St. Gallen",
+        "english_name": "University of St. Gallen",
+        "abbreviation": "HSG",
         "original_city": "St. Gallen",
         "english_city": "St. Gallen"
       }
@@ -4405,6 +4706,13 @@
         "abbreviation": "LNU",
         "original_city": "Växjö",
         "english_city": "Vaxjo"
+      },
+      "Gymnastik- och idrottshögskolan": {
+        "original_name": "Gymnastik- och idrottshögskolan",
+        "english_name": "The Swedish School of Sport and Health Sciences",
+        "abbreviation": "GIH",
+        "original_city": "Stockholm",
+        "english_city": "Stockholm"
       }
     },
     "South Africa": {
@@ -4435,6 +4743,13 @@
         "abbreviation": "NM-AIST",
         "original_city": "Arusha",
         "english_city": "Arusha"
+      },
+      "Universiteit Stellenbosch": {
+        "original_name": "Universiteit Stellenbosch",
+        "english_name": "Stellenbosch University",
+        "abbreviation": "SU",
+        "original_city": "Stellenbosch",
+        "english_city": "Stellenbosch"
       }
     },
     "South Korea": {
@@ -4514,6 +4829,20 @@
         "abbreviation": "AU",
         "original_city": "Suwon",
         "english_city": "Suwon"
+      },
+      "Korea University": {
+        "original_name": "Korea University",
+        "english_name": "Korea University",
+        "abbreviation": "KU",
+        "original_city": "Seoul",
+        "english_city": "Seoul"
+      },
+      "Yonsei University": {
+        "original_name": "Yonsei University",
+        "english_name": "Yonsei University",
+        "abbreviation": "Yonsei",
+        "original_city": "Seoul",
+        "english_city": "Seoul"
       }
     },
     "Taiwan": {
@@ -4537,6 +4866,13 @@
         "abbreviation": "CGU",
         "original_city": "Taoyuan City",
         "english_city": "Taoyuan City"
+      },
+      "National Chengchi University": {
+        "original_name": "National Chengchi University",
+        "english_name": "National Chengchi University",
+        "abbreviation": "NCCU",
+        "original_city": "Taipei",
+        "english_city": "Taipei"
       }
     },
     "Tanzania": {
@@ -4583,6 +4919,13 @@
         "abbreviation": "BUU",
         "original_city": "Chonburi",
         "english_city": "Chonburi"
+      },
+      "Thammasat University": {
+        "original_name": "Thammasat University",
+        "english_name": "Thammasat University",
+        "abbreviation": "TU",
+        "original_city": "Bangkok",
+        "english_city": "Bangkok"
       }
     },
     "Czech Republic": {
@@ -4683,6 +5026,13 @@
         "abbreviation": "VSEM",
         "original_city": "Prague",
         "english_city": "Prague"
+      },
+      "Vysoká škola ekonomická v Praze": {
+        "original_name": "Vysoká škola ekonomická v Praze",
+        "english_name": "Prague University of Economics and Business",
+        "abbreviation": "VŠE",
+        "original_city": "Praha",
+        "english_city": "Prague"
       }
     },
     "Turkey": {
@@ -4726,6 +5076,13 @@
         "english_name": "Boğaziçi University",
         "abbreviation": "Bogazici",
         "original_city": "Istanbul",
+        "english_city": "Istanbul"
+      },
+      "Koç Üniversitesi": {
+        "original_name": "Koç Üniversitesi",
+        "english_name": "Koç University",
+        "abbreviation": "KU",
+        "original_city": "İstanbul",
         "english_city": "Istanbul"
       }
     },
@@ -5436,6 +5793,13 @@
         "abbreviation": "Jade HS",
         "original_city": "Wilhelmshaven",
         "english_city": "Wilhelmshaven"
+      },
+      "International School of Management": {
+        "original_name": "International School of Management",
+        "english_name": "International School of Management",
+        "abbreviation": "ISM",
+        "original_city": "Dortmund",
+        "english_city": "Dortmund"
       }
     },
     "USA": {
@@ -5655,6 +6019,41 @@
         "abbreviation": "UMN",
         "original_city": "Minneapolis",
         "english_city": "Minneapolis"
+      },
+      "Boston University": {
+        "original_name": "Boston University",
+        "english_name": "Boston University",
+        "abbreviation": "BU",
+        "original_city": "Boston",
+        "english_city": "Boston"
+      },
+      "San Diego State University": {
+        "original_name": "San Diego State University",
+        "english_name": "San Diego State University",
+        "abbreviation": "SDSU",
+        "original_city": "San Diego",
+        "english_city": "San Diego"
+      },
+      "Pace University": {
+        "original_name": "Pace University",
+        "english_name": "Pace University",
+        "abbreviation": "Pace",
+        "original_city": "New York",
+        "english_city": "New York"
+      },
+      "American University": {
+        "original_name": "American University",
+        "english_name": "American University",
+        "abbreviation": "AU",
+        "original_city": "Washington, D.C.",
+        "english_city": "Washington, D.C."
+      },
+      "Augustana University": {
+        "original_name": "Augustana University",
+        "english_name": "Augustana University",
+        "abbreviation": "Augustana",
+        "original_city": "Sioux Falls",
+        "english_city": "Sioux Falls"
       }
     },
     "Uganda": {
@@ -5729,6 +6128,20 @@
         "abbreviation": "SZTE",
         "original_city": "Szeged",
         "english_city": "Szeged"
+      },
+      "Budapesti Corvinus Egyetem": {
+        "original_name": "Budapesti Corvinus Egyetem",
+        "english_name": "Corvinus University of Budapest",
+        "abbreviation": "Corvinus",
+        "original_city": "Budapest",
+        "english_city": "Budapest"
+      },
+      "Pázmány Péter Katolikus Egyetem": {
+        "original_name": "Pázmány Péter Katolikus Egyetem",
+        "english_name": "Pázmány Péter Catholic University",
+        "abbreviation": "PPKE",
+        "original_city": "Budapest",
+        "english_city": "Budapest"
       }
     },
     "Vietnam": {
@@ -5738,6 +6151,13 @@
         "abbreviation": "NUCE",
         "original_city": "Hanoi",
         "english_city": "Hanoi"
+      },
+      "RMIT University Vietnam": {
+        "original_name": "RMIT University Vietnam",
+        "english_name": "RMIT University Vietnam",
+        "abbreviation": "RMIT Vietnam",
+        "original_city": "Ho Chi Minh City",
+        "english_city": "Ho Chi Minh City"
       }
     },
     "Austria": {
@@ -5894,6 +6314,13 @@
         "abbreviation": "FH Upper Austria",
         "original_city": "Wels",
         "english_city": "Wels"
+      },
+      "Wirtschaftsuniversität Wien": {
+        "original_name": "Wirtschaftsuniversität Wien",
+        "english_name": "Vienna University of Economics and Business",
+        "abbreviation": "WU",
+        "original_city": "Wien",
+        "english_city": "Vienna"
       }
     }
   }
