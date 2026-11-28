@@ -73,9 +73,17 @@
       "country": "Austria",
       "university": "Universität Graz"
     },
+    "AT|Universität Innsbruck": {
+      "country": "Austria",
+      "university": "Leopold-Franzens Universität Innsbruck"
+    },
     "AT|Universität Wien": {
       "country": "Austria",
       "university": "Universität Wien"
+    },
+    "AT|Wirtschaftsuniversität Wien": {
+      "country": "Austria",
+      "university": "Wirtschaftsuniversität Wien"
     },
     "AU|Bond University": {
       "country": "Australia",
@@ -84,6 +92,10 @@
     "AU|Curtin University": {
       "country": "Australia",
       "university": "Curtin University"
+    },
+    "AU|Deakin University": {
+      "country": "Australia",
+      "university": "Deakin University"
     },
     "AU|Flinders University": {
       "country": "Australia",
@@ -101,9 +113,17 @@
       "country": "Australia",
       "university": "Macquarie University"
     },
+    "AU|Monash University": {
+      "country": "Australia",
+      "university": "Monash University"
+    },
     "AU|Queensland University of Technology": {
       "country": "Australia",
       "university": "Queensland University of Technology"
+    },
+    "AU|Royal Melbourne Institute of Technology (RMIT University)": {
+      "country": "Australia",
+      "university": "Royal Melbourne Institute of Technology"
     },
     "AU|The University of Queensland": {
       "country": "Australia",
@@ -136,6 +156,10 @@
     "AU|University of Tasmania": {
       "country": "Australia",
       "university": "University of Tasmania"
+    },
+    "AU|University of Technology, Sydney": {
+      "country": "Australia",
+      "university": "University of Technology Sydney"
     },
     "AU|University of the Sunshine Coast": {
       "country": "Australia",
@@ -245,6 +269,10 @@
       "country": "Canada",
       "university": "Memorial University of Newfoundland"
     },
+    "CA|Queen's University": {
+      "country": "Canada",
+      "university": "Queen's University"
+    },
     "CA|The University of British Columbia": {
       "country": "Canada",
       "university": "The University of British Columbia"
@@ -276,6 +304,10 @@
     "CA|University of Waterloo": {
       "country": "Canada",
       "university": "University of Waterloo"
+    },
+    "CA|Western University": {
+      "country": "Canada",
+      "university": "Western University"
     },
     "CA|York University": {
       "country": "Canada",
@@ -317,6 +349,10 @@
       "country": "Switzerland",
       "university": "Universität Bern"
     },
+    "CH|Universität St. Gallen": {
+      "country": "Switzerland",
+      "university": "Universität St. Gallen"
+    },
     "CH|Universität Zürich": {
       "country": "Switzerland",
       "university": "Universität Zürich"
@@ -353,6 +389,10 @@
       "country": "China",
       "university": "Fudan University Shanghai"
     },
+    "CN|Peking University": {
+      "country": "China",
+      "university": "Peking University"
+    },
     "CN|Shanghai Jiao Tong University": {
       "country": "China",
       "university": "Shanghai Jiao Tong University"
@@ -364,6 +404,10 @@
     "CN|University of Nottingham Ningbo": {
       "country": "China",
       "university": "University of Nottingham Ningbo"
+    },
+    "CN|Xi'an Jiaotong-Liverpool University": {
+      "country": "China",
+      "university": "Xi'an Jiaotong-Liverpool University"
     },
     "CO|Universidad del Rosario - Colegio Mayor de Nuestra Señora del Rosario": {
       "country": "Colombia",
@@ -408,6 +452,10 @@
     "CZ|Vysoká Skola chemicko-technologická v Praze": {
       "country": "Czech Republic",
       "university": "Vysoká Skola chemicko-technologická v Praze"
+    },
+    "CZ|Vysoká škola ekonomická v Praze": {
+      "country": "Czech Republic",
+      "university": "Vysoká škola ekonomická v Praze"
     },
     "CZ|Vysoké ucení technické v Brnì": {
       "country": "Czech Republic",
@@ -549,6 +597,10 @@
       "country": "Germany",
       "university": "Humboldt-Universität zu Berlin"
     },
+    "DE|International School of Management (ISM)": {
+      "country": "Germany",
+      "university": "International School of Management"
+    },
     "DE|Jade Hochschule": {
       "country": "Germany",
       "university": "Jade Hochschule"
@@ -673,6 +725,10 @@
       "country": "Germany",
       "university": "Universität Hamburg"
     },
+    "DE|Universität Heidelberg": {
+      "country": "Germany",
+      "university": "Ruprecht-Karls-Universität Heidelberg"
+    },
     "DE|Universität Konstanz": {
       "country": "Germany",
       "university": "Universität Konstanz"
@@ -704,6 +760,10 @@
     "DK|Arkitektskolen Aarhus": {
       "country": "Denmark",
       "university": "Arkitektskolen Aarhus"
+    },
+    "DK|Copenhagen Business School - Handelshøjskolen": {
+      "country": "Denmark",
+      "university": "Copenhagen Business School"
     },
     "DK|Danmarks Medie- og Journalisthøjskole": {
       "country": "Denmark",
@@ -757,6 +817,10 @@
       "country": "Denmark",
       "university": "Professionshøjskolen UC Syddanmark"
     },
+    "DK|Professionshøjskolen VIA University College": {
+      "country": "Denmark",
+      "university": "VIA University College"
+    },
     "DK|Roskilde Universitet": {
       "country": "Denmark",
       "university": "Roskilde Universitet"
@@ -808,6 +872,10 @@
     "ES|ELISAVA Escola Superior de Disseny": {
       "country": "Spain",
       "university": "ELISAVA Escola Superior de Disseny"
+    },
+    "ES|Escuela Superior de Administracion y Direccion de Empresas": {
+      "country": "Spain",
+      "university": "ESADE"
     },
     "ES|Mondragon Unibertsitatea": {
       "country": "Spain",
@@ -908,6 +976,10 @@
     "ES|Universidad Politécnica de Madrid": {
       "country": "Spain",
       "university": "Universidad Politécnica de Madrid"
+    },
+    "ES|Universidad Politécnica de Valencia": {
+      "country": "Spain",
+      "university": "Universitat Politècnica de València"
     },
     "ES|Universidad Pontificia Comillas": {
       "country": "Spain",
@@ -1021,6 +1093,10 @@
       "country": "Finland",
       "university": "Åbo Akademi"
     },
+    "FI|Aalto-yliopisto / Aalto-universitetet": {
+      "country": "Finland",
+      "university": "Aalto-yliopisto"
+    },
     "FO|Frodskaparsetur Føroya": {
       "country": "Faroe Islands",
       "university": "Frodskaparsetur Føroya"
@@ -1089,6 +1165,30 @@
       "country": "France",
       "university": "École Supérieure d´art du Nord-Pas de Calais/Dunkerque-Tourcoing"
     },
+    "FR|Ecole Supérieure de Commerce de Nantes Atlantique": {
+      "country": "France",
+      "university": "Audencia"
+    },
+    "FR|EDHEC Business School": {
+      "country": "France",
+      "university": "EDHEC Business School"
+    },
+    "FR|ESCP Europe": {
+      "country": "France",
+      "university": "ESCP Business School"
+    },
+    "FR|Euromed Management": {
+      "country": "France",
+      "university": "KEDGE Business School"
+    },
+    "FR|Grenoble École de Management": {
+      "country": "France",
+      "university": "Grenoble École de Management"
+    },
+    "FR|Groupe Hautes Etudes Commerciales": {
+      "country": "France",
+      "university": "HEC Paris"
+    },
     "FR|INSA Institut National des Sciences Appliquées de Lyon": {
       "country": "France",
       "university": "INSA Institut National des Sciences Appliquées de Lyon"
@@ -1100,6 +1200,14 @@
     "FR|Institut d'études politiques d'Aix-en-Provence": {
       "country": "France",
       "university": "Institut d'études politiques d'Aix-en-Provence"
+    },
+    "FR|Institut d'Etudes Politiques de Bordeaux": {
+      "country": "France",
+      "university": "Sciences Po Bordeaux"
+    },
+    "FR|Institut d'études politiques de Grenoble": {
+      "country": "France",
+      "university": "Sciences Po Grenoble"
     },
     "FR|Institut d'Etudes Politiques de Lille": {
       "country": "France",
@@ -1116,6 +1224,10 @@
     "FR|Institut d'études politiques de Lyon": {
       "country": "France",
       "university": "Institut d'études politiques de Lyon"
+    },
+    "FR|Institut d'études politiques de Paris - 'Sciences Po'": {
+      "country": "France",
+      "university": "Sciences Po"
     },
     "FR|Institut Eurecom, Ecole d'Ingenieurs & Centre de Recherche": {
       "country": "France",
@@ -1261,6 +1373,10 @@
       "country": "France",
       "university": "Université Toulouse - Jean Jaurès"
     },
+    "GB|Aberystwyth University": {
+      "country": "United Kingdom",
+      "university": "Aberystwyth University"
+    },
     "GB|Aston University": {
       "country": "United Kingdom",
       "university": "Aston University"
@@ -1289,9 +1405,17 @@
       "country": "United Kingdom",
       "university": "King's College London"
     },
+    "GB|Kingston University": {
+      "country": "United Kingdom",
+      "university": "Kingston University"
+    },
     "GB|Leeds Beckett University": {
       "country": "United Kingdom",
       "university": "Leeds Beckett University"
+    },
+    "GB|Liverpool John Moores University": {
+      "country": "United Kingdom",
+      "university": "Liverpool John Moores University"
     },
     "GB|London Metropolitan University": {
       "country": "United Kingdom",
@@ -1309,6 +1433,7 @@
       "country": "United Kingdom",
       "university": "Queen Mary, University of London"
     },
+    "GB|The Norwegian Study Centre": null,
     "GB|The University of Edinburgh": {
       "country": "United Kingdom",
       "university": "The University of Edinburgh"
@@ -1316,6 +1441,10 @@
     "GB|University College London": {
       "country": "United Kingdom",
       "university": "University College London"
+    },
+    "GB|University of Aberdeen": {
+      "country": "United Kingdom",
+      "university": "The University of Aberdeen"
     },
     "GB|University of Birmingham": {
       "country": "United Kingdom",
@@ -1336,6 +1465,10 @@
     "GB|University of Glasgow": {
       "country": "United Kingdom",
       "university": "University of Glasgow"
+    },
+    "GB|University of Hertfordshire": {
+      "country": "United Kingdom",
+      "university": "University of Hertfordshire"
     },
     "GB|University of Leeds": {
       "country": "United Kingdom",
@@ -1368,6 +1501,10 @@
     "GB|University of York": {
       "country": "United Kingdom",
       "university": "University of York"
+    },
+    "GB|York St John University": {
+      "country": "United Kingdom",
+      "university": "York St John University"
     },
     "GH|University of Education": {
       "country": "Ghana",
@@ -1405,6 +1542,18 @@
       "country": "Greece",
       "university": "University of the Aegean"
     },
+    "HK|City University of Hong Kong": {
+      "country": "Hong Kong",
+      "university": "City University of Hong Kong"
+    },
+    "HK|Hong Kong Baptist University": {
+      "country": "Hong Kong",
+      "university": "Hong Kong Baptist University"
+    },
+    "HK|Hong Kong University of Science and Technology": {
+      "country": "Hong Kong",
+      "university": "The Hong Kong University of Science and Technology"
+    },
     "HK|The Hong Kong Polytechnic University": {
       "country": "Hong Kong",
       "university": "The Hong Kong Polytechnic University"
@@ -1416,6 +1565,10 @@
     "HR|Sveucilište u Zagrebu": {
       "country": "Croatia",
       "university": "Sveučilište u Zagrebu"
+    },
+    "HU|Budapesti Corvinus Egyetem": {
+      "country": "Hungary",
+      "university": "Budapesti Corvinus Egyetem"
     },
     "HU|Budapesti Muszaki és Gazdaságtudományi Egyetem": {
       "country": "Hungary",
@@ -1437,6 +1590,10 @@
       "country": "Hungary",
       "university": "Óbudai Egyetem"
     },
+    "HU|Pázmány Péter Katolikus Egyetem": {
+      "country": "Hungary",
+      "university": "Pázmány Péter Katolikus Egyetem"
+    },
     "ID|Institut Teknologi Sepuluh Nopember Surabaja": {
       "country": "Indonesia",
       "university": "Institut Teknologi Sepuluh Nopember Surabaja"
@@ -1453,9 +1610,17 @@
       "country": "Ireland",
       "university": "National University of Ireland, Maynooth"
     },
+    "IE|Ollscoil Luimnigh": {
+      "country": "Ireland",
+      "university": "University of Limerick"
+    },
     "IE|Technological University Dublin": {
       "country": "Ireland",
       "university": "Technological University Dublin"
+    },
+    "IE|University College Dublin - National University of Ireland, Dublin": {
+      "country": "Ireland",
+      "university": "University College Dublin"
     },
     "IN|Christ": {
       "country": "India",
@@ -1485,6 +1650,10 @@
       "country": "Iceland",
       "university": "Háskólinn í Reykjavík"
     },
+    "IS|Hólaskóli - Háskólinn á Hólum": {
+      "country": "Iceland",
+      "university": "Háskólinn á Hólum"
+    },
     "IS|Listaháskóli Íslands": {
       "country": "Iceland",
       "university": "Listaháskóli Íslands"
@@ -1509,6 +1678,10 @@
       "country": "Italy",
       "university": "Libera Università di Bolzano"
     },
+    "IT|Libera Università Internazionale degli Studi Sociali 'Guido Carli'": {
+      "country": "Italy",
+      "university": "Libera Università Internazionale degli Studi Sociali Guido Carli"
+    },
     "IT|Politecnico di Milano": {
       "country": "Italy",
       "university": "Politecnico di Milano"
@@ -1521,9 +1694,17 @@
       "country": "Italy",
       "university": "Università Ca' Foscari di Venezia"
     },
+    "IT|Università Carlo Cattaneo - LIUC": {
+      "country": "Italy",
+      "university": "Università Carlo Cattaneo - LIUC"
+    },
     "IT|Università Cattolica del Sacro Cuore, Milano": {
       "country": "Italy",
       "university": "Università Cattolica del Sacro Cuore, Milano"
+    },
+    "IT|Università Commerciale 'Luigi Bocconi'": {
+      "country": "Italy",
+      "university": "Università Commerciale Luigi Bocconi"
     },
     "IT|Università degli Studi 'Federico II' di Napoli": {
       "country": "Italy",
@@ -1633,10 +1814,15 @@
       "country": "Italy",
       "university": "Università del Salento"
     },
+    "IT|Università di Bologna": {
+      "country": "Italy",
+      "university": "Università degli Studi di Bologna"
+    },
     "IT|Università Europea di Roma": {
       "country": "Italy",
       "university": "Università Europea di Roma"
     },
+    "JO|Qasid Arabic Institute": null,
     "JP|Chiba Daigaku": {
       "country": "Japan",
       "university": "Chiba Daigaku"
@@ -1648,6 +1834,14 @@
     "JP|Ehime Daigaku": {
       "country": "Japan",
       "university": "Ehime Daigaku"
+    },
+    "JP|Kansai Gaidai University": {
+      "country": "Japan",
+      "university": "Kansai Gaidai University"
+    },
+    "JP|Keio University": {
+      "country": "Japan",
+      "university": "Keio University"
     },
     "JP|Kwansei Gakuin University": {
       "country": "Japan",
@@ -1713,6 +1907,10 @@
       "country": "South Korea",
       "university": "Korea Advanced Institute of Science and Technology"
     },
+    "KR|Korea University": {
+      "country": "South Korea",
+      "university": "Korea University"
+    },
     "KR|Pohang University of Science and Technology": {
       "country": "South Korea",
       "university": "Pohang University of Science and Technology"
@@ -1732,6 +1930,10 @@
     "KR|Sungkyunkwan University": {
       "country": "South Korea",
       "university": "Sungkyunkwan University"
+    },
+    "KR|Yonsei University": {
+      "country": "South Korea",
+      "university": "Yonsei University"
     },
     "LI|Fachhochshule Liechtenstein": {
       "country": "Liechtenstein",
@@ -1761,6 +1963,7 @@
       "country": "Latvia",
       "university": "Rīgas Tehniskā universitāte"
     },
+    "MG|Lovasoa Cross-Cultural Competence Centre": null,
     "MW|Kamuzu University of Health Sciences": {
       "country": "Malawi",
       "university": "Kamuzu University of Health Sciences"
@@ -1773,6 +1976,12 @@
       "country": "Mexico",
       "university": "Instituto Tecnológico y de Estudios Superiores de Monterrey"
     },
+    "MY|Universiti Sains Malaysia": {
+      "country": "Malaysia",
+      "university": "Universiti Sains Malaysia"
+    },
+    "NA|NamIntern": null,
+    "NA|Tsumeb Teacher's Resource Centre": null,
     "NA|University of Namibia": {
       "country": "Namibia",
       "university": "University of Namibia"
@@ -1833,6 +2042,10 @@
       "country": "Netherlands",
       "university": "Technische Universiteit Eindhoven"
     },
+    "NL|Tilburg University": {
+      "country": "Netherlands",
+      "university": "Tilburg University"
+    },
     "NL|Universiteit Leiden": {
       "country": "Netherlands",
       "university": "Universiteit Leiden"
@@ -1853,6 +2066,10 @@
       "country": "Netherlands",
       "university": "Universiteit van Amsterdam"
     },
+    "NL|Vrije Universiteit Amsterdam": {
+      "country": "Netherlands",
+      "university": "Vrije Universiteit Amsterdam"
+    },
     "NL|Wageningen University & Research": {
       "country": "Netherlands",
       "university": "Wageningen University & Research"
@@ -1861,9 +2078,17 @@
       "country": "Nepal",
       "university": "Kathmandu University"
     },
+    "NZ|Auckland University of Technology": {
+      "country": "New Zealand",
+      "university": "Auckland University of Technology"
+    },
     "NZ|The University of Auckland": {
       "country": "New Zealand",
       "university": "The University of Auckland"
+    },
+    "NZ|The University of Waikato": {
+      "country": "New Zealand",
+      "university": "The University of Waikato"
     },
     "NZ|University of Otago": {
       "country": "New Zealand",
@@ -1921,13 +2146,25 @@
       "country": "Portugal",
       "university": "Escola Superior Artística do Porto"
     },
+    "PT|Instituto Politécnico de Santarém": {
+      "country": "Portugal",
+      "university": "Instituto Politécnico de Santarém"
+    },
     "PT|Instituto Superior Tecnico": {
       "country": "Portugal",
       "university": "Instituto Superior Técnico"
     },
+    "PT|ISCTE - Instituto Universitário de Lisboa": {
+      "country": "Portugal",
+      "university": "ISCTE - Instituto Universitário de Lisboa"
+    },
     "PT|Universidade Autónoma de Lisboa Luís de Camões": {
       "country": "Portugal",
       "university": "Universidade Autónoma de Lisboa Luís de Camões"
+    },
+    "PT|Universidade Católica Portuguesa": {
+      "country": "Portugal",
+      "university": "Universidade Católica Portuguesa"
     },
     "PT|Universidade de Aveiro": {
       "country": "Portugal",
@@ -1980,6 +2217,10 @@
     "SE|Chalmers tekniska högskola": {
       "country": "Sweden",
       "university": "Chalmers Tekniska Högskola"
+    },
+    "SE|Gymnastik- och idrottshögskolan": {
+      "country": "Sweden",
+      "university": "Gymnastik- och idrottshögskolan"
     },
     "SE|Göteborgs universitet": {
       "country": "Sweden",
@@ -2065,6 +2306,10 @@
       "country": "Singapore",
       "university": "National University of Singapore"
     },
+    "SG|Singapore Management University": {
+      "country": "Singapore",
+      "university": "Singapore Management University"
+    },
     "SI|Univerza na Primorskem": {
       "country": "Slovenia",
       "university": "Univerza na Primorskem"
@@ -2093,6 +2338,11 @@
       "country": "Thailand",
       "university": "Burapha University"
     },
+    "TH|NMS Global Exchange Thailand": null,
+    "TH|Thammasat University": {
+      "country": "Thailand",
+      "university": "Thammasat University"
+    },
     "TR|Bogaziçi Üniversitesi": {
       "country": "Turkey",
       "university": "Boğaziçi Üniversitesi"
@@ -2100,6 +2350,10 @@
     "TR|Ihsan Dogramaci Bilkent Üniversitesi": {
       "country": "Turkey",
       "university": "İhsan Dogramaci Bilkent Üniversitesi"
+    },
+    "TR|Koç Üniversitesi": {
+      "country": "Turkey",
+      "university": "Koç Üniversitesi"
     },
     "TR|Yildiz Teknik Üniversitesi": {
       "country": "Turkey",
@@ -2109,6 +2363,10 @@
       "country": "Taiwan",
       "university": "Chang Gung University"
     },
+    "TW|National Chengchi University": {
+      "country": "Taiwan",
+      "university": "National Chengchi University"
+    },
     "TW|National Taiwan University of Science and Technology": {
       "country": "Taiwan",
       "university": "National Taiwan University of Science and Technology"
@@ -2117,6 +2375,8 @@
       "country": "Tanzania",
       "university": "Muhimbili University of Health and Allied Sciences"
     },
+    "TZ|Tanga International Competence Centre": null,
+    "TZ|Tanzania Volunteers": null,
     "TZ|University of Dar es Salaam": {
       "country": "Tanzania",
       "university": "University of Dar es Salaam"
@@ -2128,6 +2388,14 @@
     "US|Augsburg University": {
       "country": "USA",
       "university": "Augsburg University"
+    },
+    "US|Augustana University": {
+      "country": "USA",
+      "university": "Augustana University"
+    },
+    "US|Boston University": {
+      "country": "USA",
+      "university": "Boston University"
     },
     "US|California State University - San Marcos": {
       "country": "USA",
@@ -2153,6 +2421,10 @@
       "country": "USA",
       "university": "Hawaii Pacific University"
     },
+    "US|Massachusetts Institute of Technology (MIT)": {
+      "country": "USA",
+      "university": "Massachusetts Institute of Technology"
+    },
     "US|Michigan Technological University": {
       "country": "USA",
       "university": "Michigan Technological University"
@@ -2161,9 +2433,17 @@
       "country": "USA",
       "university": "Montana State University-Bozeman"
     },
+    "US|Pace University": {
+      "country": "USA",
+      "university": "Pace University"
+    },
     "US|Pacific Lutheran University": {
       "country": "USA",
       "university": "Pacific Lutheran University"
+    },
+    "US|San Diego State University": {
+      "country": "USA",
+      "university": "San Diego State University"
     },
     "US|Texas A&M University-College Station": {
       "country": "USA",
@@ -2172,6 +2452,10 @@
     "US|Texas Tech University": {
       "country": "USA",
       "university": "Texas Tech University"
+    },
+    "US|The American University, Washington D.C.": {
+      "country": "USA",
+      "university": "American University"
     },
     "US|The Ohio State University": {
       "country": "USA",
@@ -2236,6 +2520,15 @@
     "VN|National University of Civil Engineering": {
       "country": "Vietnam",
       "university": "National University of Civil Engineering"
+    },
+    "VN|RMIT International University": {
+      "country": "Vietnam",
+      "university": "RMIT University Vietnam"
+    },
+    "ZA|TygerBear Foundation": null,
+    "ZA|Universiteit Stellenbosch / University of Stellenbosch": {
+      "country": "South Africa",
+      "university": "Universiteit Stellenbosch"
     },
     "ZA|University of Cape Town": {
       "country": "South Africa",
