@@ -1,22 +1,34 @@
 <template>
 	<div>
-		<h1 class="page-title preserve-whitespace">{{ $t("homepage.welcome") }}</h1>
-		<p class="page-summary">
-			{{ $t("homepage.siteDescription") }}
-		</p>
+		<!-- Hero: what the site does + search straight into the exchanges -->
+		<section class="hero">
+			<h1 class="page-title hero-title">{{ $t("homepage.heroTitle") }}</h1>
+			<p class="hero-sub">
+				{{ stats
+					? $t("homepage.heroSub", { n: stats.exchanges.toLocaleString(locale) })
+					: $t("homepage.heroSubLoading") }}
+			</p>
 
-		<div class="box">
-			<v-row>
-				<v-col cols="12" md="6">
-					<v-btn class="btn btn-primary" @click="goToRoute('/utvekslinger')">{{ $t("actions.viewExchanges")
-					}}</v-btn>
-				</v-col>
-				<v-col cols="12" md="6">
-					<v-btn class="btn btn-third" @click="goToRoute('/profil?tab=exchange')">{{ $t("actions.createExchange")
-					}}</v-btn>
-				</v-col>
-			</v-row>
-		</div>
+			<form class="hero-search" role="search" @submit.prevent="search">
+				<v-icon class="hero-search-icon" aria-hidden="true">mdi-magnify</v-icon>
+				<input v-model="searchText" type="search" class="hero-search-input"
+					:placeholder="$t('homepage.searchPlaceholder')" :aria-label="$t('homepage.searchPlaceholder')" />
+				<button type="submit" class="hero-search-button">{{ $t("homepage.searchButton") }}</button>
+			</form>
+
+			<p v-if="popularCountries.length" class="hero-popular">
+				<span>{{ $t("homepage.popular") }}</span>
+				<router-link v-for="country in popularCountries" :key="country" class="filter-pill"
+					:to="{ name: 'Exchanges', query: { search: country } }">{{ country }}</router-link>
+			</p>
+
+			<p class="hero-share">
+				{{ $t("homepage.shareQuestion") }}
+				<router-link :to="{ path: '/profil', query: { tab: 'exchange' } }">
+					{{ $t("homepage.shareLink") }}
+				</router-link>
+			</p>
+		</section>
 
 		<!-- Key numbers -->
 		<ul v-if="stats" class="stats">
@@ -94,6 +106,7 @@ export default {
 		return {
 			countriesToHighlight: [],
 			stats: null,
+			searchText: "",
 			topCountries: [],
 			topStudyPrograms: [],
 			countriesInfo: countriesInformation,
@@ -105,6 +118,9 @@ export default {
 	computed: {
 		locale() {
 			return this.$i18n.locale === "en" ? "en-GB" : "nb-NO";
+		},
+		popularCountries() {
+			return this.topCountriesTranslated.slice(0, 4).map((c) => c.name);
 		},
 		statItems() {
 			return [
@@ -203,6 +219,10 @@ export default {
 			} catch (error) {
 				console.error("Error fetching values from database:", error);
 			}
+		},
+		search() {
+			const text = this.searchText.trim();
+			this.$router.push(text ? { name: "Exchanges", query: { search: text } } : { name: "Exchanges" });
 		},
 		goToRoute(route) {
 			this.$router.push(route);
@@ -353,5 +373,119 @@ export default {
 
 .stats-link:hover {
 	border-color: rgb(var(--v-theme-primary));
+}
+
+/* Hero */
+.hero {
+	max-width: 760px;
+	margin: 8px auto 28px;
+	text-align: center;
+}
+
+.hero-title {
+	margin: 0 0 8px;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.hero-sub {
+	margin: 0 0 20px;
+	color: var(--second-color);
+	font-size: 1.05rem;
+}
+
+.hero-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 6px 6px 16px;
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid var(--third-color, #dbe2ef);
+	box-shadow: 0 6px 24px rgba(17, 45, 78, 0.08);
+}
+
+.hero-search:focus-within {
+	border-color: rgb(var(--v-theme-primary));
+}
+
+.hero-search-icon {
+	color: #6b7280;
+}
+
+.hero-search-input {
+	flex: 1;
+	min-width: 0;
+	padding: 10px 4px;
+	border: none;
+	outline: none;
+	background: transparent;
+	font-size: 1rem;
+	color: var(--first-color);
+}
+
+.hero-search-button {
+	padding: 10px 22px;
+	border-radius: 999px;
+	border: none;
+	background: rgb(var(--v-theme-primary));
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.hero-search-button:hover {
+	background: var(--first-color);
+}
+
+.hero-search-button:focus-visible {
+	outline: 2px solid var(--first-color);
+	outline-offset: 2px;
+}
+
+.hero-popular {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	margin: 14px 0 0;
+	font-size: 0.875rem;
+	color: #4b5563;
+}
+
+.hero-share {
+	margin: 16px 0 0;
+	font-size: 0.95rem;
+	color: #4b5563;
+}
+
+.hero-share a {
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+	.hero {
+		margin-bottom: 20px;
+	}
+
+	.hero-title {
+		font-size: 1.6rem;
+	}
+
+	.hero-sub {
+		font-size: 0.95rem;
+		margin-bottom: 14px;
+	}
+
+	.hero-search {
+		padding-left: 12px;
+	}
+
+	.hero-search-button {
+		padding: 10px 16px;
+	}
 }
 </style>

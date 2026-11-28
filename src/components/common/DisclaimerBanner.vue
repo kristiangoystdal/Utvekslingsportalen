@@ -1,7 +1,8 @@
 <template>
 	<div v-if="visible" class="disclaimer-bar">
 		<v-icon class="disclaimer-icon" size="20">mdi-information-outline</v-icon>
-		<span class="disclaimer-text">{{ $t("homepage.disclaimer") }}</span>
+		<span class="disclaimer-text disclaimer-long">{{ $t("homepage.disclaimer") }}</span>
+		<span class="disclaimer-text disclaimer-short">{{ $t("homepage.disclaimerShort") }}</span>
 		<button class="disclaimer-close" :aria-label="$t('actions.close')" @click="dismiss">
 			<v-icon size="18">mdi-close</v-icon>
 		</button>
@@ -59,5 +60,24 @@ const dismiss = () => {
 
 .disclaimer-close:hover {
 	opacity: 1;
+}
+
+.disclaimer-short {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	.disclaimer-bar {
+		padding: 8px 12px;
+		font-size: 0.8rem;
+	}
+
+	.disclaimer-long {
+		display: none;
+	}
+
+	.disclaimer-short {
+		display: block;
+	}
 }
 </style>
