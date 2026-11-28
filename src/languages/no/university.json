@@ -1,0 +1,22 @@
+{
+  "backToExchanges": "Til utvekslinger",
+  "notFound": "Fant ikke dette universitetet.",
+  "portalHeading": "Delt i Utvekslingsportalen",
+  "portalExchanges": "utvekslinger",
+  "portalCourses": "fagbytter",
+  "noPortalData": "Ingen har delt fagbytter herfra ennå.",
+  "seeCourses": "Se fagbyttene",
+  "ctaTitle": "Har du vært her? Del fagbyttene dine",
+  "ctaText": "Fagbyttene dine hjelper neste student som vurderer {university}.",
+  "ctaButton": "Legg inn utveksling",
+  "dbhHeading": "Utvekslingsopphold {from}–{to}",
+  "dbhMeasure": "fra norske universiteter og høyskoler, telt per semester",
+  "perYear": "Per år",
+  "byInstitution": "Fra norske institusjoner",
+  "othersTooFew": "{n} andre institusjoner med for få til å vises",
+  "allTooFew": "{n} institusjoner med for få til å vises",
+  "noDbhData": "Vi har ikke tall fra DBH for dette universitetet.",
+  "dbhError": "Klarte ikke å laste tallene fra DBH.",
+  "dbhNote": "Tallene viser registrerte utvekslingsopphold, ikke antall studenter: en student som er ute et helt år, telles én gang per semester. De er ikke med i portalens egne tall.",
+  "seeAllStatistics": "Se statistikk for alle studiesteder"
+}

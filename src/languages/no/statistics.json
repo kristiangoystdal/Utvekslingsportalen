@@ -1,0 +1,20 @@
+{
+  "title": "Utvekslingsstatistikk",
+  "intro": "Hvor norske studenter drar på utveksling, basert på offentlige tall fra DBH. Tallene er adskilt fra fagbyttene studentene deler i portalen.",
+  "institutionFilter": "Norsk institusjon",
+  "allInstitutions": "Alle norske institusjoner",
+  "statStays": "utvekslingsopphold {range}",
+  "statCountries": "land",
+  "statUniversities": "studiesteder",
+  "perYear": "Utvekslingsopphold per år",
+  "topUniversities": "Mest populære studiesteder",
+  "topCountries": "Mest populære land",
+  "showMore": "Vis flere",
+  "noneToShow": "Ingen tall å vise.",
+  "loadError": "Klarte ikke å laste statistikken.",
+  "noteMeasure": "Tallene viser registrerte utvekslingsopphold, ikke antall studenter: en student som er ute et helt år, telles én gang per semester.",
+  "noteHidden": "DBH skjuler tall under 3. De vises som «for få til å vises» og er ikke med i topplistene.",
+  "noteSeparate": "Tallene er ikke med i portalens egne tall over utvekslinger.",
+  "moreInstitutions": "Flere",
+  "including": "inkl."
+}

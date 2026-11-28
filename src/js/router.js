@@ -11,6 +11,8 @@ const Admin = () => import('../components/admin/Admin.vue');
 const NotFound = () => import('../components/error/NotFound.vue');
 const Courses = () => import('../components/courses/Courses.vue');
 const Legal = () => import('../components/docs/Legal.vue');
+const University = () => import('../components/universities/University.vue');
+const Statistics = () => import('../components/statistics/Statistics.vue');
 const Experiences = () => import('../components/experiences/Experiences.vue');
 const CreateExperience = () => import('../components/experiences/CreateExperience.vue');
 const EditExperience = () => import('../components/experiences/CreateExperience.vue');
@@ -104,6 +106,16 @@ const routes = [
     path: '/kurs',
     name: 'Courses',
     component: Courses,
+  },
+  {
+    path: '/statistikk',
+    name: 'Statistics',
+    component: Statistics,
+  },
+  {
+    path: '/universitet/:country/:university',
+    name: 'University',
+    component: University,
   },
   {
     path: '/terms_and_conditions',

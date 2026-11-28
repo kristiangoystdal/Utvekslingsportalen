@@ -1,0 +1,22 @@
+{
+  "backToExchanges": "Back to exchanges",
+  "notFound": "We couldn't find this university.",
+  "portalHeading": "Shared on Utvekslingsportalen",
+  "portalExchanges": "exchanges",
+  "portalCourses": "course swaps",
+  "noPortalData": "Nobody has shared course swaps from here yet.",
+  "seeCourses": "See the course swaps",
+  "ctaTitle": "Have you been here? Share your course swaps",
+  "ctaText": "Your course swaps help the next student considering {university}.",
+  "ctaButton": "Add exchange",
+  "dbhHeading": "Exchange stays {from}–{to}",
+  "dbhMeasure": "from Norwegian universities and colleges, counted per semester",
+  "perYear": "Per year",
+  "byInstitution": "From Norwegian institutions",
+  "othersTooFew": "{n} other institutions with too few to show",
+  "allTooFew": "{n} institutions with too few to show",
+  "noDbhData": "We don't have DBH numbers for this university.",
+  "dbhError": "Couldn't load the DBH numbers.",
+  "dbhNote": "The numbers are registered exchange stays, not students: a student abroad for a full year is counted once per semester. They are not part of the portal's own numbers.",
+  "seeAllStatistics": "See statistics for all host institutions"
+}

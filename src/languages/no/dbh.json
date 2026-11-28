@@ -1,0 +1,10 @@
+{
+  "source": "Kilde",
+  "table": "Tabell {table}",
+  "fetched": "Hentet {date}",
+  "tooFew": "for få til å vises",
+  "tooFewLegend": "– = for få til å vises (under 3)",
+  "atLeast": "minst {n}",
+  "atLeastLegend": "+ = minst, noen tall er skjult",
+  "aboutTitle": "Om tallene"
+}
