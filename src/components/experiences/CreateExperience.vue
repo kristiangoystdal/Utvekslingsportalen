@@ -43,9 +43,11 @@
 					<ExperienceContentStep
 						:content="experience.content"
 						:tips="experience.tips"
+						:housing="experience.housing"
 						:submitted="submitted"
 						@update:content="experience.content = $event"
 						@update:tips="experience.tips = $event"
+						@update:housing="experience.housing = $event"
 					/>
 				</v-stepper-window-item>
 
@@ -79,9 +81,11 @@
 			<ExperienceContentStep
 				:content="experience.content"
 				:tips="experience.tips"
+				:housing="experience.housing"
 				:submitted="submitted"
 				@update:content="experience.content = $event"
 				@update:tips="experience.tips = $event"
+				@update:housing="experience.housing = $event"
 			/>
 		</div>
 
@@ -152,6 +156,11 @@ import { getExchangesData } from "../../js/exchangesCache";
 import { getCoursesForExchange } from "../../js/coursesCache";
 import { createExperience, updateExperience, getExperienceById } from "../../js/experiencesCache";
 import universitiesData from "../../data/universities.json";
+import countriesInformation from "../../data/countriesInformation.json";
+import { defaultCurrency, normalizeHousing, validateHousing } from "../../js/housing";
+
+const EMPTY_HOUSING = () => ({ rent: "", currency: "", type: "", foundVia: "" });
+const EXTRA_COUNTRY_CODES = { "Costa Rica": "CR", Palestine: "PS" };
 import { toast } from "vue3-toastify";
 
 import ExperienceBasicStep from "./steps/ExperienceBasicStep.vue";
@@ -196,6 +205,7 @@ export default {
 				cons: [""],
 				content: "",
 				tips: "",
+				housing: EMPTY_HOUSING(),
 			},
 		};
 	},
@@ -224,14 +234,18 @@ export default {
 		filteredPros() { return this.experience.pros.filter(p => p.trim()); },
 		filteredCons() { return this.experience.cons.filter(c => c.trim()); },
 
+		housingValid() {
+			return Object.keys(validateHousing(this.experience.housing)).length === 0;
+		},
+
 		canSubmit() {
-			return !!this.experience.title && !!this.experience.content && this.experience.ratings.overall > 0;
+			return !!this.experience.title && !!this.experience.content && this.experience.ratings.overall > 0 && this.housingValid;
 		},
 
 		nextDisabled() {
 			if (this.step === 1) return !this.experience.title;
 			if (this.step === 2) return !this.experience.ratings.overall;
-			if (this.step === 3) return !this.experience.content;
+			if (this.step === 3) return !this.experience.content || !this.housingValid;
 			return false;
 		},
 
@@ -254,6 +268,16 @@ export default {
 	},
 
 	watch: {
+		// Suggest the local currency once the country is known.
+		"experience.country": {
+			immediate: true,
+			handler(country) {
+				if (!country || this.experience.housing.currency) return;
+				const code = countriesInformation.countryCodes.en[country] || EXTRA_COUNTRY_CODES[country];
+				const currency = defaultCurrency(code);
+				if (currency) this.experience.housing = { ...this.experience.housing, currency };
+			},
+		},
 		propExperienceId: {
 			immediate: true,
 			async handler(id) { if (id) await this.loadExistingExperience(id); },
@@ -297,6 +321,7 @@ export default {
 				this.experience.semester = existing.semester || null;
 				this.experience.content = existing.content || "";
 				this.experience.tips = existing.tips || "";
+				this.experience.housing = { ...EMPTY_HOUSING(), ...(existing.housing || {}), rent: existing.housing?.rent ?? "" };
 				this.experience.ratings = { ...{ overall: 0, academic: 0, social: 0, housing: 0, costOfLiving: 0 }, ...existing.ratings };
 				this.experience.pros = existing.pros?.length ? [...existing.pros] : [""];
 				this.experience.cons = existing.cons?.length ? [...existing.cons] : [""];
@@ -364,6 +389,7 @@ export default {
 					pros: this.filteredPros,
 					cons: this.filteredCons,
 					tips: this.experience.tips.trim() || null,
+					housing: normalizeHousing(this.experience.housing),
 				};
 
 				if (this.editMode) {

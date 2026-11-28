@@ -46,17 +46,25 @@
 				<div class="review-sub-label mt-3 mb-1">{{ $t('experiences.tips') }}</div>
 				<p class="review-text">{{ experience.tips }}</p>
 			</template>
+
+			<template v-if="housingRows.length">
+				<div class="review-sub-label mt-3 mb-1">{{ $t('experiences.housingInfo.heading') }}</div>
+				<p class="review-text">{{ housingRows.map((r) => `${r.label}: ${r.value}`).join(" · ") }}</p>
+			</template>
 		</v-sheet>
 
 		<div v-if="!canSubmit" class="d-flex flex-column ga-1 text-error text-caption">
 			<span v-if="!experience.title">· {{ $t('experiences.titleRequired') }}</span>
 			<span v-if="!experience.ratings?.overall">· {{ $t('experiences.ratingRequired') }}</span>
 			<span v-if="!experience.content">· {{ $t('experiences.contentRequired') }}</span>
+			<span v-if="housingInvalid">· {{ $t('experiences.housingInfo.fixHousing') }}</span>
 		</div>
 	</div>
 </template>
 
 <script>
+import { housingFacts, normalizeHousing, validateHousing } from "../../../js/housing";
+
 export default {
 	props: {
 		experience: { type: Object, required: true },
@@ -67,6 +75,13 @@ export default {
 		return { ratingKeys: ["overall", "academic", "social", "housing", "costOfLiving"] };
 	},
 	computed: {
+		housingInvalid() {
+			return Object.keys(validateHousing(this.experience.housing || {})).length > 0;
+		},
+		housingRows() {
+			const locale = this.$i18n.locale === "en" ? "en-GB" : "nb-NO";
+			return housingFacts(normalizeHousing(this.experience.housing || {}), this.$t, locale);
+		},
 		hasRatings() {
 			return this.ratingKeys.some(k => (this.experience.ratings?.[k] || 0) > 0);
 		},

@@ -6,7 +6,7 @@
     </p>
     <p class="text-caption text-medium-emphasis updated-caption">
       <v-icon size="14" class="mr-1">mdi-clock-outline</v-icon>
-      {{ $t("legal.updatedDate") }} {{ new Date("2026-01-19T00:00:00").toLocaleDateString($i18n.locale === "en" ? "en-GB" : "nb-NO", { day: "numeric", month: "long", year: "numeric" }) }}
+      {{ $t("legal.updatedDate") }} {{ new Date("2026-11-28T00:00:00").toLocaleDateString($i18n.locale === "en" ? "en-GB" : "nb-NO", { day: "numeric", month: "long", year: "numeric" }) }}
     </p>
 
     <br />
