@@ -39,6 +39,11 @@
 							<span class="stat-label">{{ $t("university.portalCourses") }}</span>
 						</li>
 					</ul>
+					<p v-for="r in rents" :key="r.currency" class="rent-line">
+						<v-icon size="16" aria-hidden="true">mdi-home-outline</v-icon>
+						{{ $t("university.rentMedian", { amount: r.median.toLocaleString(locale), currency: r.currency }) }}
+						<span class="muted small">{{ $t("university.rentBasedOn", { n: r.count }) }}</span>
+					</p>
 					<p v-if="portalStats && portalStats.exchanges === 0" class="muted">
 						{{ $t("university.noPortalData") }}
 					</p>
@@ -124,6 +129,8 @@ import { loadDbhData, universityStats, institutionBreakdown } from "../../js/dbh
 import { getExchangesData } from "../../js/exchangesCache";
 import { getCoursesData } from "../../js/coursesCache";
 import { countPortalExchanges } from "../../js/portalUniversityStats";
+import { getExperiencesData } from "../../js/experiencesCache";
+import { rentSummary } from "../../js/housing";
 
 const EXTRA_COUNTRY_CODES = { "Costa Rica": "CR", Palestine: "PS" };
 
@@ -134,6 +141,7 @@ export default {
 	data() {
 		return {
 			portalStats: null,
+			rents: [],
 			dbhData: null,
 			dbhLoading: true,
 			dbhError: false,
@@ -243,6 +251,10 @@ export default {
 				});
 
 			try {
+				// Experiences are only needed for the rent summary; don't fail the page on them.
+				getExperiencesData()
+					.then((experiences) => { this.rents = rentSummary(experiences, this.country, this.university); })
+					.catch((error) => console.error("Could not load experiences:", error));
 				const [exchanges, courses] = await Promise.all([getExchangesData(), getCoursesData()]);
 				this.portalStats = countPortalExchanges(exchanges, courses, this.country, this.university);
 			} catch (error) {
@@ -342,6 +354,16 @@ export default {
 	gap: 12px;
 	margin: 0 0 12px;
 	padding: 0;
+}
+
+.rent-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 12px;
+	color: var(--first-color);
+	font-weight: 500;
 }
 
 .portal-grid {

@@ -24,11 +24,13 @@ Vi har **ikke tilgang til ditt Google-passord** eller private data fra Google-ko
 
 ### 2.2 Brukerinnsendt innhold
 
-Dersom du sender inn en utvekslingserfaring, kan vi lagre:
+Dersom du legger inn en utveksling eller skriver en erfaring, kan vi lagre:
 
 - Universitet, land, år/semester
-- Studieprogram og eventuell studieretning
-- Faginformasjon (emnekoder, emnenavn, studiepoeng, erstattede emner)
+- Hjemuniversitet, studieprogram og studieår
+- Faginformasjon (fagkoder, fagnavn, studiepoeng, erstattede fag)
+- Vurderinger, tekst, tips, fordeler og ulemper du skriver i en erfaring
+- Boliginformasjon hvis du velger å oppgi det: husleie, boligtype og hvordan du fant boligen. På universitetssidene vises husleie bare som median når minst tre har oppgitt den.
 - Kommentarer du selv velger å dele
 
 Ikke send inn sensitive personopplysninger eller unødvendig personlig informasjon.

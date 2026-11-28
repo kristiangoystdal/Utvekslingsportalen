@@ -24,11 +24,13 @@ We do **not** access your Google password or private Google account data.
 
 ### 2.2 User-submitted content
 
-If you submit an exchange experience, we may store:
+If you add an exchange or write an experience, we may store:
 
 - University, country, year/semester
-- Study program and specialization
+- Home university, study programme and year of study
 - Course information (course codes, names, ECTS, replaced courses)
+- Ratings, text, tips, pros and cons you write in an experience
+- Housing information if you choose to give it: rent, type of housing and how you found it. University pages only show rent as a median when at least three people have given it.
 - Comments you choose to provide
 
 Do **not** submit sensitive personal data or unnecessary personal information.

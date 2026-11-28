@@ -54,5 +54,35 @@
   "loginToVote": "Du må være logget inn for å stemme",
   "ratingAria": "{n} av 5 stjerner",
   "sharePromptTitle": "Vær blant de første som deler",
-  "sharePromptText": "Skriv om fag, bolig, sosialt liv og kostnader, så hjelper du neste student som vurderer samme sted."
+  "sharePromptText": "Skriv om fag, bolig, sosialt liv og kostnader, så hjelper du neste student som vurderer samme sted.",
+  "housingInfo": {
+    "title": "Bolig (valgfritt)",
+    "heading": "Bolig",
+    "intro": "Hjelp neste student med å vite hva bolig koster og hvordan man finner den. Alt her er valgfritt.",
+    "rent": "Husleie per måned",
+    "currency": "Valuta",
+    "type": "Boligtype",
+    "foundVia": "Hvordan fant du boligen?",
+    "rentLabel": "Husleie",
+    "rentValue": "{amount} {currency} per måned",
+    "foundViaLabel": "Fant boligen",
+    "rentInvalid": "Skriv et helt tall større enn 0.",
+    "currencyRequired": "Velg valuta.",
+    "invalid": "Ugyldig valg.",
+    "fixHousing": "Sjekk feltene under Bolig.",
+    "types": {
+      "studentHousing": "Studentbolig",
+      "privateApartment": "Privat leilighet",
+      "sharedFlat": "Kollektiv / delt leilighet",
+      "homestay": "Vertsfamilie",
+      "other": "Annet"
+    },
+    "found": {
+      "university": "Via universitetet",
+      "socialMedia": "Facebook-grupper eller sosiale medier",
+      "housingSite": "Boligside på nett",
+      "friends": "Venner eller tidligere studenter",
+      "other": "Annet"
+    }
+  }
 }

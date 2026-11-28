@@ -18,17 +18,22 @@
 			variant="outlined"
 			@update:model-value="$emit('update:tips', $event)"
 		/>
+		<ExperienceHousingFields :housing="housing" @update:housing="$emit('update:housing', $event)" />
 	</div>
 </template>
 
 <script>
+import ExperienceHousingFields from "./ExperienceHousingFields.vue";
+
 export default {
+	components: { ExperienceHousingFields },
 	props: {
+		housing: { type: Object, default: () => ({}) },
 		content: { type: String, default: "" },
 		tips: { type: String, default: "" },
 		submitted: { type: Boolean, default: false },
 	},
-	emits: ["update:content", "update:tips"],
+	emits: ["update:content", "update:tips", "update:housing"],
 };
 </script>
 

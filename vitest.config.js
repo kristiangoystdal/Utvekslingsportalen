@@ -8,6 +8,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./test/setup.js"],
+    // Vuetify imports its own CSS; let Vite handle it so components can be mounted.
+    server: { deps: { inline: ["vuetify"] } },
   },
   resolve: {
     alias: {

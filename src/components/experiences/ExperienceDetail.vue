@@ -96,6 +96,20 @@
 					</h3>
 					<p class="tips-text">{{ experience.tips }}</p>
 				</div>
+
+				<!-- Housing (optional) -->
+				<div v-if="housingRows.length" class="housing-box mb-4">
+					<h3 class="section-label mb-2">
+						<v-icon size="20" class="mr-1">mdi-home-outline</v-icon>
+						{{ $t("experiences.housingInfo.heading") }}
+					</h3>
+					<dl class="housing-facts">
+						<div v-for="row in housingRows" :key="row.key" class="housing-fact">
+							<dt>{{ row.label }}</dt>
+							<dd>{{ row.value }}</dd>
+						</div>
+					</dl>
+				</div>
 			</v-card-text>
 
 			<v-divider />
@@ -150,6 +164,7 @@
 </template>
 
 <script>
+import { housingFacts } from "../../js/housing";
 import MarkdownIt from "markdown-it";
 import DOMPurify from "dompurify";
 import { mapGetters } from "vuex";
@@ -195,6 +210,10 @@ export default {
 	},
 
 	computed: {
+		housingRows() {
+			const locale = this.$i18n.locale === "en" ? "en-GB" : "nb-NO";
+			return housingFacts(this.experience?.housing, this.$t, locale);
+		},
 		...mapGetters(["user"]),
 
 		locale() {
@@ -421,6 +440,43 @@ export default {
 	flex-shrink: 0;
 	margin-right: 8px;
 	margin-top: 2px;
+}
+
+/* Housing */
+.housing-box {
+	padding: 14px 16px;
+	border-radius: 10px;
+	border: 1px solid var(--third-color, #dbe2ef);
+}
+
+.housing-facts {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.housing-fact {
+	display: grid;
+	grid-template-columns: minmax(8rem, 12rem) 1fr;
+	gap: 8px;
+	font-size: 0.92rem;
+}
+
+.housing-fact dt {
+	color: #6b7280;
+}
+
+.housing-fact dd {
+	margin: 0;
+	color: var(--first-color);
+	font-weight: 500;
+}
+
+@media (max-width: 600px) {
+	.housing-fact {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
 }
 
 /* Tips */
