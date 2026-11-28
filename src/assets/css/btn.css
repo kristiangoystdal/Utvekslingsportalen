@@ -135,3 +135,42 @@
   background-color: var(--color-confirm-hover);
   color: var(--fifth-color);
 }
+
+/* Filter pills: one style for every "pick one" filter on the site. */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--third-color, #dbe2ef);
+  background: #fff;
+  color: var(--first-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.filter-pill:hover {
+  border-color: rgb(var(--v-theme-primary));
+}
+
+.filter-pill:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+.filter-pill.active {
+  background: rgb(var(--v-theme-primary));
+  border-color: rgb(var(--v-theme-primary));
+  color: #fff;
+}

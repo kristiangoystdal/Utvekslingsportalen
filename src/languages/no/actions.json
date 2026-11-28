@@ -26,5 +26,6 @@
   "yes": "Ja",
   "confirmExperienceDelete": "Er du sikker på at du vil slette denne erfaringen? Dette kan ikke angres.",
   "showDetails": "Vis detaljer",
-  "hideDetails": "Skjul detaljer"
+  "hideDetails": "Skjul detaljer",
+  "skipToContent": "Hopp til innholdet"
 }

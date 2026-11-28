@@ -26,5 +26,6 @@
   "yes": "Yes",
   "confirmExperienceDelete": "Are you sure you want to delete this experience? This cannot be undone.",
   "showDetails": "Show details",
-  "hideDetails": "Hide details"
+  "hideDetails": "Hide details",
+  "skipToContent": "Skip to content"
 }

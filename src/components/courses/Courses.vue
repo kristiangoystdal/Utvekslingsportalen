@@ -25,11 +25,12 @@
   </div>
 
   <!-- University Chips -->
-  <div class="mt-4">
-    <v-chip v-for="university in this.homeUniversities" size="large" class="mr-2" @click="toggleChip(university)"
-      :class="selectedUniversity === university ? 'selected' : ''">
-      {{ university.split('(')[1].split(')')[0] }}
-    </v-chip>
+  <div class="mt-4 filter-pills" role="group" :aria-label="$t('database.homeUniversity')">
+    <button v-for="university in homeUniversities" :key="university" type="button" class="filter-pill"
+      :class="{ active: selectedUniversity === university }" :aria-pressed="selectedUniversity === university"
+      :title="university" @click="toggleChip(university)">
+      {{ shortUniversity(university) }}
+    </button>
   </div>
   <br />
   <!-- Data Table -->

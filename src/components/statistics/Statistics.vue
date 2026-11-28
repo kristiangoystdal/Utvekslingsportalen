@@ -16,14 +16,14 @@
 			<div class="scope-filter" role="group" :aria-label="$t('statistics.institutionFilter')">
 				<span class="scope-label">{{ $t("statistics.institutionFilter") }}</span>
 				<div class="scope-pills">
-					<button v-for="item in pillItems" :key="item.value" type="button" class="scope-pill"
+					<button v-for="item in pillItems" :key="item.value" type="button" class="filter-pill"
 						:class="{ active: scope === item.value }" :aria-pressed="scope === item.value"
 						:title="item.title" @click="scope = item.value">
 						{{ item.label }}
 					</button>
 					<v-menu v-if="otherItems.length" location="bottom end" max-height="360">
 						<template #activator="{ props }">
-							<button type="button" class="scope-pill" :class="{ active: otherSelected }" v-bind="props">
+							<button type="button" class="filter-pill" :class="{ active: otherSelected }" v-bind="props">
 								{{ otherSelected ? otherSelected.label : $t("statistics.moreInstitutions") }}
 								<v-icon size="16">mdi-chevron-down</v-icon>
 							</button>
@@ -268,37 +268,6 @@ export default {
 	gap: 6px;
 }
 
-.scope-pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 2px;
-	padding: 6px 14px;
-	border-radius: 999px;
-	border: 1px solid var(--third-color, #dbe2ef);
-	background: #fff;
-	color: var(--first-color);
-	font-size: 0.875rem;
-	font-weight: 500;
-	line-height: 1.2;
-	cursor: pointer;
-	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.scope-pill:hover {
-	border-color: rgb(var(--v-theme-primary));
-}
-
-.scope-pill:focus-visible {
-	outline: 2px solid rgb(var(--v-theme-primary));
-	outline-offset: 2px;
-}
-
-.scope-pill.active {
-	background: rgb(var(--v-theme-primary));
-	border-color: rgb(var(--v-theme-primary));
-	color: #fff;
-}
-
 .scope-name {
 	margin: 8px 0 0;
 	font-size: 0.85rem;
@@ -428,7 +397,7 @@ export default {
 		scrollbar-width: none;
 	}
 
-	.scope-pill {
+	.filter-pill {
 		flex-shrink: 0;
 	}
 

@@ -163,7 +163,12 @@ export default {
 			if (this.info.english_name && this.info.english_name !== this.info.original_name) {
 				parts.push(this.info.english_name);
 			}
-			if (this.info.abbreviation) parts.push(this.info.abbreviation);
+			const abbr = (this.info.abbreviation || "").trim();
+			const same = (a, b) => a.toLocaleLowerCase("nb") === (b || "").toLocaleLowerCase("nb");
+			// Some entries store the full name as the abbreviation; skip those.
+			if (abbr && !same(abbr, this.info.original_name) && !same(abbr, this.info.english_name)) {
+				parts.push(abbr);
+			}
 			return parts.join(" · ");
 		},
 		flagUrl() {
