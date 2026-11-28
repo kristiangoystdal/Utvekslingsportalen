@@ -124,8 +124,13 @@ describe("router navigation guards", () => {
     await router.push("/utvekslinger");
     expect(router.currentRoute.value.name).toBe("Exchanges");
 
-    await router.push("/kurs");
+    await router.push("/fag");
     expect(router.currentRoute.value.name).toBe("Courses");
+
+    // The old address still works.
+    await router.push("/kurs?search=TDT4100");
+    expect(router.currentRoute.value.path).toBe("/fag");
+    expect(router.currentRoute.value.query.search).toBe("TDT4100");
 
     await router.push("/faq");
     expect(router.currentRoute.value.name).toBe("FAQ");

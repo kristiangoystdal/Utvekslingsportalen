@@ -22,7 +22,7 @@
 		<div v-if="showMenuDropdown">
 			<div class="menu-dropdown">
 				<div class="profile-content">
-					<router-link class="footer-icon" to="/kurs" @click="showMenuDropdown = false">
+					<router-link class="footer-icon" to="/fag" @click="showMenuDropdown = false">
 						<v-icon size="30px">mdi-book-education-outline</v-icon>
 						<span>{{ $t("nav.coursesHeader") }}</span>
 					</router-link>
