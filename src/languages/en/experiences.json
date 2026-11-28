@@ -52,5 +52,7 @@
   "noOwnExperiences": "You haven't written any experiences yet.",
   "wasThisHelpful": "Was this helpful?",
   "loginToVote": "You need to be logged in to vote",
-  "ratingAria": "{n} out of 5 stars"
+  "ratingAria": "{n} out of 5 stars",
+  "sharePromptTitle": "Be one of the first to share",
+  "sharePromptText": "Write about courses, housing, social life and costs, and help the next student considering the same place."
 }
