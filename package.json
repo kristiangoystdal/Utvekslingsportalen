@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest run",
-    "test:unit:ui": "vitest --ui"
+    "test:unit:ui": "vitest --ui",
+    "dbh:fetch": "node scripts/dbh/fetchExchangeStats.js",
+    "dbh:map": "node scripts/dbh/mapUniversities.js",
+    "dbh:coverage": "node scripts/dbh/coverageReport.js"
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
