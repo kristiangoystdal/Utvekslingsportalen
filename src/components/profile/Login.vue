@@ -16,9 +16,9 @@
 
 				<v-card-text>
 					<v-form v-if="login" @submit.prevent="loginWithEmail">
-						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required outlined hide-details></v-text-field>
+						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required variant="outlined" hide-details></v-text-field>
 						<br />
-						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required outlined
+						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required variant="outlined"
 							hide-details></v-text-field>
 						<div class="forgot-password-wrapper">
 							<span @click.prevent="sendResetPasswordEmail" class="forgot-password-link">
@@ -32,13 +32,13 @@
 					</v-form>
 
 					<v-form v-else @submit.prevent="registerWithEmail">
-						<v-text-field :label="$t('auth.name')" v-model="name" type="text" required outlined hide-details
+						<v-text-field :label="$t('auth.name')" v-model="name" type="text" required variant="outlined" hide-details
 							autocomplete="name" />
 						<br />
-						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required outlined hide-details
+						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required variant="outlined" hide-details
 							autocomplete="username" />
 						<br />
-						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required outlined hide-details
+						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required variant="outlined" hide-details
 							autocomplete="new-password" />
 
 						<v-checkbox v-model="acceptTerms" required>

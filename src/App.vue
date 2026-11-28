@@ -2,12 +2,15 @@
 	<div class="background-container">
 		<div class="background-image"></div>
 		<div class="content-container">
+			<a class="skip-link" href="#main-content">{{ $t("actions.skipToContent") }}</a>
 			<DisclaimerBanner></DisclaimerBanner>
 			<header>
 				<Header></Header>
 			</header>
 			<div id="app">
-				<router-view></router-view>
+				<main id="main-content" tabindex="-1">
+					<router-view></router-view>
+				</main>
 			</div>
 			<div v-if="!isDesktop">
 				<br><br>
@@ -99,6 +102,28 @@ onUnmounted(() => {
 	width: 100%;
 	flex-shrink: 0;
 	/* Prevents the footer from shrinking */
+}
+
+/* Hidden until focused with the keyboard */
+.skip-link {
+	position: absolute;
+	left: 12px;
+	top: -60px;
+	z-index: 2000;
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--first-color);
+	color: #fff;
+	font-weight: 600;
+	transition: top 0.15s;
+}
+
+.skip-link:focus {
+	top: 12px;
+}
+
+#main-content:focus {
+	outline: none;
 }
 
 #app {
