@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2>{{ $t("contact.pageHeader") }}</h2>
+		<h1 class="page-title">{{ $t("contact.pageHeader") }}</h1>
 		<p class="page-summary">
 			{{ $t("contact.info") }}
 		</p>
@@ -28,10 +28,6 @@
 							{{ $t("contact.submit") }}
 						</v-btn>
 
-						<v-btn class="action-btn" variant="tonal" color="error" rounded="lg" :disabled="isSubmitting"
-							@click="handleReset">
-							{{ $t("contact.clear") }}
-						</v-btn>
 					</div>
 				</v-form>
 			</v-card-text>
@@ -150,6 +146,7 @@ export default {
 
 .contact-actions {
 	display: flex;
+	justify-content: flex-end;
 	gap: 12px;
 	margin-top: 8px;
 }

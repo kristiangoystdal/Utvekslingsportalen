@@ -126,3 +126,38 @@ export async function getCourseSuggestions({ university, homeUniversity } = {}) 
     homeCourses: Array.from(homeMap.values()),
   };
 }
+
+const IDS_CACHE_KEY = "course_ids_cache_v1";
+
+// Ids of exchanges that have at least one course, without downloading the
+// courses themselves (~20 kB instead of ~1.3 MB). Uses the REST API's
+// shallow mode, which the JS SDK doesn't offer. Empty nodes don't exist in
+// the Realtime Database, so every key here has courses. Returns null if the
+// request fails, so callers can fall back to counting everything.
+export async function getExchangeIdsWithCourses() {
+  try {
+    const cached = sessionStorage.getItem(IDS_CACHE_KEY);
+    if (cached) {
+      const { time, ids } = JSON.parse(cached);
+      if (Date.now() - time < CACHE_TTL_MS) return new Set(ids);
+    }
+  } catch {
+    // Ignore a broken cache entry.
+  }
+
+  try {
+    const base = import.meta.env.VITE_FIREBASE_DATABASE_URL.replace(/\/$/, "");
+    const res = await fetch(`${base}/courses.json?shallow=true`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ids = Object.keys((await res.json()) || {});
+    try {
+      sessionStorage.setItem(IDS_CACHE_KEY, JSON.stringify({ time: Date.now(), ids }));
+    } catch {
+      // Storage full or blocked: fine, just don't cache.
+    }
+    return new Set(ids);
+  } catch (error) {
+    console.error("Could not load exchange ids with courses:", error);
+    return null;
+  }
+}

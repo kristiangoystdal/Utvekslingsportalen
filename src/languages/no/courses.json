@@ -1,8 +1,8 @@
 {
-  "availableCourses": "Tilgjengelige fag",
+  "availableCourses": "Antall fagbytter",
   "availableSemesters": "Tilgjengelige semestre",
-  "exchange_one": "emnebytte",
-  "exchange_other": "emnebytter",
+  "exchange_one": "fagbytte",
+  "exchange_other": "fagbytter",
   "fall": "Høst",
   "info": "Her kan du få en oversikt over hvilke fag hos de ulike utvekslingsuniversitetene som erstatter fagene i Norge.",
   "information": "Tilsvarende fag ved utvekslingsuniversiteter:",
@@ -11,6 +11,6 @@
   "search": "Søk etter fag",
   "searchInfo": "Søk blant {groups} {groupWord} med {exchanges} {exchangeWord}",
   "spring": "Vår",
-  "subject_one": "emne",
-  "subject_other": "emner"
+  "subject_one": "fag",
+  "subject_other": "fag"
 }

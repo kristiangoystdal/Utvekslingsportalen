@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2>{{ $t("faq.pageHeader") }}</h2>
+		<h1 class="page-title">{{ $t("faq.pageHeader") }}</h1>
 		<p class="page-summary">{{ $t("faq.info") }}</p>
 
 		<br />
@@ -13,7 +13,7 @@
 			<div class="search-chip-container" :class="{ focused: searchFocused }" @click="$refs.searchInput?.focus()">
 				<v-icon class="search-icon">mdi-magnify</v-icon>
 				<div class="search-input-wrap">
-					<input ref="searchInput" v-model="searchQuery" :placeholder="$t('faq.search')" class="chip-search-input"
+					<input ref="searchInput" v-model="searchQuery" :placeholder="$t('faq.search')" :aria-label="$t('faq.search')" class="chip-search-input"
 						@focus="searchFocused = true" @blur="searchFocused = false" />
 				</div>
 				<v-icon v-if="searchQuery" class="search-clear" @click.stop="searchQuery = ''">mdi-close</v-icon>

@@ -83,6 +83,12 @@ h2 {
 	line-height: 1.25;
 }
 
+/* Page titles are h1 for SEO and screen readers, sized like the old h2. */
+h1.page-title {
+	font-size: var(--text-xl);
+	line-height: 1.25;
+}
+
 h3 {
 	font-size: var(--text-lg);
 	font-weight: 600;

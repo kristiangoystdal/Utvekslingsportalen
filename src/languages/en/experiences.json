@@ -51,5 +51,6 @@
   "experienceNotFound": "Experience not found.",
   "noOwnExperiences": "You haven't written any experiences yet.",
   "wasThisHelpful": "Was this helpful?",
-  "loginToVote": "You need to be logged in to vote"
+  "loginToVote": "You need to be logged in to vote",
+  "ratingAria": "{n} out of 5 stars"
 }

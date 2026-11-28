@@ -9,6 +9,7 @@ import { h } from "vue";
 import { aliases } from "vuetify/iconsets/mdi";
 import { mdi as mdiSvg } from "vuetify/iconsets/mdi-svg";
 import {
+  mdiMapMarkerQuestionOutline,
   mdiTable,
   mdiScaleBalance,
   mdiOpenInNew,
@@ -123,6 +124,7 @@ import {
 } from "@mdi/js";
 
 const paths = {
+  "mdi-map-marker-question-outline": mdiMapMarkerQuestionOutline,
   "mdi-table": mdiTable,
   "mdi-scale-balance": mdiScaleBalance,
   "mdi-open-in-new": mdiOpenInNew,

@@ -1,5 +1,8 @@
 /* Button Styles */
+/* Sentence case everywhere (Vuetify defaults to uppercase). */
 .v-btn {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
   padding: var(--space-sm) var(--space-lg);
   border-radius: 5px;
   cursor: pointer;

@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2>{{ $t("admin.pageHeader") }}</h2>
+		<h1 class="page-title">{{ $t("admin.pageHeader") }}</h1>
 	</div>
 	<br />
 	<v-container>

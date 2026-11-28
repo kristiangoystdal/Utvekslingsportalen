@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2 class="preserve-whitespace">{{ $t("homepage.welcome") }}</h2>
+		<h1 class="page-title preserve-whitespace">{{ $t("homepage.welcome") }}</h1>
 		<p class="page-summary">
 			{{ $t("homepage.siteDescription") }}
 		</p>
@@ -58,6 +58,7 @@ import { db, auth } from "../../js/firebaseConfig.js";
 import { getFlagUrl } from '../../js/i18nHelpers';
 
 import { getExchangesData } from "../../js/exchangesCache";
+import { getExchangeIdsWithCourses } from "../../js/coursesCache";
 
 // Destination universities of an exchange (two when the semesters were split).
 function destinationUniversities(exchange) {
@@ -125,7 +126,10 @@ export default {
 	methods: {
 		async getValuesFromDatabase() {
 			try {
-				const exchanges = await getExchangesData();
+				const [exchanges, idsWithCourses] = await Promise.all([
+					getExchangesData(),
+					getExchangeIdsWithCourses(),
+				]);
 
 				if (!exchanges || Object.keys(exchanges).length === 0) {
 					console.error("No data available");
@@ -138,7 +142,11 @@ export default {
 				const allCountries = new Set();
 				const allUniversities = new Set();
 
-				const exchangesList = Object.values(exchanges);
+				// Count the same exchanges as the exchange table: only those with
+				// at least one course.
+				const exchangesList = Object.entries(exchanges)
+					.filter(([id]) => !idsWithCourses || idsWithCourses.has(id))
+					.map(([, exchange]) => exchange);
 
 				for (const exchange of exchangesList) {
 					if (exchange.country) allCountries.add(exchange.country);
