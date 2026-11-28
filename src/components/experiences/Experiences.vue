@@ -45,7 +45,7 @@
 		<!-- Sort -->
 		<div class="d-flex justify-end mb-4">
 			<v-select v-model="sortBy" :items="sortOptions" item-title="label" item-value="value"
-				:label="$t('experiences.sortBy')" density="compact" hide-details style="max-width: 200px" />
+				:label="$t('experiences.sortBy')" density="compact" variant="outlined" hide-details style="max-width: 200px" />
 		</div>
 
 		<!-- Loading -->
@@ -63,8 +63,18 @@
 			</p>
 		</div>
 
+		<!-- Few experiences yet: ask people to write one -->
+		<div v-if="!loading && searchChips.length === 0 && experienceCount < 5" class="share-prompt">
+			<v-icon size="28" class="share-prompt-icon">mdi-file-document-outline</v-icon>
+			<div class="share-prompt-text">
+				<h2 class="share-prompt-title">{{ $t("experiences.sharePromptTitle") }}</h2>
+				<p>{{ $t("experiences.sharePromptText") }}</p>
+			</div>
+			<v-btn class="btn btn-primary" to="/profil">{{ $t("experiences.writeExperience") }}</v-btn>
+		</div>
+
 		<!-- Experience Cards -->
-		<div v-else class="experiences-grid">
+		<div v-if="!loading && filteredExperiences.length" class="experiences-grid">
 			<v-card v-for="experience in paginatedExperiences" :key="experience.id" class="experience-card"
 				variant="outlined" rounded="lg" @click="goToExperience(experience.id)">
 				<v-card-text>
@@ -162,6 +172,9 @@ export default {
 	},
 
 	computed: {
+		experienceCount() {
+			return Object.keys(this.experiences || {}).length;
+		},
 		...mapGetters(["user", "isAuthenticated"]),
 
 		locale() {
@@ -554,6 +567,7 @@ export default {
 
 .experience-card {
 	cursor: pointer;
+	border-color: var(--third-color, #dbe2ef) !important;
 	transition: box-shadow 0.15s ease, transform 0.1s ease;
 }
 
@@ -596,6 +610,47 @@ export default {
 	.fab-btn {
 		bottom: 80px;
 		right: 16px;
+	}
+}
+
+.share-prompt {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0 0 20px;
+	padding: 16px 20px;
+	border-radius: 12px;
+	background: rgba(var(--third-color-rgb), 0.6);
+}
+
+.share-prompt-icon {
+	color: rgb(var(--v-theme-primary));
+	flex-shrink: 0;
+}
+
+.share-prompt-text {
+	flex: 1;
+}
+
+.share-prompt-title {
+	margin: 0 0 2px;
+	font-size: 1.05rem;
+}
+
+.share-prompt-text p {
+	margin: 0;
+	color: var(--second-color);
+	font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+	.share-prompt {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.share-prompt-icon {
+		display: none;
 	}
 }
 </style>

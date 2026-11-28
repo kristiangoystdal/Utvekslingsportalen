@@ -52,5 +52,7 @@
   "noOwnExperiences": "Du har ikke skrevet noen erfaringer ennå.",
   "wasThisHelpful": "Var dette nyttig?",
   "loginToVote": "Du må være logget inn for å stemme",
-  "ratingAria": "{n} av 5 stjerner"
+  "ratingAria": "{n} av 5 stjerner",
+  "sharePromptTitle": "Vær blant de første som deler",
+  "sharePromptText": "Skriv om fag, bolig, sosialt liv og kostnader, så hjelper du neste student som vurderer samme sted."
 }
