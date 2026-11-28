@@ -1,0 +1,2249 @@
+{
+  "_info": "DBH-navn (\"LANDKODE|navn\") -> universitet i portalen. null = sjekket, skal ikke kobles. Rediger for hånd; kjør `npm run dbh:map` for rapport over navn uten treff.",
+  "universities": {
+    "AR|Instituto Tecnológico de Buenos Aires": {
+      "country": "Argentina",
+      "university": "Instituto Tecnológico de Buenos Aires"
+    },
+    "AR|Universidad de Buenos Aires": {
+      "country": "Argentina",
+      "university": "Universidad de Buenos Aires"
+    },
+    "AT|Fachhochschule des BFI Wien": {
+      "country": "Austria",
+      "university": "Fachhochschule des BFI Wien"
+    },
+    "AT|Fachhochschule JOANNEUM": {
+      "country": "Austria",
+      "university": "Fachhochschule JOANNEUM"
+    },
+    "AT|Fachhochschule Salzburg": {
+      "country": "Austria",
+      "university": "Fachhochschule Salzburg"
+    },
+    "AT|Fachhochschule St. Pölten": {
+      "country": "Austria",
+      "university": "Fachhochschule St. Pölten"
+    },
+    "AT|FH Oberösterreich": {
+      "country": "Austria",
+      "university": "FH Oberösterreich"
+    },
+    "AT|Johannes Kepler Universität Linz": {
+      "country": "Austria",
+      "university": "Johannes Kepler Universität Linz"
+    },
+    "AT|Management Center Innsbruck": {
+      "country": "Austria",
+      "university": "Management Center Innsbruck"
+    },
+    "AT|Medizinische Universität Innsbruck": {
+      "country": "Austria",
+      "university": "Medizinische Universität Innsbruck"
+    },
+    "AT|Montanuniversität Leoben": {
+      "country": "Austria",
+      "university": "Montanuniversität Leoben"
+    },
+    "AT|Pädagogische Hochschule Steiermark": {
+      "country": "Austria",
+      "university": "Pädagogische Hochschule Steiermark"
+    },
+    "AT|Technische Universität Graz": {
+      "country": "Austria",
+      "university": "Technische Universität Graz"
+    },
+    "AT|Technische Universität Wien": {
+      "country": "Austria",
+      "university": "Technische Universität Wien"
+    },
+    "AT|Universität für angewandte Kunst Wien": {
+      "country": "Austria",
+      "university": "Universität für angewandte Kunst Wien"
+    },
+    "AT|Universität für Bodenkultur Wien": {
+      "country": "Austria",
+      "university": "Universität für Bodenkultur Wien"
+    },
+    "AT|Universität für Musik und darstellende Kunst in Wien": {
+      "country": "Austria",
+      "university": "Universität für Musik und darstellende Kunst in Wien"
+    },
+    "AT|Universität Graz": {
+      "country": "Austria",
+      "university": "Universität Graz"
+    },
+    "AT|Universität Wien": {
+      "country": "Austria",
+      "university": "Universität Wien"
+    },
+    "AU|Bond University": {
+      "country": "Australia",
+      "university": "Bond University"
+    },
+    "AU|Curtin University": {
+      "country": "Australia",
+      "university": "Curtin University"
+    },
+    "AU|Flinders University": {
+      "country": "Australia",
+      "university": "Flinders University"
+    },
+    "AU|Griffith University": {
+      "country": "Australia",
+      "university": "Griffith University"
+    },
+    "AU|James Cook University": {
+      "country": "Australia",
+      "university": "James Cook University"
+    },
+    "AU|Macquarie University": {
+      "country": "Australia",
+      "university": "Macquarie University"
+    },
+    "AU|Queensland University of Technology": {
+      "country": "Australia",
+      "university": "Queensland University of Technology"
+    },
+    "AU|The University of Queensland": {
+      "country": "Australia",
+      "university": "The University of Queensland"
+    },
+    "AU|The University of Western Australia": {
+      "country": "Australia",
+      "university": "The University of Western Australia"
+    },
+    "AU|University of Melbourne": {
+      "country": "Australia",
+      "university": "University of Melbourne"
+    },
+    "AU|University of New South Wales": {
+      "country": "Australia",
+      "university": "University of New South Wales"
+    },
+    "AU|University of Newcastle": {
+      "country": "Australia",
+      "university": "University of Newcastle"
+    },
+    "AU|University of Queensland": {
+      "country": "Australia",
+      "university": "The University of Queensland"
+    },
+    "AU|University of Sydney": {
+      "country": "Australia",
+      "university": "The University of Sydney"
+    },
+    "AU|University of Tasmania": {
+      "country": "Australia",
+      "university": "University of Tasmania"
+    },
+    "AU|University of the Sunshine Coast": {
+      "country": "Australia",
+      "university": "University of the Sunshine Coast"
+    },
+    "AU|University of Wollongong": {
+      "country": "Australia",
+      "university": "University of Wollongong"
+    },
+    "BE|Artesis Plantijn Hogeschool Antwerpen": {
+      "country": "Belgium",
+      "university": "Artesis Plantijn Hogeschool Antwerpen"
+    },
+    "BE|Arteveldehogeschool": {
+      "country": "Belgium",
+      "university": "Arteveldehogeschool"
+    },
+    "BE|Hogeschool Gent": {
+      "country": "Belgium",
+      "university": "Hogeschool Gent"
+    },
+    "BE|Institut supérieur de Musique et de Pédagogie": {
+      "country": "Belgium",
+      "university": "Institut supérieur de Musique et de Pédagogie"
+    },
+    "BE|Katholieke Hogeschool Vives": {
+      "country": "Belgium",
+      "university": "Katholieke Hogeschool Vives"
+    },
+    "BE|KU Leuven": {
+      "country": "Belgium",
+      "university": "Katholieke Universiteit Leuven"
+    },
+    "BE|Thomas More Mechelen-Antwerpen": {
+      "country": "Belgium",
+      "university": "Thomas More Mechelen-Antwerpen"
+    },
+    "BE|Université catholique de Louvain": {
+      "country": "Belgium",
+      "university": "Université catholique de Louvain"
+    },
+    "BE|Université de Liège": {
+      "country": "Belgium",
+      "university": "Université de Liège"
+    },
+    "BE|Université libre de Bruxelles": {
+      "country": "Belgium",
+      "university": "Université Libre de Bruxelles"
+    },
+    "BE|Universiteit Antwerpen": {
+      "country": "Belgium",
+      "university": "Universiteit Antwerpen"
+    },
+    "BE|Universiteit Gent": {
+      "country": "Belgium",
+      "university": "Universiteit Gent"
+    },
+    "BE|Vrije Universiteit Brussel": {
+      "country": "Belgium",
+      "university": "Vrije Universiteit Brussel"
+    },
+    "BR|Pontifícia Universidade Católica do Paraná": {
+      "country": "Brazil",
+      "university": "Pontifícia Universidade Católica do Paraná"
+    },
+    "BR|Pontifícia Universidade Católica do Rio de Janeiro": {
+      "country": "Brazil",
+      "university": "Pontifícia Universidade Católica do Rio de Janeiro"
+    },
+    "BR|Universidade de São Paulo": {
+      "country": "Brazil",
+      "university": "Universidade de São Paulo"
+    },
+    "BR|Universidade Estadual de Campinas": {
+      "country": "Brazil",
+      "university": "Universidade Estadual de Campinas"
+    },
+    "BR|Universidade Federal da Bahia": {
+      "country": "Brazil",
+      "university": "Universidade Federal da Bahia"
+    },
+    "BR|Universidade Federal de Santa Catarina": {
+      "country": "Brazil",
+      "university": "Universidade Federal de Santa Catarina"
+    },
+    "BR|Universidade Federal de Viçosa": {
+      "country": "Brazil",
+      "university": "Universidade Federal de Viçosa"
+    },
+    "BR|Universidade Federal do Paraná": {
+      "country": "Brazil",
+      "university": "Universidade Federal do Paraná"
+    },
+    "BR|Universidade Federal do Rio de Janeiro": {
+      "country": "Brazil",
+      "university": "Universidade Federal do Rio de Janeiro"
+    },
+    "CA|Concordia University of Edmonton": {
+      "country": "Canada",
+      "university": "Concordia University of Edmonton"
+    },
+    "CA|McGill University": {
+      "country": "Canada",
+      "university": "McGill University"
+    },
+    "CA|Memorial University of Newfoundland": {
+      "country": "Canada",
+      "university": "Memorial University of Newfoundland"
+    },
+    "CA|The University of British Columbia": {
+      "country": "Canada",
+      "university": "The University of British Columbia"
+    },
+    "CA|The University of Calgary": {
+      "country": "Canada",
+      "university": "The University of Calgary"
+    },
+    "CA|The University of Winnipeg": {
+      "country": "Canada",
+      "university": "The University of Winnipeg"
+    },
+    "CA|Toronto Metropolitan University": {
+      "country": "Canada",
+      "university": "Toronto Metropolitan University"
+    },
+    "CA|Université Laval": {
+      "country": "Canada",
+      "university": "Université Laval"
+    },
+    "CA|University of Alberta": {
+      "country": "Canada",
+      "university": "The University of Alberta"
+    },
+    "CA|University of Saskatchewan": {
+      "country": "Canada",
+      "university": "University of Saskatchewan"
+    },
+    "CA|University of Waterloo": {
+      "country": "Canada",
+      "university": "University of Waterloo"
+    },
+    "CA|York University": {
+      "country": "Canada",
+      "university": "York University"
+    },
+    "CH|Ecole Polytechnique Fédérale de Lausanne": {
+      "country": "Switzerland",
+      "university": "Ecole Polytechnique Fédérale de Lausanne"
+    },
+    "CH|Eidgenössische Technische Hochschule Zürich": {
+      "country": "Switzerland",
+      "university": "Eidgenössische Technische Hochschule Zürich"
+    },
+    "CH|Hochschule Luzern": {
+      "country": "Switzerland",
+      "university": "Hochschule Luzern"
+    },
+    "CH|Pädagogische Hochschule Bern": {
+      "country": "Switzerland",
+      "university": "Pädagogische Hochschule Bern"
+    },
+    "CH|Pädagogische Hochschule Luzern": {
+      "country": "Switzerland",
+      "university": "Pädagogische Hochschule Luzern"
+    },
+    "CH|Università della Svizzera Italiana": {
+      "country": "Switzerland",
+      "university": "Università della Svizzera Italiana"
+    },
+    "CH|Université de Genève": {
+      "country": "Switzerland",
+      "university": "Université de Genève"
+    },
+    "CH|Université de Lausanne": {
+      "country": "Switzerland",
+      "university": "Université de Lausanne"
+    },
+    "CH|Universität Bern": {
+      "country": "Switzerland",
+      "university": "Universität Bern"
+    },
+    "CH|Universität Zürich": {
+      "country": "Switzerland",
+      "university": "Universität Zürich"
+    },
+    "CH|Zürcher Hochschule der Künste": {
+      "country": "Switzerland",
+      "university": "Zürcher Hochschule der Künste"
+    },
+    "CH|Zürcher Hochschule für Angewandte Wissenschaften": {
+      "country": "Switzerland",
+      "university": "Zürcher Hochschule für Angewandte Wissenschaften"
+    },
+    "CL|Pontificia Universidad Católica de Chile": {
+      "country": "Chile",
+      "university": "Pontificia Universidad Católica de Chile"
+    },
+    "CL|Pontificia Universidad Católica de Valparaíso": {
+      "country": "Chile",
+      "university": "Pontificia Universidad Católica de Valparaíso"
+    },
+    "CL|Universidad de Chile": {
+      "country": "Chile",
+      "university": "Universidad de Chile"
+    },
+    "CL|Universidad Técnica 'Federico Santa María'": {
+      "country": "Chile",
+      "university": "Universidad Técnica 'Federico Santa María'"
+    },
+    "CN|Chongqing University": {
+      "country": "China",
+      "university": "Chongqing University"
+    },
+    "CN|Fudan University Shanghai": {
+      "country": "China",
+      "university": "Fudan University Shanghai"
+    },
+    "CN|Shanghai Jiao Tong University": {
+      "country": "China",
+      "university": "Shanghai Jiao Tong University"
+    },
+    "CN|Tsinghua University": {
+      "country": "China",
+      "university": "Tsinghua University"
+    },
+    "CN|University of Nottingham Ningbo": {
+      "country": "China",
+      "university": "University of Nottingham Ningbo"
+    },
+    "CO|Universidad del Rosario - Colegio Mayor de Nuestra Señora del Rosario": {
+      "country": "Colombia",
+      "university": "Universidad del Rosario - Colegio Mayor de Nuestra Señora del Rosario"
+    },
+    "CR|Universidad Internacional 'San Isidro Labrador'": {
+      "country": "Costa Rica",
+      "university": "Universidad Internacional San Isidro Labrador"
+    },
+    "CZ|Ceské vysoké ucení technické v Praze": {
+      "country": "Czech Republic",
+      "university": "České vysoké učení technické v Praze"
+    },
+    "CZ|Masarykova univerzita": {
+      "country": "Czech Republic",
+      "university": "Masarykova univerzita"
+    },
+    "CZ|Metropolitni Univerzita Praha": {
+      "country": "Czech Republic",
+      "university": "Metropolitni Univerzita Praha"
+    },
+    "CZ|Ostravská univerzita": {
+      "country": "Czech Republic",
+      "university": "Ostravská univerzita"
+    },
+    "CZ|Technical University of Liberec": {
+      "country": "Czech Republic",
+      "university": "Technical University of Liberec"
+    },
+    "CZ|Univerzita Karlova v Praze": {
+      "country": "Czech Republic",
+      "university": "Univerzita Karlova v Praze"
+    },
+    "CZ|Univerzita Palackého v Olomouci": {
+      "country": "Czech Republic",
+      "university": "Univerzita Palackého v Olomouci"
+    },
+    "CZ|Vysoká Skola bánská - Technická univerzita Ostrava": {
+      "country": "Czech Republic",
+      "university": "Vysoká Skola bánská - Technická univerzita Ostrava"
+    },
+    "CZ|Vysoká Skola chemicko-technologická v Praze": {
+      "country": "Czech Republic",
+      "university": "Vysoká Skola chemicko-technologická v Praze"
+    },
+    "CZ|Vysoké ucení technické v Brnì": {
+      "country": "Czech Republic",
+      "university": "Vysoké ucení technické v Brnì"
+    },
+    "CZ|Západoceská univerzita v Plzni": {
+      "country": "Czech Republic",
+      "university": "Západoceská univerzita v Plzni"
+    },
+    "DE|Albert-Ludwigs-Universität Freiburg": {
+      "country": "Germany",
+      "university": "Albert-Ludwigs-Universität Freiburg"
+    },
+    "DE|Bauhaus-Universität Weimar": {
+      "country": "Germany",
+      "university": "Bauhaus-Universität Weimar"
+    },
+    "DE|Christian-Albrechts-Universität zu Kiel": {
+      "country": "Germany",
+      "university": "Christian-Albrechts-Universität zu Kiel"
+    },
+    "DE|CODE University of Applied Sciences": {
+      "country": "Germany",
+      "university": "CODE University of Applied Sciences"
+    },
+    "DE|Duale Hochschule Baden-Württemberg": {
+      "country": "Germany",
+      "university": "Duale Hochschule Baden-Württemberg"
+    },
+    "DE|Eberhard Karls Universität Tübingen": {
+      "country": "Germany",
+      "university": "Eberhard-Karls-Universität Tübingen"
+    },
+    "DE|Eberhard-Karls-Universität Tübingen": {
+      "country": "Germany",
+      "university": "Eberhard-Karls-Universität Tübingen"
+    },
+    "DE|Europa-Universität Flensburg": {
+      "country": "Germany",
+      "university": "Europa-Universität Flensburg"
+    },
+    "DE|Fachhochschule Münster": {
+      "country": "Germany",
+      "university": "Fachhochschule Münster"
+    },
+    "DE|Folkwang Universität der Künste": {
+      "country": "Germany",
+      "university": "Folkwang Universität der Künste"
+    },
+    "DE|Frankfurt University of Applied Sciences": {
+      "country": "Germany",
+      "university": "Frankfurt University of Applied Sciences"
+    },
+    "DE|Freie Universität Berlin": {
+      "country": "Germany",
+      "university": "Freie Universität Berlin"
+    },
+    "DE|Friedrich-Alexander-Universität Erlangen-Nürnberg": {
+      "country": "Germany",
+      "university": "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+    },
+    "DE|Friedrich-Schiller-Universität Jena": {
+      "country": "Germany",
+      "university": "Friedrich-Schiller-Universität Jena"
+    },
+    "DE|Georg-August-Universität Göttingen": {
+      "country": "Germany",
+      "university": "Georg-August-Universität Göttingen"
+    },
+    "DE|Gottfried Wilhelm Leibniz Universität Hannover": {
+      "country": "Germany",
+      "university": "Gottfried Wilhelm Leibniz Universität Hannover"
+    },
+    "DE|HafenCity Universität Hamburg-Universität für Baukunst und Metropolenentwicklung": {
+      "country": "Germany",
+      "university": "HafenCity Universität Hamburg-Universität für Baukunst und Metropolenentwicklung"
+    },
+    "DE|Heinrich-Heine-Universität Düsseldorf": {
+      "country": "Germany",
+      "university": "Heinrich-Heine-Universität Düsseldorf"
+    },
+    "DE|Helmut-Schmidt-Universität": {
+      "country": "Germany",
+      "university": "Helmut-Schmidt-Universität"
+    },
+    "DE|Hochschule Augsburg": {
+      "country": "Germany",
+      "university": "Hochschule Augsburg"
+    },
+    "DE|Hochschule Bielefeld – University of Applied Sciences and Arts": {
+      "country": "Germany",
+      "university": "Hochschule Bielefeld – University of Applied Sciences and Arts"
+    },
+    "DE|Hochschule Bonn-Rhein-Sieg": {
+      "country": "Germany",
+      "university": "Hochschule Bonn-Rhein-Sieg"
+    },
+    "DE|Hochschule Bremen": {
+      "country": "Germany",
+      "university": "Hochschule Bremen"
+    },
+    "DE|Hochschule Darmstadt": {
+      "country": "Germany",
+      "university": "Hochschule Darmstadt"
+    },
+    "DE|Hochschule der Medien": {
+      "country": "Germany",
+      "university": "Hochschule der Medien"
+    },
+    "DE|Hochschule Düsseldorf": {
+      "country": "Germany",
+      "university": "Hochschule Düsseldorf"
+    },
+    "DE|Hochschule Emden/Leer": {
+      "country": "Germany",
+      "university": "Hochschule Emden/Leer"
+    },
+    "DE|Hochschule für Musik Carl Maria von Weber Dresden": {
+      "country": "Germany",
+      "university": "Hochschule für Musik Carl Maria von Weber Dresden"
+    },
+    "DE|Hochschule für Musik und Theater München": {
+      "country": "Germany",
+      "university": "Hochschule für Musik und Theater München"
+    },
+    "DE|Hochschule für Technik und Wirtschaft Berlin": {
+      "country": "Germany",
+      "university": "Hochschule für Technik und Wirtschaft Berlin"
+    },
+    "DE|Hochschule für Technik, Wirtschaft und Kultur Leipzig (FH)": {
+      "country": "Germany",
+      "university": "Hochschule für Technik, Wirtschaft und Kultur Leipzig (FH)"
+    },
+    "DE|Hochschule Reutlingen": {
+      "country": "Germany",
+      "university": "Hochschule Reutlingen"
+    },
+    "DE|Humboldt-Universität zu Berlin": {
+      "country": "Germany",
+      "university": "Humboldt-Universität zu Berlin"
+    },
+    "DE|Jade Hochschule": {
+      "country": "Germany",
+      "university": "Jade Hochschule"
+    },
+    "DE|Johann Wolfgang Goethe-Universität Frankfurt am Main": {
+      "country": "Germany",
+      "university": "Johann Wolfgang Goethe-Universität Frankfurt am Main"
+    },
+    "DE|Johannes Gutenberg-Universität Mainz": {
+      "country": "Germany",
+      "university": "Johannes Gutenberg-Universität Mainz"
+    },
+    "DE|Julius-Maximilian-Universität Würzburg": {
+      "country": "Germany",
+      "university": "Julius-Maximilian-Universität Würzburg"
+    },
+    "DE|Justus Liebig-Universität Giessen": {
+      "country": "Germany",
+      "university": "Justus Liebig-Universität Giessen"
+    },
+    "DE|Karlsruher Institut für Technologie": {
+      "country": "Germany",
+      "university": "Karlsruher Institut für Technologie"
+    },
+    "DE|Kunstakademie Münster - Hochschule für Bildende Künste": {
+      "country": "Germany",
+      "university": "Kunstakademie Münster - Hochschule für Bildende Künste"
+    },
+    "DE|Ludwig-Maximilians-Universität München": {
+      "country": "Germany",
+      "university": "Ludwig-Maximilians-Universität München"
+    },
+    "DE|Martin-Luther-Universität Halle-Wittenberg": {
+      "country": "Germany",
+      "university": "Martin-Luther-Universität Halle-Wittenberg"
+    },
+    "DE|Musikhochschule Lübeck": {
+      "country": "Germany",
+      "university": "Musikhochschule Lübeck"
+    },
+    "DE|Ostbayerische Technische Hochschule Regensburg": {
+      "country": "Germany",
+      "university": "Ostbayerische Technische Hochschule Regensburg"
+    },
+    "DE|Otto-von-Guericke-Universität Magdeburg": {
+      "country": "Germany",
+      "university": "Otto-von-Guericke-Universität Magdeburg"
+    },
+    "DE|Pädagogische Hochschule Freiburg": {
+      "country": "Germany",
+      "university": "Pädagogische Hochschule Freiburg"
+    },
+    "DE|Rheinische Friedrich-Wilhelms-Universität Bonn": {
+      "country": "Germany",
+      "university": "Rheinische Friedrich-Wilhelms-Universität Bonn"
+    },
+    "DE|Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau": {
+      "country": "Germany",
+      "university": "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau"
+    },
+    "DE|Ruprecht-Karls-Universität Heidelberg": {
+      "country": "Germany",
+      "university": "Ruprecht-Karls-Universität Heidelberg"
+    },
+    "DE|RWTH Aachen University": {
+      "country": "Germany",
+      "university": "RWTH Aachen University"
+    },
+    "DE|Technische Hochschule Köln": {
+      "country": "Germany",
+      "university": "Technische Hochschule Köln"
+    },
+    "DE|Technische Universität Bergakademie Freiberg": {
+      "country": "Germany",
+      "university": "Technische Universität Bergakademie Freiberg"
+    },
+    "DE|Technische Universität Berlin": {
+      "country": "Germany",
+      "university": "Technische Universität Berlin"
+    },
+    "DE|Technische Universität Clausthal": {
+      "country": "Germany",
+      "university": "Technische Universität Clausthal"
+    },
+    "DE|Technische Universität Darmstadt": {
+      "country": "Germany",
+      "university": "Technische Universität Darmstadt"
+    },
+    "DE|Technische Universität Dresden": {
+      "country": "Germany",
+      "university": "Technische Universität Dresden"
+    },
+    "DE|Technische Universität Hamburg": {
+      "country": "Germany",
+      "university": "Technische Universität Hamburg"
+    },
+    "DE|Technische Universität München": {
+      "country": "Germany",
+      "university": "Technische Universität München"
+    },
+    "DE|Universität Bayreuth": {
+      "country": "Germany",
+      "university": "Universität Bayreuth"
+    },
+    "DE|Universität Bremen": {
+      "country": "Germany",
+      "university": "Universität Bremen"
+    },
+    "DE|Universität der Künste Berlin": {
+      "country": "Germany",
+      "university": "Universität der Künste Berlin"
+    },
+    "DE|Universität Duisburg-Essen": {
+      "country": "Germany",
+      "university": "Universität Duisburg-Essen"
+    },
+    "DE|Universität Greifswald": {
+      "country": "Germany",
+      "university": "Universität Greifswald"
+    },
+    "DE|Universität Hamburg": {
+      "country": "Germany",
+      "university": "Universität Hamburg"
+    },
+    "DE|Universität Konstanz": {
+      "country": "Germany",
+      "university": "Universität Konstanz"
+    },
+    "DE|Universität Leipzig": {
+      "country": "Germany",
+      "university": "Universität Leipzig"
+    },
+    "DE|Universität Mannheim": {
+      "country": "Germany",
+      "university": "Universität Mannheim"
+    },
+    "DE|Universität Münster": {
+      "country": "Germany",
+      "university": "Universität Münster"
+    },
+    "DE|Universität Potsdam": {
+      "country": "Germany",
+      "university": "Universität Potsdam"
+    },
+    "DE|Universität Stuttgart": {
+      "country": "Germany",
+      "university": "Universität Stuttgart"
+    },
+    "DE|Universität zu Köln": {
+      "country": "Germany",
+      "university": "Universität zu Köln"
+    },
+    "DK|Arkitektskolen Aarhus": {
+      "country": "Denmark",
+      "university": "Arkitektskolen Aarhus"
+    },
+    "DK|Danmarks Medie- og Journalisthøjskole": {
+      "country": "Denmark",
+      "university": "Danmarks Medie- og Journalisthøjskole"
+    },
+    "DK|Danmarks Tekniske Universitet": {
+      "country": "Denmark",
+      "university": "Danmarks Tekniske Universitet"
+    },
+    "DK|Den Danske Scenekunstskolen": {
+      "country": "Denmark",
+      "university": "Den Danske Scenekunstskolen"
+    },
+    "DK|Det fynske Kunstakademi": {
+      "country": "Denmark",
+      "university": "Det fynske Kunstakademi"
+    },
+    "DK|Det Jyske Kunstakademi": {
+      "country": "Denmark",
+      "university": "Det Jyske Kunstakademi"
+    },
+    "DK|Det Jyske Musikkonservatorium": {
+      "country": "Denmark",
+      "university": "Det Jyske Musikkonservatorium"
+    },
+    "DK|Det Kongelige Akademi - Arkitektur, Design og Konservering": {
+      "country": "Denmark",
+      "university": "Det Kongelige Akademi - Arkitektur, Design og Konservering"
+    },
+    "DK|Det Kongelige Danske Kunstakademi, Billedkunstkolene": {
+      "country": "Denmark",
+      "university": "Det Kongelige Danske Kunstakademi, Billedkunstkolene"
+    },
+    "DK|Det Kongelige Danske Musikkonservatorium": {
+      "country": "Denmark",
+      "university": "Det Kongelige Danske Musikkonservatorium"
+    },
+    "DK|Københavns Professionshøjskole": {
+      "country": "Denmark",
+      "university": "Københavns Professionshøjskole"
+    },
+    "DK|Københavns Universitet": {
+      "country": "Denmark",
+      "university": "Københavns Universitet"
+    },
+    "DK|Professionshøjskolen Absalon": {
+      "country": "Denmark",
+      "university": "Professionshøjskolen Absalon"
+    },
+    "DK|Professionshøjskolen UC Syddanmark": {
+      "country": "Denmark",
+      "university": "Professionshøjskolen UC Syddanmark"
+    },
+    "DK|Roskilde Universitet": {
+      "country": "Denmark",
+      "university": "Roskilde Universitet"
+    },
+    "DK|Syddansk Musikkonservatorium": {
+      "country": "Denmark",
+      "university": "Syddansk Musikkonservatorium"
+    },
+    "DK|Syddansk Universitet": {
+      "country": "Denmark",
+      "university": "Syddansk Universitet"
+    },
+    "DK|UCL Erhvervsakademi og Professionshøjskole": {
+      "country": "Denmark",
+      "university": "UCL Erhvervsakademi og Professionshøjskole"
+    },
+    "DK|VIA University College": {
+      "country": "Denmark",
+      "university": "VIA University College"
+    },
+    "DK|Aalborg Universitet": {
+      "country": "Denmark",
+      "university": "Aalborg Universitet"
+    },
+    "DK|Aarhus Universitet": {
+      "country": "Denmark",
+      "university": "Aarhus Universitet"
+    },
+    "EC|Universidad San Francisco de Quito": {
+      "country": "Ecuador",
+      "university": "Universidad San Francisco de Quito"
+    },
+    "EE|Eesti Kunstiakadeemia": {
+      "country": "Estonia",
+      "university": "Eesti Kunstiakadeemia"
+    },
+    "EE|Tallinna Tehnikaülikool": {
+      "country": "Estonia",
+      "university": "Tallinna Tehnikaülikool"
+    },
+    "EE|Tallinna Ülikool": {
+      "country": "Estonia",
+      "university": "Tallinna Ülikool"
+    },
+    "EE|Tartu Ülikool": {
+      "country": "Estonia",
+      "university": "Tartu Ülikool"
+    },
+    "ES|ELISAVA Escola Superior de Disseny": {
+      "country": "Spain",
+      "university": "ELISAVA Escola Superior de Disseny"
+    },
+    "ES|Mondragon Unibertsitatea": {
+      "country": "Spain",
+      "university": "Mondragon Unibertsitatea"
+    },
+    "ES|Universidad Autónoma de Madrid": {
+      "country": "Spain",
+      "university": "Universidad Autónoma de Madrid"
+    },
+    "ES|Universidad Carlos III de Madrid": {
+      "country": "Spain",
+      "university": "Universidad Carlos III de Madrid"
+    },
+    "ES|Universidad Complutense de Madrid": {
+      "country": "Spain",
+      "university": "Universidad Complutense de Madrid"
+    },
+    "ES|Universidad de Alicante": {
+      "country": "Spain",
+      "university": "Universidad de Alicante"
+    },
+    "ES|Universidad de Almería": {
+      "country": "Spain",
+      "university": "Universidad de Almería"
+    },
+    "ES|Universidad de Cádiz": {
+      "country": "Spain",
+      "university": "Universidad de Cádiz"
+    },
+    "ES|Universidad de Cantabria": {
+      "country": "Spain",
+      "university": "Universidad de Cantabria"
+    },
+    "ES|Universidad de Castilla-La Mancha": {
+      "country": "Spain",
+      "university": "Universidad de Castilla-La Mancha"
+    },
+    "ES|Universidad de Córdoba": {
+      "country": "Spain",
+      "university": "Universidad de Córdoba"
+    },
+    "ES|Universidad de Deusto": {
+      "country": "Spain",
+      "university": "Universidad de Deusto"
+    },
+    "ES|Universidad de Extremadura": {
+      "country": "Spain",
+      "university": "Universidad de Extremadura"
+    },
+    "ES|Universidad de Granada": {
+      "country": "Spain",
+      "university": "Universidad de Granada"
+    },
+    "ES|Universidad de La Laguna": {
+      "country": "Spain",
+      "university": "Universidad de La Laguna"
+    },
+    "ES|Universidad de Málaga": {
+      "country": "Spain",
+      "university": "Universidad de Málaga"
+    },
+    "ES|Universidad de Murcia": {
+      "country": "Spain",
+      "university": "Universidad de Murcia"
+    },
+    "ES|Universidad de Navarra": {
+      "country": "Spain",
+      "university": "Universidad de Navarra"
+    },
+    "ES|Universidad de Salamanca": {
+      "country": "Spain",
+      "university": "Universidad de Salamanca"
+    },
+    "ES|Universidad de Santiago de Compostela": {
+      "country": "Spain",
+      "university": "Universidad de Santiago de Compostela"
+    },
+    "ES|Universidad de Sevilla": {
+      "country": "Spain",
+      "university": "Universidad de Sevilla"
+    },
+    "ES|Universidad de Valladolid": {
+      "country": "Spain",
+      "university": "Universidad de Valladolid"
+    },
+    "ES|Universidad de Zaragoza": {
+      "country": "Spain",
+      "university": "Universidad de Zaragoza"
+    },
+    "ES|Universidad del País Vasco": {
+      "country": "Spain",
+      "university": "Universidad del País Vasco"
+    },
+    "ES|Universidad Politécnica de Cartagena": {
+      "country": "Spain",
+      "university": "Universidad Politécnica de Cartagena"
+    },
+    "ES|Universidad Politécnica de Madrid": {
+      "country": "Spain",
+      "university": "Universidad Politécnica de Madrid"
+    },
+    "ES|Universidad Pontificia Comillas": {
+      "country": "Spain",
+      "university": "Universidad Pontificia Comillas"
+    },
+    "ES|Universidad Rey Juan Carlos": {
+      "country": "Spain",
+      "university": "Universidad Rey Juan Carlos"
+    },
+    "ES|Universidade da Coruña": {
+      "country": "Spain",
+      "university": "Universidade da Coruña"
+    },
+    "ES|Universitat Autònoma de Barcelona": {
+      "country": "Spain",
+      "university": "Universitat Autònoma de Barcelona"
+    },
+    "ES|Universitat de Barcelona": {
+      "country": "Spain",
+      "university": "Universitat de Barcelona"
+    },
+    "ES|Universitat de les Illes Balears": {
+      "country": "Spain",
+      "university": "Universitat de les Illes Balears"
+    },
+    "ES|Universitat de Lleida": {
+      "country": "Spain",
+      "university": "Universitat de Lleida"
+    },
+    "ES|Universitat de València": {
+      "country": "Spain",
+      "university": "Universitat de València"
+    },
+    "ES|Universitat Politècnica de Catalunya": {
+      "country": "Spain",
+      "university": "Universitat Politècnica de Catalunya"
+    },
+    "ES|Universitat Pompeu Fabra": {
+      "country": "Spain",
+      "university": "Universitat Pompeu Fabra"
+    },
+    "ES|Universitat Ramon Llull": {
+      "country": "Spain",
+      "university": "Universitat Ramón Llull"
+    },
+    "ES|Universitat Ramón Llull": {
+      "country": "Spain",
+      "university": "Universitat Ramón Llull"
+    },
+    "ES|Universitat Rovira i Virgili": {
+      "country": "Spain",
+      "university": "Universitat Rovira i Virgili"
+    },
+    "FI|Helsingin yliopisto / Helsingfors universitet": {
+      "country": "Finland",
+      "university": "Helsingin yliopisto / Helsingfors universitet"
+    },
+    "FI|Jyväskylän yliopisto": {
+      "country": "Finland",
+      "university": "Jyväskylän yliopisto"
+    },
+    "FI|Lapin yliopisto": {
+      "country": "Finland",
+      "university": "Lapin yliopisto"
+    },
+    "FI|Lappeenrannan teknillinen korkeakoulu": {
+      "country": "Finland",
+      "university": "Lappeenrannan teknillinen korkeakoulu"
+    },
+    "FI|Metropolia Ammattikorkeakoulu": {
+      "country": "Finland",
+      "university": "Metropolia Ammattikorkeakoulu"
+    },
+    "FI|Oulun yliopisto": {
+      "country": "Finland",
+      "university": "Oulun yliopisto"
+    },
+    "FI|Savonia-ammttikorkeakoulu": {
+      "country": "Finland",
+      "university": "Savonia-ammttikorkeakoulu"
+    },
+    "FI|Taideyliopisto": {
+      "country": "Finland",
+      "university": "Taideyliopisto"
+    },
+    "FI|Tampereen ammattikorkeakoulu": {
+      "country": "Finland",
+      "university": "Tampereen ammattikorkeakoulu"
+    },
+    "FI|Tampereen teknillinen korkeakoulu": {
+      "country": "Finland",
+      "university": "Tampereen teknillinen korkeakoulu"
+    },
+    "FI|Turun ammattikorkeakoulu": {
+      "country": "Finland",
+      "university": "Turun ammattikorkeakoulu"
+    },
+    "FI|Turun yliopisto": {
+      "country": "Finland",
+      "university": "Turun yliopisto"
+    },
+    "FI|Yrkeshögskolan Arcada": {
+      "country": "Finland",
+      "university": "Yrkeshögskolan Arcada"
+    },
+    "FI|Yrkeshögskolan Novia": {
+      "country": "Finland",
+      "university": "Yrkeshögskolan Novia"
+    },
+    "FI|Åbo Akademi": {
+      "country": "Finland",
+      "university": "Åbo Akademi"
+    },
+    "FO|Frodskaparsetur Føroya": {
+      "country": "Faroe Islands",
+      "university": "Frodskaparsetur Føroya"
+    },
+    "FO|Fródskaparsetur Føroya": {
+      "country": "Faroe Islands",
+      "university": "Frodskaparsetur Føroya"
+    },
+    "FR|Aix-Marseille Université": {
+      "country": "France",
+      "university": "Aix-Marseille Université"
+    },
+    "FR|Conservatoire National Supérieur de Musique et de Danse de Paris": {
+      "country": "France",
+      "university": "Conservatoire National Supérieur de Musique et de Danse de Paris"
+    },
+    "FR|Ecole centrale d'Electronique": {
+      "country": "France",
+      "university": "Ecole centrale d'Electronique"
+    },
+    "FR|École Centrale Marseille": {
+      "country": "France",
+      "university": "École Centrale Marseille"
+    },
+    "FR|Ecole d'Ingénieurs en Génie des Systèmes industriels": {
+      "country": "France",
+      "university": "Ecole d'Ingénieurs en Génie des Systèmes industriels"
+    },
+    "FR|École Nationale Supérieure d'Architecture de Grenoble": {
+      "country": "France",
+      "university": "École Nationale Supérieure d'Architecture de Grenoble"
+    },
+    "FR|Ecole Nationale Supérieure d'Architecture de Paris La Villette": {
+      "country": "France",
+      "university": "Ecole Nationale Supérieure d'Architecture de Paris La Villette"
+    },
+    "FR|École Nationale Supérieure d'Architecture de Paris-Belleville": {
+      "country": "France",
+      "university": "École Nationale Supérieure d'Architecture de Paris-Belleville"
+    },
+    "FR|École nationale supérieure d'architecture de Paris-La Villette": {
+      "country": "France",
+      "university": "Ecole Nationale Supérieure d'Architecture de Paris La Villette"
+    },
+    "FR|École nationale supérieure d'architecture et de paysage de Bordeaux": {
+      "country": "France",
+      "university": "École nationale supérieure d'architecture et de paysage de Bordeaux"
+    },
+    "FR|École Nationale Supérieure d'Arts Paris-Cergy": {
+      "country": "France",
+      "university": "École Nationale Supérieure d'Arts Paris-Cergy"
+    },
+    "FR|Ecole Nationale Superieure de Crèation Industrielle Paris ENSCI": {
+      "country": "France",
+      "university": "Ecole Nationale Superieure de Crèation Industrielle Paris ENSCI"
+    },
+    "FR|École nationale supérieure des mines de Paris": {
+      "country": "France",
+      "university": "École nationale supérieure des mines de Paris"
+    },
+    "FR|École pour l'Informatique et les Techniques Avancées": {
+      "country": "France",
+      "university": "École pour l'Informatique et les Techniques Avancées"
+    },
+    "FR|École Supérieure d´art du Nord-Pas de Calais/Dunkerque-Tourcoing": {
+      "country": "France",
+      "university": "École Supérieure d´art du Nord-Pas de Calais/Dunkerque-Tourcoing"
+    },
+    "FR|INSA Institut National des Sciences Appliquées de Lyon": {
+      "country": "France",
+      "university": "INSA Institut National des Sciences Appliquées de Lyon"
+    },
+    "FR|INSA Institut National des Sciences Appliquées de Strasbourg": {
+      "country": "France",
+      "university": "INSA Institut National des Sciences Appliquées de Strasbourg"
+    },
+    "FR|Institut d'études politiques d'Aix-en-Provence": {
+      "country": "France",
+      "university": "Institut d'études politiques d'Aix-en-Provence"
+    },
+    "FR|Institut d'Etudes Politiques de Lille": {
+      "country": "France",
+      "university": "Institut d'études politiques de Lille"
+    },
+    "FR|Institut d'études politiques de Lille": {
+      "country": "France",
+      "university": "Institut d'études politiques de Lille"
+    },
+    "FR|Institut d'Etudes Politiques de Lyon": {
+      "country": "France",
+      "university": "Institut d'études politiques de Lyon"
+    },
+    "FR|Institut d'études politiques de Lyon": {
+      "country": "France",
+      "university": "Institut d'études politiques de Lyon"
+    },
+    "FR|Institut Eurecom, Ecole d'Ingenieurs & Centre de Recherche": {
+      "country": "France",
+      "university": "Institut Eurecom, Ecole d'Ingenieurs & Centre de Recherche"
+    },
+    "FR|Institut national des sciences appliquées de Toulouse (INSA)": {
+      "country": "France",
+      "university": "Institut national des sciences appliquées de Toulouse (INSA)"
+    },
+    "FR|Institut National des Sciences Appliquées de Toulouse (INSA)": {
+      "country": "France",
+      "university": "Institut national des sciences appliquées de Toulouse (INSA)"
+    },
+    "FR|Institut national polytechnique de Toulouse": {
+      "country": "France",
+      "university": "Institut national polytechnique de Toulouse"
+    },
+    "FR|Institut polytechnique de Grenoble": {
+      "country": "France",
+      "university": "Institut Polytechnique de Grenoble"
+    },
+    "FR|Institut Polytechnique de Grenoble": {
+      "country": "France",
+      "university": "Institut Polytechnique de Grenoble"
+    },
+    "FR|Institut Superieure du Commerce": {
+      "country": "France",
+      "university": "Institut Superieure du Commerce"
+    },
+    "FR|Nantes Université": {
+      "country": "France",
+      "university": "Nantes Université"
+    },
+    "FR|NEOMA Business School": {
+      "country": "France",
+      "university": "NEOMA Business School"
+    },
+    "FR|OECD - Organisation for Economic Co-operation and Development": {
+      "country": "France",
+      "university": "OECD - Organisation for Economic Co-operation and Development"
+    },
+    "FR|Rennes School of Business": {
+      "country": "France",
+      "university": "Rennes School of Business"
+    },
+    "FR|Sciences Po Toulouse": {
+      "country": "France",
+      "university": "Sciences Po Toulouse"
+    },
+    "FR|Sorbonne Université": {
+      "country": "France",
+      "university": "Sorbonne Université"
+    },
+    "FR|Université catholique de Lille": {
+      "country": "France",
+      "university": "Université catholique de Lille"
+    },
+    "FR|Université catholique de Lyon": {
+      "country": "France",
+      "university": "Université catholique de Lyon"
+    },
+    "FR|Université Claude Bernard Lyon 1": {
+      "country": "France",
+      "university": "Université Claude Bernard Lyon 1"
+    },
+    "FR|Université Clermont Auvergne": {
+      "country": "France",
+      "university": "Université Clermont Auvergne"
+    },
+    "FR|Université Côte d'Azur": {
+      "country": "France",
+      "university": "Université Côte d'Azur"
+    },
+    "FR|Université de Bourgogne": {
+      "country": "France",
+      "university": "Université de Bourgogne"
+    },
+    "FR|Université de Lille": {
+      "country": "France",
+      "university": "Université de Lille"
+    },
+    "FR|Université de Limoges": {
+      "country": "France",
+      "university": "Université de Limoges"
+    },
+    "FR|Université de Montpellier": {
+      "country": "France",
+      "university": "Université de Montpellier"
+    },
+    "FR|Université de Poitiers": {
+      "country": "France",
+      "university": "Université de Poitiers"
+    },
+    "FR|Université de Strasbourg": {
+      "country": "France",
+      "university": "Université de Strasbourg"
+    },
+    "FR|Université de Toulon": {
+      "country": "France",
+      "university": "Université de Toulon"
+    },
+    "FR|Université de Tours": {
+      "country": "France",
+      "university": "Université de Tours"
+    },
+    "FR|Université Grenoble Alpes": {
+      "country": "France",
+      "university": "Université Grenoble Alpes"
+    },
+    "FR|Université Jean Monnet Saint-Etienne": {
+      "country": "France",
+      "university": "Université Jean Monnet Saint-Etienne"
+    },
+    "FR|Université Jean Moulin - Lyon 3": {
+      "country": "France",
+      "university": "Université Jean Moulin - Lyon 3"
+    },
+    "FR|Université Paris 1 Panthéon Sorbonne": {
+      "country": "France",
+      "university": "Université Paris 1 Panthéon Sorbonne"
+    },
+    "FR|Université Paris Cité": {
+      "country": "France",
+      "university": "Université Paris Cité"
+    },
+    "FR|Université Paris Nanterre": {
+      "country": "France",
+      "university": "Université Paris Nanterre"
+    },
+    "FR|Université Paris-Saclay": {
+      "country": "France",
+      "university": "Université Paris-Saclay"
+    },
+    "FR|Université Rennes II": {
+      "country": "France",
+      "university": "Université Rennes II"
+    },
+    "FR|Université Savoie Mont Blanc": {
+      "country": "France",
+      "university": "Université Savoie Mont Blanc"
+    },
+    "FR|Université Toulouse - Jean Jaurès": {
+      "country": "France",
+      "university": "Université Toulouse - Jean Jaurès"
+    },
+    "GB|Aston University": {
+      "country": "United Kingdom",
+      "university": "Aston University"
+    },
+    "GB|Bangor University": {
+      "country": "United Kingdom",
+      "university": "Bangor University"
+    },
+    "GB|Cardiff University": {
+      "country": "United Kingdom",
+      "university": "Cardiff University"
+    },
+    "GB|Coventry University": {
+      "country": "United Kingdom",
+      "university": "Coventry University"
+    },
+    "GB|Edinburgh Napier University": {
+      "country": "United Kingdom",
+      "university": "Edinburgh Napier University"
+    },
+    "GB|Goldsmiths, University of London": {
+      "country": "United Kingdom",
+      "university": "Goldsmiths, University of London"
+    },
+    "GB|King's College London": {
+      "country": "United Kingdom",
+      "university": "King's College London"
+    },
+    "GB|Leeds Beckett University": {
+      "country": "United Kingdom",
+      "university": "Leeds Beckett University"
+    },
+    "GB|London Metropolitan University": {
+      "country": "United Kingdom",
+      "university": "London Metropolitan University"
+    },
+    "GB|Loughborough University": {
+      "country": "United Kingdom",
+      "university": "Loughborough University"
+    },
+    "GB|Newcastle University": {
+      "country": "United Kingdom",
+      "university": "Newcastle University"
+    },
+    "GB|Queen Mary University of London": {
+      "country": "United Kingdom",
+      "university": "Queen Mary, University of London"
+    },
+    "GB|The University of Edinburgh": {
+      "country": "United Kingdom",
+      "university": "The University of Edinburgh"
+    },
+    "GB|University College London": {
+      "country": "United Kingdom",
+      "university": "University College London"
+    },
+    "GB|University of Birmingham": {
+      "country": "United Kingdom",
+      "university": "University of Birmingham"
+    },
+    "GB|University of Cambridge": {
+      "country": "United Kingdom",
+      "university": "University of Cambridge"
+    },
+    "GB|University of Chichester": {
+      "country": "United Kingdom",
+      "university": "University of Chichester"
+    },
+    "GB|University of Durham": {
+      "country": "United Kingdom",
+      "university": "University of Durham"
+    },
+    "GB|University of Glasgow": {
+      "country": "United Kingdom",
+      "university": "University of Glasgow"
+    },
+    "GB|University of Leeds": {
+      "country": "United Kingdom",
+      "university": "University of Leeds"
+    },
+    "GB|University of Roehampton": {
+      "country": "United Kingdom",
+      "university": "University of Roehampton"
+    },
+    "GB|University of South Wales": {
+      "country": "United Kingdom",
+      "university": "University of South Wales"
+    },
+    "GB|University of Southampton": {
+      "country": "United Kingdom",
+      "university": "University of Southampton"
+    },
+    "GB|University of Stirling": {
+      "country": "United Kingdom",
+      "university": "University of Stirling"
+    },
+    "GB|University of Strathclyde": {
+      "country": "United Kingdom",
+      "university": "University of Strathclyde"
+    },
+    "GB|University of the Highlands and Islands": {
+      "country": "United Kingdom",
+      "university": "University of the Highlands and Islands"
+    },
+    "GB|University of York": {
+      "country": "United Kingdom",
+      "university": "University of York"
+    },
+    "GH|University of Education": {
+      "country": "Ghana",
+      "university": "University of Education"
+    },
+    "GH|University of Ghana": {
+      "country": "Ghana",
+      "university": "University of Ghana"
+    },
+    "GL|Grønlands universitet Ilisimatusarfik": {
+      "country": "Greenland",
+      "university": "Grønlands universitet Ilisimatusarfik"
+    },
+    "GR|Aristotle University of Thessaloniki": {
+      "country": "Greece",
+      "university": "Aristotle University of Thessaloniki"
+    },
+    "GR|Athens University of Economics and Business": {
+      "country": "Greece",
+      "university": "Athens University of Economics and Business"
+    },
+    "GR|National Technical University of Athens": {
+      "country": "Greece",
+      "university": "National Technical University of Athens"
+    },
+    "GR|University of Crete": {
+      "country": "Greece",
+      "university": "University of Crete"
+    },
+    "GR|University of Patras": {
+      "country": "Greece",
+      "university": "University of Patras"
+    },
+    "GR|University of the Aegean": {
+      "country": "Greece",
+      "university": "University of the Aegean"
+    },
+    "HK|The Hong Kong Polytechnic University": {
+      "country": "Hong Kong",
+      "university": "The Hong Kong Polytechnic University"
+    },
+    "HR|Sveucilište u Splitu": {
+      "country": "Croatia",
+      "university": "Sveučilište u Splitu"
+    },
+    "HR|Sveucilište u Zagrebu": {
+      "country": "Croatia",
+      "university": "Sveučilište u Zagrebu"
+    },
+    "HU|Budapesti Muszaki és Gazdaságtudományi Egyetem": {
+      "country": "Hungary",
+      "university": "Budapesti Műszaki és Gazdaságtudományi Egyetem"
+    },
+    "HU|Eötvös Loránd Tudományegyetem": {
+      "country": "Hungary",
+      "university": "Eötvös Loránd Tudományegyetem"
+    },
+    "HU|IBS Nemzetközi Üzleti Foiskola": {
+      "country": "Hungary",
+      "university": "IBS Nemzetközi Üzleti Főiskola"
+    },
+    "HU|Magyar Agrár- és Élettudományi Egyetem": {
+      "country": "Hungary",
+      "university": "Magyar Agrár- és Élettudományi Egyetem"
+    },
+    "HU|Óbudai Egyetem": {
+      "country": "Hungary",
+      "university": "Óbudai Egyetem"
+    },
+    "ID|Institut Teknologi Sepuluh Nopember Surabaja": {
+      "country": "Indonesia",
+      "university": "Institut Teknologi Sepuluh Nopember Surabaja"
+    },
+    "ID|Universitas Gadjah Mada": {
+      "country": "Indonesia",
+      "university": "Universitas Gadjah Mada"
+    },
+    "ID|Universitas Udayana": {
+      "country": "Indonesia",
+      "university": "Universitas Udayana"
+    },
+    "IE|National University of Ireland, Maynooth": {
+      "country": "Ireland",
+      "university": "National University of Ireland, Maynooth"
+    },
+    "IE|Technological University Dublin": {
+      "country": "Ireland",
+      "university": "Technological University Dublin"
+    },
+    "IN|Christ": {
+      "country": "India",
+      "university": "Christ"
+    },
+    "IN|Christ University": {
+      "country": "India",
+      "university": "Christ"
+    },
+    "IN|Indian Institute of Technology, Delhi": {
+      "country": "India",
+      "university": "Indian Institute of Technology, Delhi"
+    },
+    "IN|Indian Institute of Technology, Madras": {
+      "country": "India",
+      "university": "Indian Institute of Technology, Madras"
+    },
+    "IS|Háskóli Íslands": {
+      "country": "Iceland",
+      "university": "Háskóli Íslands"
+    },
+    "IS|Háskólinn á Akureyri": {
+      "country": "Iceland",
+      "university": "Háskólinn á Akureyri"
+    },
+    "IS|Háskólinn í Reykjavík": {
+      "country": "Iceland",
+      "university": "Háskólinn í Reykjavík"
+    },
+    "IS|Listaháskóli Íslands": {
+      "country": "Iceland",
+      "university": "Listaháskóli Íslands"
+    },
+    "IT|Accademia Belle Arti di Brera": {
+      "country": "Italy",
+      "university": "Accademia Belle Arti di Brera"
+    },
+    "IT|Conservatorio di Musica \"Santa Cecilia\"": {
+      "country": "Italy",
+      "university": "Conservatorio di Musica 'Santa Cecilia'"
+    },
+    "IT|Conservatorio di Musica santa Cecilia": {
+      "country": "Italy",
+      "university": "Conservatorio di Musica 'Santa Cecilia'"
+    },
+    "IT|Libera Università 'Maria SS Assunta'": {
+      "country": "Italy",
+      "university": "Libera Università 'Maria SS Assunta'"
+    },
+    "IT|Libera Università di Bolzano": {
+      "country": "Italy",
+      "university": "Libera Università di Bolzano"
+    },
+    "IT|Politecnico di Milano": {
+      "country": "Italy",
+      "university": "Politecnico di Milano"
+    },
+    "IT|Politecnico di Torino": {
+      "country": "Italy",
+      "university": "Politecnico di Torino"
+    },
+    "IT|Università Ca' Foscari di Venezia": {
+      "country": "Italy",
+      "university": "Università Ca' Foscari di Venezia"
+    },
+    "IT|Università Cattolica del Sacro Cuore, Milano": {
+      "country": "Italy",
+      "university": "Università Cattolica del Sacro Cuore, Milano"
+    },
+    "IT|Università degli Studi 'Federico II' di Napoli": {
+      "country": "Italy",
+      "university": "Università degli Studi 'Federico II' di Napoli"
+    },
+    "IT|Università degli Studi di Bergamo": {
+      "country": "Italy",
+      "university": "Università degli Studi di Bergamo"
+    },
+    "IT|Università degli Studi di Bologna": {
+      "country": "Italy",
+      "university": "Università degli Studi di Bologna"
+    },
+    "IT|Università degli Studi di Cagliari": {
+      "country": "Italy",
+      "university": "Università degli Studi di Cagliari"
+    },
+    "IT|Università degli Studi di Catania": {
+      "country": "Italy",
+      "university": "Università degli Studi di Catania"
+    },
+    "IT|Università degli Studi di Firenze": {
+      "country": "Italy",
+      "university": "Università degli Studi di Firenze"
+    },
+    "IT|Università degli Studi di Genova": {
+      "country": "Italy",
+      "university": "Università degli Studi di Genova"
+    },
+    "IT|Università degli Studi di Messina": {
+      "country": "Italy",
+      "university": "Università degli Studi di Messina"
+    },
+    "IT|Università degli Studi di Milano": {
+      "country": "Italy",
+      "university": "Università degli Studi di Milano"
+    },
+    "IT|Università degli Studi di Milano-Bicocca": {
+      "country": "Italy",
+      "university": "Università degli Studi di Milano-Bicocca"
+    },
+    "IT|Università degli Studi di Modena e Reggio Emilia": {
+      "country": "Italy",
+      "university": "Università degli Studi di Modena e Reggio Emilia"
+    },
+    "IT|Università degli Studi di Padova": {
+      "country": "Italy",
+      "university": "Università degli Studi di Padova"
+    },
+    "IT|Università degli Studi di Parma": {
+      "country": "Italy",
+      "university": "Università degli Studi di Parma"
+    },
+    "IT|Università degli Studi di Pavia": {
+      "country": "Italy",
+      "university": "Università degli Studi di Pavia"
+    },
+    "IT|Università degli Studi di Perugia": {
+      "country": "Italy",
+      "university": "Università degli Studi di Perugia"
+    },
+    "IT|Università degli Studi di Pisa": {
+      "country": "Italy",
+      "university": "Università degli Studi di Pisa"
+    },
+    "IT|Università degli Studi di Roma 'La Sapienza'": {
+      "country": "Italy",
+      "university": "Università degli Studi di Roma 'La Sapienza'"
+    },
+    "IT|Università degli Studi di Roma Tor Vergata": {
+      "country": "Italy",
+      "university": "Università degli Studi di Roma Tor Vergata"
+    },
+    "IT|Università degli Studi di Roma Tre": {
+      "country": "Italy",
+      "university": "Università degli Studi di Roma Tre"
+    },
+    "IT|Università degli Studi di Salerno": {
+      "country": "Italy",
+      "university": "Università degli Studi di Salerno"
+    },
+    "IT|Università degli Studi di Siena": {
+      "country": "Italy",
+      "university": "Università degli Studi di Siena"
+    },
+    "IT|Università degli Studi di Torino": {
+      "country": "Italy",
+      "university": "Università degli Studi di Torino"
+    },
+    "IT|Università degli Studi di Trento": {
+      "country": "Italy",
+      "university": "Università degli Studi di Trento"
+    },
+    "IT|Università degli Studi di Trieste": {
+      "country": "Italy",
+      "university": "Università degli Studi di Trieste"
+    },
+    "IT|Università degli Studi di Udine": {
+      "country": "Italy",
+      "university": "Università degli Studi di Udine"
+    },
+    "IT|Università degli Studi di Verona": {
+      "country": "Italy",
+      "university": "Università degli Studi di Verona"
+    },
+    "IT|Università del Salento": {
+      "country": "Italy",
+      "university": "Università del Salento"
+    },
+    "IT|Università Europea di Roma": {
+      "country": "Italy",
+      "university": "Università Europea di Roma"
+    },
+    "JP|Chiba Daigaku": {
+      "country": "Japan",
+      "university": "Chiba Daigaku"
+    },
+    "JP|Doshisha University": {
+      "country": "Japan",
+      "university": "Doshisha University"
+    },
+    "JP|Ehime Daigaku": {
+      "country": "Japan",
+      "university": "Ehime Daigaku"
+    },
+    "JP|Kwansei Gakuin University": {
+      "country": "Japan",
+      "university": "Kwansei Gakuin University"
+    },
+    "JP|Kyoto University": {
+      "country": "Japan",
+      "university": "Kyoto University"
+    },
+    "JP|Nagoya University": {
+      "country": "Japan",
+      "university": "Nagoya University"
+    },
+    "JP|Osaka Furitsu Daigaku": {
+      "country": "Japan",
+      "university": "Osaka Furitsu Daigaku"
+    },
+    "JP|The University of Tokyo": {
+      "country": "Japan",
+      "university": "The University of Tokyo"
+    },
+    "JP|Tokyo Kogyo Daigaku": {
+      "country": "Japan",
+      "university": "Tokyo Kogyo Daigaku"
+    },
+    "JP|Toyama Daigaku": {
+      "country": "Japan",
+      "university": "Toyama Daigaku"
+    },
+    "JP|Waseda University": {
+      "country": "Japan",
+      "university": "Waseda University"
+    },
+    "JP|Yamanashi Gakuin Daigaku": {
+      "country": "Japan",
+      "university": "Yamanashi Gakuin Daigaku"
+    },
+    "KE|Kanyakoo Self Help Initiative": {
+      "country": "Kenya",
+      "university": "Kanyakoo Self Help Initiative"
+    },
+    "KR|Ajou University": {
+      "country": "South Korea",
+      "university": "Ajou University"
+    },
+    "KR|Chung-Ang University": {
+      "country": "South Korea",
+      "university": "Chung-Ang University"
+    },
+    "KR|Dongguk University": {
+      "country": "South Korea",
+      "university": "Dongguk University"
+    },
+    "KR|Ewha Womans University": {
+      "country": "South Korea",
+      "university": "Ewha Womans University"
+    },
+    "KR|Konkuk University": {
+      "country": "South Korea",
+      "university": "Konkuk University"
+    },
+    "KR|Korea Advanced Institute of Science and Technology": {
+      "country": "South Korea",
+      "university": "Korea Advanced Institute of Science and Technology"
+    },
+    "KR|Pohang University of Science and Technology": {
+      "country": "South Korea",
+      "university": "Pohang University of Science and Technology"
+    },
+    "KR|Pukyong National University": {
+      "country": "South Korea",
+      "university": "Pukyong National University"
+    },
+    "KR|Pusan National University": {
+      "country": "South Korea",
+      "university": "Pusan National University"
+    },
+    "KR|Seoul National University": {
+      "country": "South Korea",
+      "university": "Seoul National University"
+    },
+    "KR|Sungkyunkwan University": {
+      "country": "South Korea",
+      "university": "Sungkyunkwan University"
+    },
+    "LI|Fachhochshule Liechtenstein": {
+      "country": "Liechtenstein",
+      "university": "Fachhochshule Liechtenstein"
+    },
+    "LI|Universität Liechtenstein": {
+      "country": "Liechtenstein",
+      "university": "Universität Liechtenstein"
+    },
+    "LT|Kauno Technologijos Universitetas": {
+      "country": "Lithuania",
+      "university": "Kauno Technologijos Universitetas"
+    },
+    "LT|Lietuvos Sporto Universitetas": {
+      "country": "Lithuania",
+      "university": "Lietuvos Sporto Universitetas"
+    },
+    "LT|Vilniaus Universitetas": {
+      "country": "Lithuania",
+      "university": "Vilniaus Universitetas"
+    },
+    "LV|Latvijas Universitate": {
+      "country": "Latvia",
+      "university": "Latvijas Universitāte"
+    },
+    "LV|Rigas Tehniska universitate": {
+      "country": "Latvia",
+      "university": "Rīgas Tehniskā universitāte"
+    },
+    "MW|Kamuzu University of Health Sciences": {
+      "country": "Malawi",
+      "university": "Kamuzu University of Health Sciences"
+    },
+    "MW|Malawi University of Science and Technology": {
+      "country": "Malawi",
+      "university": "Malawi University of Science and Technology"
+    },
+    "MX|Instituto Tecnológico y de Estudios Superiores de Monterrey": {
+      "country": "Mexico",
+      "university": "Instituto Tecnológico y de Estudios Superiores de Monterrey"
+    },
+    "NA|University of Namibia": {
+      "country": "Namibia",
+      "university": "University of Namibia"
+    },
+    "NL|Amsterdamse Hogeschool voor de Kunsten": {
+      "country": "Netherlands",
+      "university": "Amsterdamse Hogeschool voor de Kunsten"
+    },
+    "NL|ArtEZ hogeschool voor de kunsten": {
+      "country": "Netherlands",
+      "university": "ArtEZ hogeschool voor de kunsten"
+    },
+    "NL|Avans Hogeschool": {
+      "country": "Netherlands",
+      "university": "Avans Hogeschool"
+    },
+    "NL|Erasmus Universiteit Rotterdam": {
+      "country": "Netherlands",
+      "university": "Erasmus Universiteit Rotterdam"
+    },
+    "NL|Fontys Hogescholen": {
+      "country": "Netherlands",
+      "university": "Fontys Hogescholen"
+    },
+    "NL|Hanzehogeschool Groningen": {
+      "country": "Netherlands",
+      "university": "Hanzehogeschool Groningen"
+    },
+    "NL|Hogeschool Rotterdam": {
+      "country": "Netherlands",
+      "university": "Hogeschool Rotterdam"
+    },
+    "NL|Hogeschool van Amsterdam": {
+      "country": "Netherlands",
+      "university": "Hogeschool van Amsterdam"
+    },
+    "NL|Hogeschool Van Hall Larenstein": {
+      "country": "Netherlands",
+      "university": "Hogeschool Van Hall Larenstein"
+    },
+    "NL|Radboud Universiteit": {
+      "country": "Netherlands",
+      "university": "Radboud Universiteit"
+    },
+    "NL|Rijksuniversiteit Groningen": {
+      "country": "Netherlands",
+      "university": "Rijksuniversiteit Groningen"
+    },
+    "NL|Saxion Hogeschool": {
+      "country": "Netherlands",
+      "university": "Saxion Hogeschool"
+    },
+    "NL|Technische Universiteit Delft": {
+      "country": "Netherlands",
+      "university": "Technische Universiteit Delft"
+    },
+    "NL|Technische Universiteit Eindhoven": {
+      "country": "Netherlands",
+      "university": "Technische Universiteit Eindhoven"
+    },
+    "NL|Universiteit Leiden": {
+      "country": "Netherlands",
+      "university": "Universiteit Leiden"
+    },
+    "NL|Universiteit Maastricht": {
+      "country": "Netherlands",
+      "university": "Universiteit Maastricht"
+    },
+    "NL|Universiteit Twente": {
+      "country": "Netherlands",
+      "university": "Universiteit Twente"
+    },
+    "NL|Universiteit Utrecht": {
+      "country": "Netherlands",
+      "university": "Universiteit Utrecht"
+    },
+    "NL|Universiteit van Amsterdam": {
+      "country": "Netherlands",
+      "university": "Universiteit van Amsterdam"
+    },
+    "NL|Wageningen University & Research": {
+      "country": "Netherlands",
+      "university": "Wageningen University & Research"
+    },
+    "NP|Kathmandu University": {
+      "country": "Nepal",
+      "university": "Kathmandu University"
+    },
+    "NZ|The University of Auckland": {
+      "country": "New Zealand",
+      "university": "The University of Auckland"
+    },
+    "NZ|University of Otago": {
+      "country": "New Zealand",
+      "university": "University of Otago"
+    },
+    "PA|Universidad Tecnológica de Panamá": {
+      "country": "Panama",
+      "university": "Universidad Tecnológica de Panamá"
+    },
+    "PE|Pontificia Universidad Católica del Perú": {
+      "country": "Peru",
+      "university": "Pontificia Universidad Católica del Perú"
+    },
+    "PL|Akademia Sztuk Pieknych im. Eugeniusza Gepperta we Wroclawiu": {
+      "country": "Poland",
+      "university": "Akademia Sztuk Pieknych im. Eugeniusza Gepperta we Wroclawiu"
+    },
+    "PL|Politechnika Gdanska": {
+      "country": "Poland",
+      "university": "Politechnika Gdanska"
+    },
+    "PL|Politechnika Krakowska im. Tadeusza Kosciuszki": {
+      "country": "Poland",
+      "university": "Politechnika Krakowska im. Tadeusza Kościuszki"
+    },
+    "PL|Politechnika Warszawska": {
+      "country": "Poland",
+      "university": "Politechnika Warszawska"
+    },
+    "PL|Uniwersytet Ekonomiczny w Poznaniu": {
+      "country": "Poland",
+      "university": "Uniwersytet Ekonomiczny w Poznaniu"
+    },
+    "PL|Uniwersytet Gdanski": {
+      "country": "Poland",
+      "university": "Uniwersytet Gdanski"
+    },
+    "PL|Uniwersytet im. Adama Mickiewicza w Poznaniu": {
+      "country": "Poland",
+      "university": "Uniwersytet im. Adama Mickiewicza w Poznaniu"
+    },
+    "PL|Uniwersytet Jagiellonski w Krakowie": {
+      "country": "Poland",
+      "university": "Uniwersytet Jagiellonski w Krakowie"
+    },
+    "PL|Uniwersytet Wroclawski": {
+      "country": "Poland",
+      "university": "Uniwersytet Wroclawski"
+    },
+    "PT|Escola Náutica Infante D. Henrique": {
+      "country": "Portugal",
+      "university": "Escola Náutica Infante D. Henrique"
+    },
+    "PT|Escola Superior Artística do Porto": {
+      "country": "Portugal",
+      "university": "Escola Superior Artística do Porto"
+    },
+    "PT|Instituto Superior Tecnico": {
+      "country": "Portugal",
+      "university": "Instituto Superior Técnico"
+    },
+    "PT|Universidade Autónoma de Lisboa Luís de Camões": {
+      "country": "Portugal",
+      "university": "Universidade Autónoma de Lisboa Luís de Camões"
+    },
+    "PT|Universidade de Aveiro": {
+      "country": "Portugal",
+      "university": "Universidade de Aveiro"
+    },
+    "PT|Universidade de Coimbra": {
+      "country": "Portugal",
+      "university": "Universidade de Coimbra"
+    },
+    "PT|Universidade de Lisboa": {
+      "country": "Portugal",
+      "university": "Universidade de Lisboa"
+    },
+    "PT|Universidade do Algarve": {
+      "country": "Portugal",
+      "university": "Universidade do Algarve"
+    },
+    "PT|Universidade do Minho": {
+      "country": "Portugal",
+      "university": "Universidade do Minho"
+    },
+    "PT|Universidade do Porto": {
+      "country": "Portugal",
+      "university": "Universidade do Porto"
+    },
+    "PT|Universidade Europeia": {
+      "country": "Portugal",
+      "university": "Universidade Europeia"
+    },
+    "PT|Universidade Nova de Lisboa": {
+      "country": "Portugal",
+      "university": "Universidade Nova de Lisboa"
+    },
+    "RO|Universitatea 'Babes-Bolyai' din Cluj-Napoca": {
+      "country": "Romania",
+      "university": "Universitatea 'Babes-Bolyai' din Cluj-Napoca"
+    },
+    "RO|Universitatea de Vest din Timisoara": {
+      "country": "Romania",
+      "university": "Universitatea de Vest din Timisoara"
+    },
+    "RO|Universitatea din Bucuresti": {
+      "country": "Romania",
+      "university": "Universitatea din Bucuresti"
+    },
+    "RU|St Petersburg State University": {
+      "country": "Russia",
+      "university": "St Petersburg State University"
+    },
+    "SE|Chalmers tekniska högskola": {
+      "country": "Sweden",
+      "university": "Chalmers Tekniska Högskola"
+    },
+    "SE|Göteborgs universitet": {
+      "country": "Sweden",
+      "university": "Göteborgs universitet"
+    },
+    "SE|Jönköping University": {
+      "country": "Sweden",
+      "university": "Stiftelsen Högskolan i Jönköping"
+    },
+    "SE|Karlstads universitet": {
+      "country": "Sweden",
+      "university": "Karlstads universitet"
+    },
+    "SE|Karolinska Institutet": {
+      "country": "Sweden",
+      "university": "Karolinska Institutet"
+    },
+    "SE|Kungliga Tekniska högskolan": {
+      "country": "Sweden",
+      "university": "Kungliga Tekniska Högskolan"
+    },
+    "SE|Linköpings universitet": {
+      "country": "Sweden",
+      "university": "Linköpings universitet"
+    },
+    "SE|Linnéuniversitetet": {
+      "country": "Sweden",
+      "university": "Linnéuniversitetet"
+    },
+    "SE|Lunds universitet": {
+      "country": "Sweden",
+      "university": "Lunds universitet"
+    },
+    "SE|Malmö universitet": {
+      "country": "Sweden",
+      "university": "Malmö universitet"
+    },
+    "SE|Malmö Universitet": {
+      "country": "Sweden",
+      "university": "Malmö universitet"
+    },
+    "SE|Mittuniversitetet": {
+      "country": "Sweden",
+      "university": "Mittuniversitetet"
+    },
+    "SE|Musikhögskolan i Malmö, Lunds universitet": {
+      "country": "Sweden",
+      "university": "Musikhögskolan i Malmö, Lunds universitet"
+    },
+    "SE|Stockholms konstnärliga högskola": {
+      "country": "Sweden",
+      "university": "Stockholms konstnärliga högskola"
+    },
+    "SE|Stockholms universitet": {
+      "country": "Sweden",
+      "university": "Stockholms universitet"
+    },
+    "SE|Stockholms Universitet": {
+      "country": "Sweden",
+      "university": "Stockholms universitet"
+    },
+    "SE|Teknisk högskola Lund": {
+      "country": "Sweden",
+      "university": "Teknisk högskola Lund"
+    },
+    "SE|Umeå universitet": {
+      "country": "Sweden",
+      "university": "Umeå universitet"
+    },
+    "SE|Uppsala universitet": {
+      "country": "Sweden",
+      "university": "Uppsala universitet"
+    },
+    "SE|Örebro universitet": {
+      "country": "Sweden",
+      "university": "Örebro universitet"
+    },
+    "SG|Nanyang Technological University": {
+      "country": "Singapore",
+      "university": "Nanyang Technological University"
+    },
+    "SG|National University of Singapore": {
+      "country": "Singapore",
+      "university": "National University of Singapore"
+    },
+    "SI|Univerza na Primorskem": {
+      "country": "Slovenia",
+      "university": "Univerza na Primorskem"
+    },
+    "SI|Univerza v Ljubljani": {
+      "country": "Slovenia",
+      "university": "Univerza v Ljubljani"
+    },
+    "SI|Univerza v Mariboru": {
+      "country": "Slovenia",
+      "university": "Univerza v Mariboru"
+    },
+    "SK|Slovenská technická univerzita v Bratislave": {
+      "country": "Slovakia",
+      "university": "Slovenská technická univerzita v Bratislave"
+    },
+    "SK|Univerzita Komenského v Bratislave": {
+      "country": "Slovakia",
+      "university": "Univerzita Komenského v Bratislave"
+    },
+    "TH|Bangkok University": {
+      "country": "Thailand",
+      "university": "Bangkok University"
+    },
+    "TH|Burapha University": {
+      "country": "Thailand",
+      "university": "Burapha University"
+    },
+    "TR|Bogaziçi Üniversitesi": {
+      "country": "Turkey",
+      "university": "Boğaziçi Üniversitesi"
+    },
+    "TR|Ihsan Dogramaci Bilkent Üniversitesi": {
+      "country": "Turkey",
+      "university": "İhsan Dogramaci Bilkent Üniversitesi"
+    },
+    "TR|Yildiz Teknik Üniversitesi": {
+      "country": "Turkey",
+      "university": "Yildiz Teknik Üniversitesi"
+    },
+    "TW|Chang Gung University": {
+      "country": "Taiwan",
+      "university": "Chang Gung University"
+    },
+    "TW|National Taiwan University of Science and Technology": {
+      "country": "Taiwan",
+      "university": "National Taiwan University of Science and Technology"
+    },
+    "TZ|Muhimbili University of Health and Allied Sciences": {
+      "country": "Tanzania",
+      "university": "Muhimbili University of Health and Allied Sciences"
+    },
+    "TZ|University of Dar es Salaam": {
+      "country": "Tanzania",
+      "university": "University of Dar es Salaam"
+    },
+    "UG|Makerere University": {
+      "country": "Uganda",
+      "university": "Makerere University"
+    },
+    "US|Augsburg University": {
+      "country": "USA",
+      "university": "Augsburg University"
+    },
+    "US|California State University - San Marcos": {
+      "country": "USA",
+      "university": "California State University, San Marcos"
+    },
+    "US|California State University Monterey Bay": {
+      "country": "USA",
+      "university": "California State University Monterey Bay"
+    },
+    "US|California State University-Los Angeles": {
+      "country": "USA",
+      "university": "California State University, Los Angeles"
+    },
+    "US|Chatham University": {
+      "country": "USA",
+      "university": "Chatham University"
+    },
+    "US|Colorado School of Mines": {
+      "country": "USA",
+      "university": "Colorado School of Mines"
+    },
+    "US|Hawaii Pacific University": {
+      "country": "USA",
+      "university": "Hawaii Pacific University"
+    },
+    "US|Michigan Technological University": {
+      "country": "USA",
+      "university": "Michigan Technological University"
+    },
+    "US|Montana State University-Bozeman": {
+      "country": "USA",
+      "university": "Montana State University-Bozeman"
+    },
+    "US|Pacific Lutheran University": {
+      "country": "USA",
+      "university": "Pacific Lutheran University"
+    },
+    "US|Texas A&M University-College Station": {
+      "country": "USA",
+      "university": "Texas A&M University-College Station"
+    },
+    "US|Texas Tech University": {
+      "country": "USA",
+      "university": "Texas Tech University"
+    },
+    "US|The Ohio State University": {
+      "country": "USA",
+      "university": "The Ohio State University"
+    },
+    "US|University of California, Berkeley": {
+      "country": "USA",
+      "university": "University of California, Berkeley"
+    },
+    "US|University of California, Davis": {
+      "country": "USA",
+      "university": "University of California, Davis"
+    },
+    "US|University of California, Irvine": {
+      "country": "USA",
+      "university": "University of California, Irvine"
+    },
+    "US|University of California, San Diego": {
+      "country": "USA",
+      "university": "University of California, San Diego"
+    },
+    "US|University of California, Santa Barbara": {
+      "country": "USA",
+      "university": "University of California, Santa Barbara"
+    },
+    "US|University of California, Santa Cruz": {
+      "country": "USA",
+      "university": "University of California, Santa Cruz"
+    },
+    "US|University of Hawaii at Manoa": {
+      "country": "USA",
+      "university": "University of Hawaii at Manoa"
+    },
+    "US|University of Maryland at College Park": {
+      "country": "USA",
+      "university": "University of Maryland at College Park"
+    },
+    "US|University of Minnesota": {
+      "country": "USA",
+      "university": "University of Minnesota"
+    },
+    "US|University of North Dakota": {
+      "country": "USA",
+      "university": "University of North Dakota"
+    },
+    "US|University of Oklahoma": {
+      "country": "USA",
+      "university": "University of Oklahoma"
+    },
+    "US|University of Washington": {
+      "country": "USA",
+      "university": "University of Washington"
+    },
+    "US|University of Wisconsin-Madison": {
+      "country": "USA",
+      "university": "University of Wisconsin-Madison"
+    },
+    "US|University of Wisconsin-Oshkosh": {
+      "country": "USA",
+      "university": "University of Wisconsin-Oshkosh"
+    },
+    "VN|National University of Civil Engineering": {
+      "country": "Vietnam",
+      "university": "National University of Civil Engineering"
+    },
+    "ZA|University of Cape Town": {
+      "country": "South Africa",
+      "university": "University of Cape Town"
+    },
+    "ZA|University of the Western Cape": {
+      "country": "South Africa",
+      "university": "University of the Western Cape"
+    }
+  }
+}
