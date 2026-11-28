@@ -70,7 +70,7 @@
 				<h2 class="share-prompt-title">{{ $t("experiences.sharePromptTitle") }}</h2>
 				<p>{{ $t("experiences.sharePromptText") }}</p>
 			</div>
-			<v-btn class="btn btn-primary" to="/profil">{{ $t("experiences.writeExperience") }}</v-btn>
+			<v-btn class="btn btn-primary" :to="{ path: '/profil', query: { newExperience: '1' } }">{{ $t("experiences.writeExperience") }}</v-btn>
 		</div>
 
 		<!-- Experience Cards -->

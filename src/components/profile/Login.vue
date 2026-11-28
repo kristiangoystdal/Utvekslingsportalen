@@ -74,6 +74,7 @@
 </template>
 
 <script>
+import { safeRedirect } from "../../js/safeRedirect";
 import { auth, provider } from "../../js/firebaseConfig";
 import { signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "firebase/auth";
 import { getDatabase, ref, set } from "firebase/database"; // ✅ new imports for Realtime Database
@@ -107,7 +108,7 @@ export default {
 				const result = await signInWithPopup(auth, provider);
 				const user = result.user;
 
-				this.$router.push("/profil");
+				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during sign-in:", error);
 				toast.error(this.$t("notifications.loginFailure"));
@@ -119,7 +120,7 @@ export default {
 				const password = this.password;
 
 				await signInWithEmailAndPassword(auth, email, password);
-				this.$router.push("/profil");
+				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email sign-in:", error);
 				toast.error(this.$t("notifications.loginFailure"));
@@ -158,7 +159,7 @@ export default {
 				await this.createUserProfile(user);
 
 				toast.success(this.$t("notifications.registerSuccess"));
-				this.$router.push("/profil");
+				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email registration:", error);
 				toast.error(this.$t("errors.registerFailure"));

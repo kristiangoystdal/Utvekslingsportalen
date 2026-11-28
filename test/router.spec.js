@@ -38,6 +38,25 @@ describe("router navigation guards", () => {
     expect(router.currentRoute.value.name).toBe("Login");
   });
 
+  it("remembers where the user was going, so the exchange form still opens after login", async () => {
+    await router.push("/profil?tab=exchange");
+    expect(router.currentRoute.value.name).toBe("Login");
+    expect(router.currentRoute.value.query.redirect).toBe("/profil?tab=exchange");
+  });
+
+  it("sends a logged-in user on to the remembered page, but only on this site", async () => {
+    mockState.isAuthenticated = true;
+    mockState.user = { uid: "user-1" };
+
+    await router.push("/logg_inn?redirect=%2Fprofil%3Ftab%3Dexchange");
+    expect(router.currentRoute.value.name).toBe("Account");
+    expect(router.currentRoute.value.query.tab).toBe("exchange");
+
+    await router.push("/");
+    await router.push("/logg_inn?redirect=%2F%2Fevil.example");
+    expect(router.currentRoute.value.name).toBe("Account");
+  });
+
   it("lets authenticated users reach the profile page", async () => {
     mockState.isAuthenticated = true;
     mockState.user = { uid: "user-1" };
