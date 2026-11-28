@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2>{{ $t("courses.pageHeader") }}</h2>
+    <h1 class="page-title">{{ $t("courses.pageHeader") }}</h1>
     <p class="page-summary">
       {{ $t("courses.info") }}
     </p>
@@ -10,9 +10,9 @@
 
   <div class="search-summary">
     {{ $t("courses.searchInfo", {
-      groups: totalSearchGroups,
+      groups: totalSearchGroups.toLocaleString(numberLocale),
       groupWord,
-      exchanges: totalSearchedCourses,
+      exchanges: totalSearchedCourses.toLocaleString(numberLocale),
       exchangeWord
     }) }}
   </div>
@@ -39,6 +39,18 @@
       :sort-by="[{ key: 'count', order: 'desc' }]"
       :custom-filter="rowSearchFilter" :items-per-page-text="this.$t('courses.pageText')"
       :items-per-page-options="[10, 25, 50, 100]" :loading="coursetableLoading">
+
+      <template v-slot:item.homeUniversity="{ item }">
+        <span :title="item.homeUniversity">{{ shortUniversity(item.homeUniversity) }}</span>
+      </template>
+
+      <!-- Expand button with an accessible name -->
+      <template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
+        <v-btn :icon="isExpanded(internalItem) ? 'mdi-chevron-up' : 'mdi-chevron-down'" variant="text"
+          size="small" :aria-expanded="isExpanded(internalItem)"
+          :aria-label="isExpanded(internalItem) ? $t('actions.hideDetails') : $t('actions.showDetails')"
+          @click.stop="toggleExpand(internalItem)" />
+      </template>
 
       <template v-slot:loading>
         <v-skeleton-loader type="table-row@10"></v-skeleton-loader>
@@ -98,6 +110,14 @@
       :search="courseSearch" :items-per-page-text="this.$t('courses.pageText')"
       :items-per-page-options="[10, 25, 50, 100]" :loading="coursetableLoading"
       :sort-by="[{ key: 'count', order: 'desc' }]" :custom-filter="rowSearchFilter">
+
+      <!-- Expand button with an accessible name -->
+      <template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
+        <v-btn :icon="isExpanded(internalItem) ? 'mdi-chevron-up' : 'mdi-chevron-down'" variant="text"
+          size="small" :aria-expanded="isExpanded(internalItem)"
+          :aria-label="isExpanded(internalItem) ? $t('actions.hideDetails') : $t('actions.showDetails')"
+          @click.stop="toggleExpand(internalItem)" />
+      </template>
 
       <template v-slot:loading>
         <v-skeleton-loader type="table-row@10"></v-skeleton-loader>
@@ -426,6 +446,9 @@ export default {
         },
       ];
     },
+    numberLocale() {
+      return this.$i18n?.locale === "en" ? "en-GB" : "nb-NO";
+    },
     totalSearchedCourses() {
       const search = (this.courseSearch || "").trim();
 
@@ -483,6 +506,11 @@ export default {
     },
   },
   methods: {
+    // "Norges teknisk-naturvitenskapelige universitet (NTNU)" -> "NTNU"
+    shortUniversity(name) {
+      const match = /\(([^)]+)\)\s*$/.exec(name || "");
+      return match ? match[1] : name;
+    },
     async loadExperiences() {
       this.experiences = await getExperiencesData();
     },

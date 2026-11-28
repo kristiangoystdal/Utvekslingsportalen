@@ -4,9 +4,9 @@
   "contactName": "The name must be at least 2 characters.",
   "couldNotFindExchange": "Could not find exchange for this course.",
   "emailConfigMissing": "Email configuration missing. Please contact the administrator.",
-  "missingPageButton": "Head home",
-  "missingPageText": "Oops! You are trying to travel to a place that does not exist. Maybe it's time to rethink your choices?",
-  "missingPageTitle": "404 - Destination doesn't exist",
+  "missingPageButton": "Go to front page",
+  "missingPageText": "The link may be wrong, or the page has moved. Search the exchanges, or go to the front page.",
+  "missingPageTitle": "Page not found",
   "noExchangeLinked": "No exchange linked to this course.",
   "noFavoriteCourses": "You don't have any favorite courses yet. Go to a course and click the heart icon to add it to your favorites!",
   "noFavoriteCoursesToExport": "No favorite courses to export.",
@@ -15,5 +15,6 @@
   "registerFailure": "Registration failed",
   "selectUniversityForPDF": "Please select at least one university to export as PDF.",
   "fileTooLarge": "File is too large. Maximum size is 10 MB.",
-  "fileTypeNotAllowed": "File type not allowed. Please upload a PDF, PNG, or JPEG."
+  "fileTypeNotAllowed": "File type not allowed. Please upload a PDF, PNG, or JPEG.",
+  "missingPageSearch": "Search exchanges"
 }

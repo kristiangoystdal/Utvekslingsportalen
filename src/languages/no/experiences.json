@@ -51,5 +51,6 @@
   "experienceNotFound": "Erfaringen ble ikke funnet.",
   "noOwnExperiences": "Du har ikke skrevet noen erfaringer ennå.",
   "wasThisHelpful": "Var dette nyttig?",
-  "loginToVote": "Du må være logget inn for å stemme"
+  "loginToVote": "Du må være logget inn for å stemme",
+  "ratingAria": "{n} av 5 stjerner"
 }

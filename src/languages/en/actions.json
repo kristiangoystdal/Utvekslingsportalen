@@ -8,7 +8,7 @@
   "confirmDelete": "Confirm Deletion",
   "confirmExchangeDelete": "Are you sure you want to delete this exchange?",
   "confirmLeavePage": "You have unsaved changes. Are you sure you want to leave the page?",
-  "createExchange": "Create Exchange",
+  "createExchange": "Add exchange",
   "deleteExchange": "Delete Exchange",
   "dragToPanHint": "Drag to Pan",
   "edit": "Edit",
@@ -24,5 +24,7 @@
   "signOut": "Sign Out",
   "viewExchanges": "View Exchanges",
   "yes": "Yes",
-  "confirmExperienceDelete": "Are you sure you want to delete this experience? This cannot be undone."
+  "confirmExperienceDelete": "Are you sure you want to delete this experience? This cannot be undone.",
+  "showDetails": "Show details",
+  "hideDetails": "Hide details"
 }

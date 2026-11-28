@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2>{{ $t("exchanges.pageHeader") }}</h2>
+		<h1 class="page-title">{{ $t("exchanges.pageHeader") }}</h1>
 		<p class="page-summary">
 			{{ $t("exchanges.info") }}
 		</p>
@@ -11,7 +11,7 @@
 	<!-- Search Summary -->
 	<div class="search-summary">
 		{{ $t("exchanges.searchInfo", {
-			groups: totalSearchExchanges,
+			groups: totalSearchExchanges.toLocaleString(numberLocale),
 			groupWord,
 			location: totalSearchCountries,
 			locationWord
@@ -39,6 +39,7 @@
 					ref="searchInput"
 					v-model="searchInput"
 					:placeholder="searchChips.length === 0 ? $t('exchanges.search') : ''"
+					:aria-label="$t('exchanges.search')"
 					class="chip-search-input"
 					@keydown.enter.prevent="onSearchEnter"
 					@keydown.down.prevent="onArrowDown"
@@ -73,6 +74,14 @@
 			:items-per-page="exchangesPerPage" v-model:page="currentPage" :items-per-page-text="this.$t('exchanges.pageText')"
 			:items-per-page-options="[10, 25, 50, 100]"
 			:loading="datatableLoading">
+
+			<!-- Expand button with an accessible name -->
+			<template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
+				<v-btn :icon="isExpanded(internalItem) ? 'mdi-chevron-up' : 'mdi-chevron-down'" variant="text"
+					size="small" :aria-expanded="isExpanded(internalItem)"
+					:aria-label="isExpanded(internalItem) ? $t('actions.hideDetails') : $t('actions.showDetails')"
+					@click.stop="toggleExpand(internalItem)" />
+			</template>
 
 			<template v-slot:loading>
 				<v-skeleton-loader type="table-row@10"></v-skeleton-loader>
@@ -223,6 +232,14 @@
 					</span>
 				</v-tooltip>
 
+			</template>
+
+			<!-- Expand button with an accessible name -->
+			<template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
+				<v-btn :icon="isExpanded(internalItem) ? 'mdi-chevron-up' : 'mdi-chevron-down'" variant="text"
+					size="small" :aria-expanded="isExpanded(internalItem)"
+					:aria-label="isExpanded(internalItem) ? $t('actions.hideDetails') : $t('actions.showDetails')"
+					@click.stop="toggleExpand(internalItem)" />
 			</template>
 
 			<template v-slot:loading>
@@ -633,8 +650,13 @@ export default {
 		locale() {
 			return this.$i18n.locale;
 		},
+		// An exchange split over two universities is two rows (id and id + "new"),
+		// but one exchange.
 		totalSearchExchanges() {
-			return this.filteredExchangeList.length;
+			return new Set(this.filteredExchangeList.map((row) => String(row.id).replace(/new$/, ""))).size;
+		},
+		numberLocale() {
+			return this.$i18n?.locale === "en" ? "en-GB" : "nb-NO";
 		},
 		groupWord() {
 			return this.totalSearchExchanges === 1 ? this.$t("exchanges.exchange_one") : this.$t("exchanges.exchange_other");
@@ -971,14 +993,11 @@ export default {
 					// Update the exchange list
 					this.exchangeList = reformattedExchanges;
 
+					// Newest first, then by country.
 					this.exchangeList.sort((a, b) => {
-						if (a.country < b.country) {
-							return -1;
-						}
-						if (a.country > b.country) {
-							return 1;
-						}
-						return 0;
+						const yearDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
+						if (yearDiff !== 0) return yearDiff;
+						return String(a.country).localeCompare(String(b.country), "nb");
 					});
 
 					this.$nextTick(() => {

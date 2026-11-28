@@ -108,6 +108,7 @@ export default {
 		},
 		changeLanguage(lang) {
 			this.$i18n.locale = lang;
+			this.$vuetify.locale.current = lang === 'en' ? 'en' : 'no';
 			document.cookie = `locale=${encodeURIComponent(lang)}; Path=/; Max-Age=31536000; SameSite=Lax`;
 			this.showLanguageDropdown = false;
 			updatePageMeta(this.$route?.name);

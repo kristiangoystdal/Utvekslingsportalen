@@ -8,7 +8,7 @@
   "confirmDelete": "Bekreft sletting",
   "confirmExchangeDelete": "Er du sikker på at du vil slette denne utvekslingen?",
   "confirmLeavePage": "Du har ulagrede endringer. Er du sikker på at du vil forlate siden?",
-  "createExchange": "Opprett utveksling",
+  "createExchange": "Legg inn utveksling",
   "deleteExchange": "Slett utveksling",
   "dragToPanHint": "Dra for å flytte kartet",
   "edit": "Rediger",
@@ -24,5 +24,7 @@
   "signOut": "Logg ut",
   "viewExchanges": "Se utvekslinger",
   "yes": "Ja",
-  "confirmExperienceDelete": "Er du sikker på at du vil slette denne erfaringen? Dette kan ikke angres."
+  "confirmExperienceDelete": "Er du sikker på at du vil slette denne erfaringen? Dette kan ikke angres.",
+  "showDetails": "Vis detaljer",
+  "hideDetails": "Skjul detaljer"
 }

@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<h2>{{ $t("experiences.pageHeader") }}</h2>
+		<h1 class="page-title">{{ $t("experiences.pageHeader") }}</h1>
 		<p class="page-summary">{{ $t("experiences.info") }}</p>
 
 		<br />
@@ -19,6 +19,7 @@
 				<div class="search-input-wrap">
 					<input ref="searchInput" v-model="searchInput"
 						:placeholder="searchChips.length === 0 ? $t('exchanges.search') : ''"
+						:aria-label="$t('exchanges.search')"
 						class="chip-search-input"
 						@keydown.enter.prevent="onSearchEnter"
 						@keydown.down.prevent="onArrowDown"
@@ -85,10 +86,11 @@
 					<p class="experience-excerpt">{{ getExcerpt(experience.content) }}</p>
 
 					<div class="d-flex align-center justify-space-between mt-2">
-						<div class="d-flex align-center ga-2">
+						<div class="d-flex align-center ga-2" role="img"
+							:aria-label="$t('experiences.ratingAria', { n: experience.ratings?.overall || 0 })">
 							<v-rating :model-value="experience.ratings?.overall || 0" color="amber" readonly
-								density="compact" size="16" />
-							<span class="text-caption text-medium-emphasis">
+								density="compact" size="16" aria-hidden="true" />
+							<span class="text-caption text-medium-emphasis" aria-hidden="true">
 								{{ experience.ratings?.overall || 0 }}/5
 							</span>
 						</div>
