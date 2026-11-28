@@ -12,7 +12,9 @@
     "EditExperience": "Rediger erfaring",
     "Courses": "Kurs",
     "Terms and Conditions": "Juridisk informasjon",
-    "NotFound": "404 - Siden finnes ikke"
+    "NotFound": "404 - Siden finnes ikke",
+    "University": "Universitet",
+    "Statistics": "Statistikk"
   },
   "pageDescriptions": {
     "Home": "Finn ekte erfaringer fra norske studenter som har vært på utveksling. Søk etter land, universitet, fag og studieprogram.",
@@ -27,6 +29,8 @@
     "EditExperience": "Rediger din utvekslingserfaring.",
     "Courses": "Utforsk fag norske studenter har tatt på utveksling, og se hvilke emner som kan godkjennes.",
     "Terms and Conditions": "Les juridisk informasjon og bruksvilkår for Utvekslingsportalen.",
-    "NotFound": "Siden du prøver å åpne eksisterer ikke. Gå tilbake til forsiden."
+    "NotFound": "Siden du prøver å åpne eksisterer ikke. Gå tilbake til forsiden.",
+    "University": "Se fagbytter fra norske studenter og hvor mange som har vært på utveksling ved universitetet.",
+    "Statistics": "Se hvor norske studenter drar på utveksling: mest populære universiteter og land, med tall fra DBH."
   }
 }

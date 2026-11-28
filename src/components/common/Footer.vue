@@ -26,6 +26,7 @@ export default {
 		links: [
 			{ name: "nav.homeHeader", link: "/" },
 			{ name: "nav.programHeader", link: "/utvekslinger" },
+			{ name: "nav.statisticsHeader", link: "/statistikk" },
 			{ name: "nav.profileHeader", link: "/profil" },
 			{ name: "nav.loginHeader", link: "/logg_inn" },
 			{ name: "nav.contactHeader", link: "/kontakt" },

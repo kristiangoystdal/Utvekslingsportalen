@@ -1,0 +1,20 @@
+{
+  "title": "Exchange statistics",
+  "intro": "Where Norwegian students go on exchange, based on public numbers from DBH. These numbers are kept apart from the course swaps students share on the portal.",
+  "institutionFilter": "Norwegian institution",
+  "allInstitutions": "All Norwegian institutions",
+  "statStays": "exchange stays {range}",
+  "statCountries": "countries",
+  "statUniversities": "host institutions",
+  "perYear": "Exchange stays per year",
+  "topUniversities": "Most popular host institutions",
+  "topCountries": "Most popular countries",
+  "showMore": "Show more",
+  "noneToShow": "No numbers to show.",
+  "loadError": "Couldn't load the statistics.",
+  "noteMeasure": "The numbers are registered exchange stays, not students: a student abroad for a full year is counted once per semester.",
+  "noteHidden": "DBH hides numbers under 3. They are shown as \"too few to show\" and left out of the top lists.",
+  "noteSeparate": "These numbers are not part of the portal's own exchange counts.",
+  "moreInstitutions": "More",
+  "including": "incl."
+}

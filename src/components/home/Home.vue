@@ -41,6 +41,13 @@
 				<BarChart :items="topStudyPrograms" />
 			</div>
 		</div>
+
+		<div class="stats-link-wrap">
+			<router-link class="stats-link" :to="{ name: 'Statistics' }">
+				{{ $t("homepage.seeStatistics") }}
+				<v-icon size="small">mdi-arrow-right</v-icon>
+			</router-link>
+		</div>
 	</div>
 </template>
 
@@ -314,5 +321,29 @@ export default {
 	.stat-value {
 		font-size: 1.4rem;
 	}
+}
+
+/* Link to the DBH statistics page */
+.stats-link-wrap {
+	text-align: center;
+}
+
+.stats-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 auto 24px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	border: 1px solid var(--third-color, #dbe2ef);
+	background: #fff;
+	color: var(--second-color);
+	font-weight: 500;
+	text-decoration: none;
+	transition: border-color 0.15s;
+}
+
+.stats-link:hover {
+	border-color: rgb(var(--v-theme-primary));
 }
 </style>

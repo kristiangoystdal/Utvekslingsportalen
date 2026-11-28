@@ -95,7 +95,11 @@
 			<template v-slot:item.university="{ item }">
 				<v-tooltip>
 					<template #activator="{ props }">
-						<span v-bind="props">
+						<router-link v-if="universityRoute(item)" v-bind="props" :to="universityRoute(item)"
+							class="university-link">
+							{{ item.university.split('(')[0].trim() }}
+						</router-link>
+						<span v-else v-bind="props">
 							{{ item.university ? item.university.split('(')[0].trim() : '' }}
 						</span>
 					</template>
@@ -205,7 +209,11 @@
 			<template v-slot:item.university="{ item }">
 				<v-tooltip>
 					<template #activator="{ props }">
-						<span v-bind="props">
+						<router-link v-if="universityRoute(item)" v-bind="props" :to="universityRoute(item)"
+							class="university-link">
+							{{ item.university.split('(')[0].trim() }}
+						</router-link>
+						<span v-else v-bind="props">
 							{{ item.university ? item.university.split('(')[0].trim() : '' }}
 						</span>
 					</template>
@@ -940,6 +948,9 @@ export default {
 							id: key,
 							...this.exchanges[key],
 							country: this.$t(`countries.${this.exchanges[key].country}`),
+							// Untranslated keys, used to link to the university page.
+							countryKey: this.exchanges[key].country,
+							secondCountryKey: this.exchanges[key].secondCountry,
 							secondCountry: this.exchanges[key].secondCountry !== "null" && this.exchanges[key].secondCountry
 								? this.$t(`countries.${this.exchanges[key].secondCountry}`)
 								: null,
@@ -1036,6 +1047,7 @@ export default {
 						{
 							...exchange,
 							university: formattedMainUniversity,
+							universityKey: exchange.university,
 						},
 						{
 							Høst: exchange.courses.Høst,
@@ -1050,6 +1062,8 @@ export default {
 							id: exchange.id + "new",
 							university: formattedSecondUniversity,
 							country: exchange.secondCountry,
+							universityKey: exchange.secondUniversity,
+							countryKey: exchange.secondCountryKey,
 						},
 						{
 							Høst: [],
@@ -1072,11 +1086,19 @@ export default {
 					result.push({
 						...exchange,
 						university: formattedMainUniversity,
+						universityKey: exchange.university,
 					});
 				}
 
 				return result;
 			}, []);
+		},
+		universityRoute(item) {
+			const { countryKey, universityKey } = item;
+			if (!countryKey || !universityKey || !this.universitiesInfo.universities[countryKey]?.[universityKey]) {
+				return null;
+			}
+			return { name: "University", params: { country: countryKey, university: universityKey } };
 		},
 		createExchange(baseExchange, courses) {
 			return {
@@ -1897,5 +1919,16 @@ body {
 .experience-chip--write:hover {
 	background-color: var(--second-color, #3f72af);
 	color: white;
+}
+.university-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(63, 114, 175, 0.4);
+	text-underline-offset: 3px;
+}
+
+.university-link:hover {
+	color: var(--second-color);
+	text-decoration-color: currentColor;
 }
 </style>

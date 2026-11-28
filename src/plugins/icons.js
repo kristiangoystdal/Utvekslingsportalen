@@ -9,6 +9,10 @@ import { h } from "vue";
 import { aliases } from "vuetify/iconsets/mdi";
 import { mdi as mdiSvg } from "vuetify/iconsets/mdi-svg";
 import {
+  mdiTable,
+  mdiScaleBalance,
+  mdiOpenInNew,
+  mdiDatabaseOutline,
   mdiAccount,
   mdiAccountEdit,
   mdiAccountGroupOutline,
@@ -119,6 +123,10 @@ import {
 } from "@mdi/js";
 
 const paths = {
+  "mdi-table": mdiTable,
+  "mdi-scale-balance": mdiScaleBalance,
+  "mdi-open-in-new": mdiOpenInNew,
+  "mdi-database-outline": mdiDatabaseOutline,
   "mdi-account": mdiAccount,
   "mdi-account-edit": mdiAccountEdit,
   "mdi-account-group-outline": mdiAccountGroupOutline,
