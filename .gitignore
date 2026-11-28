@@ -55,3 +55,5 @@ brag-output/
 .claude/skills/
 .agents/skills/
 skills-lock.json
+# DBH internal reports
+scripts/dbh/output/

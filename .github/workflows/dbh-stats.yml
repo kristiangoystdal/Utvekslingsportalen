@@ -1,0 +1,75 @@
+name: Update DBH exchange stats
+
+# Fetches exchange statistics from DBH (HK-dir) and opens a pull request with
+# the new data. Never deploys: the data goes live when the PR is merged.
+on:
+  workflow_dispatch:
+  schedule:
+    # 06:00 UTC on the 3rd of every month
+    - cron: "0 6 3 * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dbh-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    # Firebase is initialized at import time in some tested modules.
+    env:
+      VITE_FIREBASE_API_KEY: fake-api-key-for-tests
+      VITE_FIREBASE_AUTH_DOMAIN: fake.firebaseapp.com
+      VITE_FIREBASE_PROJECT_ID: fake-project
+      VITE_FIREBASE_STORAGE_BUCKET: fake-project.appspot.com
+      VITE_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
+      VITE_FIREBASE_APP_ID: "1:000000000000:web:0000000000000000000000"
+      VITE_FIREBASE_DATABASE_URL: https://fake-project-default-rtdb.firebaseio.com
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: "npm"
+
+      - run: npm ci
+
+      # Exits with an error and leaves the old file in place if DBH fails,
+      # answers with nothing, or the numbers look wrong. The job then fails
+      # and no PR is made.
+      - name: Fetch from DBH
+        run: npm run dbh:fetch
+
+      # Fails if the mapping points at universities that no longer exist.
+      # The report of names without a match is attached to the run.
+      - name: Check university mapping
+        run: npm run dbh:map
+
+      - name: Upload unmatched report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbh-unmatched-report
+          path: scripts/dbh/output/unmatched-report.md
+          retention-days: 90
+
+      - name: Run tests
+        run: npm run test:unit
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: dbh-stats-update
+          delete-branch: true
+          add-paths: src/data/dbh/exchangeStats.json
+          commit-message: Update DBH exchange stats
+          title: Update DBH exchange stats
+          body: |
+            Automatic update of exchange statistics from DBH (HK-dir), table 142.
+
+            Fetched by `scripts/dbh/fetchExchangeStats.js`. Check that the numbers look reasonable before merging. Merging deploys the new numbers.
