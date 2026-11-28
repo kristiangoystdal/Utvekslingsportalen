@@ -1,0 +1,69 @@
+{
+  "_info": "Offisiell utvekslingsside for hvert lærested (nøkler som i homeUniversities.json). Ingen frister her, de står på lærestedenes egne sider. Sjekkes månedlig av .github/workflows/link-check.yml.",
+  "links": {
+    "NTNU": {
+      "url": "https://i.ntnu.no/wiki/-/wiki/Norsk/Utveksling+-+ofte+stilte+sp%C3%B8rsm%C3%A5l",
+      "checkedAt": "2026-11-28"
+    },
+    "UiO": {
+      "url": "https://www.uio.no/studier/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "UiB": {
+      "url": "https://www.uib.no/for-studenter/utveksling",
+      "checkedAt": "2026-11-28"
+    },
+    "UiT": {
+      "url": "https://uit.no/utdanning/art?p_document_id=589060",
+      "checkedAt": "2026-11-28"
+    },
+    "UiS": {
+      "url": "https://www.uis.no/nb/student/utveksling",
+      "checkedAt": "2026-11-28"
+    },
+    "UiA": {
+      "url": "https://www.uia.no/studier/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "HVL": {
+      "url": "https://www.hvl.no/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "OsloMet": {
+      "url": "https://student.oslomet.no/utveksling",
+      "checkedAt": "2026-11-28"
+    },
+    "NMBU": {
+      "url": "https://www.nmbu.no/studenter/utveksling",
+      "checkedAt": "2026-11-28"
+    },
+    "USN": {
+      "url": "https://www.usn.no/studier/utveksling-til-utlandet/",
+      "checkedAt": "2026-11-28"
+    },
+    "Nord": {
+      "url": "https://www.nord.no/student/utveksling",
+      "checkedAt": "2026-11-28"
+    },
+    "INN": {
+      "url": "https://www.inn.no/for-studenter/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "NHH": {
+      "url": "https://www.nhh.no/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "BI": {
+      "url": "https://www.bi.no/studere-ved-bi/stotte-og-studiemestring/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "HiØ": {
+      "url": "https://www.hiof.no/studier/utveksling/",
+      "checkedAt": "2026-11-28"
+    },
+    "Kristiania": {
+      "url": "https://www.kristiania.no/utveksling/",
+      "checkedAt": "2026-11-28"
+    }
+  }
+}

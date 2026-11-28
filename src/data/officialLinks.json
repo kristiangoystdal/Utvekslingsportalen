@@ -1,0 +1,30 @@
+{
+  "_info": "Offisielle lenker brukt på «Før du drar». Sjekkes månedlig av .github/workflows/link-check.yml. Oppdater checkedAt når du legger til eller endrer en lenke.",
+  "links": {
+    "lanekassen": {
+      "name": "Lånekassen",
+      "url": "https://lanekassen.no/nb-NO/stipend-og-lan/utland/utveksling-til-et-universitet-eller-en-hoyskole/",
+      "checkedAt": "2026-11-28"
+    },
+    "udTravelInfo": {
+      "name": "UDs reiseinformasjon",
+      "url": "https://www.regjeringen.no/no/tema/utenrikssaker/reiseinformasjon/id2413163/",
+      "checkedAt": "2026-11-28"
+    },
+    "travelRegistration": {
+      "name": "reiseregistrering.no",
+      "url": "https://www.reiseregistrering.no/",
+      "checkedAt": "2026-11-28"
+    },
+    "healthCard": {
+      "name": "Helsenorge",
+      "url": "https://www.helsenorge.no/helsetrygdkort/",
+      "checkedAt": "2026-11-28"
+    },
+    "navAbroad": {
+      "name": "NAV",
+      "url": "https://www.nav.no/opphold-i-utlandet",
+      "checkedAt": "2026-11-28"
+    }
+  }
+}

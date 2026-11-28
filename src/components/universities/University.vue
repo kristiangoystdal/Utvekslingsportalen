@@ -54,6 +54,10 @@
 					<v-btn class="btn btn-third" :to="{ path: '/profil', query: { tab: 'exchange' } }">
 						{{ $t("university.ctaButton") }}
 					</v-btn>
+					<router-link class="before-link" :to="{ name: 'BeforeYouGo' }">
+						{{ $t("university.beforeYouGo") }}
+						<v-icon size="small">mdi-arrow-right</v-icon>
+					</router-link>
 				</div>
 			</section>
 
@@ -409,6 +413,19 @@ export default {
 	margin: 0 0 4px;
 	font-size: 1.1rem;
 	color: var(--first-color);
+}
+
+.before-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 4px;
+	color: var(--second-color);
+	font-size: 0.9rem;
+}
+
+.before-link:hover {
+	text-decoration: underline;
 }
 
 .cta-text {

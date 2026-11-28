@@ -26,6 +26,10 @@
 						<v-icon size="30px">mdi-book-education-outline</v-icon>
 						<span>{{ $t("nav.coursesHeader") }}</span>
 					</router-link>
+					<router-link class="footer-icon" to="/for-du-drar" @click="showMenuDropdown = false">
+						<v-icon size="30px">mdi-clipboard-check-outline</v-icon>
+						<span>{{ $t("nav.beforeYouGoHeader") }}</span>
+					</router-link>
 					<router-link class="footer-icon" to="/faq" @click="showMenuDropdown = false">
 						<v-icon size="30px">mdi-chat-question</v-icon>
 						<span>{{ $t("nav.faqHeader") }}</span>

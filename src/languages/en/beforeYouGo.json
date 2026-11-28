@@ -1,0 +1,48 @@
+{
+  "title": "Before you go on exchange",
+  "intro": "A checklist of what most students need to sort out before an exchange, with links to official pages. Tick things off as you go. It's only saved in your browser.",
+  "progress": "{done} of {total} done",
+  "reset": "Reset",
+  "note": "The links were last checked on {date}. The list is general, and requirements and deadlines vary, so always check with your home institution and host university.",
+  "opensInNewTab": "(opens in a new tab)",
+  "seeExchanges": "See what others got approved",
+  "seeCourses": "Search courses",
+  "seeExperiences": "Read experiences",
+  "items": {
+    "approval": {
+      "title": "Get your courses pre-approved",
+      "text": "Choose courses at the host university and get them pre-approved by your home institution before you leave, often in a learning agreement. Course swaps others got approved can be a starting point."
+    },
+    "funding": {
+      "title": "Apply for support from Lånekassen",
+      "text": "Students on exchange may be entitled to loans and grants from Lånekassen. Rates and deadlines are on Lånekassen's page."
+    },
+    "visa": {
+      "title": "Check visa and residence permit",
+      "text": "Outside the EEA and Switzerland you often need a visa or study permit, so apply early. The entry rules are at the country's embassy, and the Norwegian Ministry of Foreign Affairs has advice for each country."
+    },
+    "insurance": {
+      "title": "Sort out social security and insurance",
+      "text": "Check whether you're still a member of the Norwegian National Insurance Scheme while abroad, and whether you need your own travel or health insurance. Your home institution or host university may have their own requirements."
+    },
+    "healthCard": {
+      "title": "Order a European Health Insurance Card",
+      "text": "If you're going to an EEA country or Switzerland, the card gives you necessary healthcare on the same terms as people living there."
+    },
+    "housing": {
+      "title": "Find housing",
+      "text": "Many host universities offer student housing, often with their own application deadlines. Read what others wrote about housing in their experiences."
+    },
+    "travel": {
+      "title": "Read travel advice and register your trip",
+      "text": "The Ministry of Foreign Affairs has travel information for each country. If you register your trip, they can reach you if something happens where you are."
+    },
+    "application": {
+      "title": "Apply for exchange at your home institution",
+      "text": "The application process and deadlines vary between institutions and often between study programmes. The deadlines are on your institution's exchange page."
+    }
+  },
+  "homeUniversity": "Your institution",
+  "chooseHomeUniversity": "Choose institution",
+  "homeUniversityLink": "{name}'s exchange page"
+}

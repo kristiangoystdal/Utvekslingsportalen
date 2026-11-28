@@ -13,6 +13,7 @@ const Courses = () => import('../components/courses/Courses.vue');
 const Legal = () => import('../components/docs/Legal.vue');
 const University = () => import('../components/universities/University.vue');
 const Statistics = () => import('../components/statistics/Statistics.vue');
+const BeforeYouGo = () => import('../components/beforeYouGo/BeforeYouGo.vue');
 const Experiences = () => import('../components/experiences/Experiences.vue');
 const CreateExperience = () => import('../components/experiences/CreateExperience.vue');
 const EditExperience = () => import('../components/experiences/CreateExperience.vue');
@@ -106,6 +107,11 @@ const routes = [
     path: '/kurs',
     name: 'Courses',
     component: Courses,
+  },
+  {
+    path: '/for-du-drar',
+    name: 'BeforeYouGo',
+    component: BeforeYouGo,
   },
   {
     path: '/statistikk',

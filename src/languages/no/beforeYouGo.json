@@ -1,0 +1,48 @@
+{
+  "title": "Før du drar på utveksling",
+  "intro": "En sjekkliste over det de fleste må ordne før utveksling, med lenker til offisielle sider. Kryss av etter hvert. Det lagres bare i nettleseren din.",
+  "progress": "{done} av {total} gjort",
+  "reset": "Nullstill",
+  "note": "Lenkene ble sist sjekket {date}. Listen er generell, og krav og frister varierer, så sjekk alltid med lærestedet ditt og vertsuniversitetet.",
+  "opensInNewTab": "(åpnes i ny fane)",
+  "seeExchanges": "Se hva andre har fått godkjent",
+  "seeCourses": "Søk etter fag",
+  "seeExperiences": "Les erfaringer",
+  "items": {
+    "approval": {
+      "title": "Få fagene forhåndsgodkjent",
+      "text": "Velg fag ved vertsuniversitetet og få dem forhåndsgodkjent av lærestedet ditt før du reiser, ofte i en learning agreement. Fagbyttene andre har fått godkjent kan gi deg et utgangspunkt."
+    },
+    "funding": {
+      "title": "Søk støtte fra Lånekassen",
+      "text": "Studenter på utveksling kan ha rett til lån og stipend fra Lånekassen. Satser og frister står på Lånekassens side."
+    },
+    "visa": {
+      "title": "Sjekk visum og oppholdstillatelse",
+      "text": "Utenfor EØS og Sveits trenger du ofte visum eller studietillatelse, så søk i god tid. Innreisereglene finner du hos landets ambassade, og UD har råd for hvert land."
+    },
+    "insurance": {
+      "title": "Ordne trygd og forsikring",
+      "text": "Sjekk om du fortsatt er medlem av folketrygden mens du er ute, og om du trenger egen reise- eller helseforsikring. Lærestedet ditt eller vertsuniversitetet kan ha egne krav."
+    },
+    "healthCard": {
+      "title": "Bestill europeisk helsetrygdkort",
+      "text": "Skal du til et EØS-land eller Sveits, gir helsetrygdkortet rett til nødvendig helsehjelp på samme vilkår som innbyggerne der."
+    },
+    "housing": {
+      "title": "Finn bolig",
+      "text": "Mange vertsuniversiteter tilbyr studentboliger, ofte med egne søknadsfrister. Les hva andre skrev om bolig i erfaringene sine."
+    },
+    "travel": {
+      "title": "Les reiseråd og registrer reisen",
+      "text": "UD har reiseinformasjon for hvert land. Registrerer du reisen, kan UD nå deg hvis noe skjer der du er."
+    },
+    "application": {
+      "title": "Søk om utveksling hos lærestedet ditt",
+      "text": "Søknadsprosessen og fristene varierer mellom lærestedene og ofte mellom studieprogrammene. Fristene står på utvekslingssiden til lærestedet ditt."
+    }
+  },
+  "homeUniversity": "Lærestedet ditt",
+  "chooseHomeUniversity": "Velg lærested",
+  "homeUniversityLink": "Utvekslingssiden til {name}"
+}
