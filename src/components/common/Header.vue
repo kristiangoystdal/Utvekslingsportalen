@@ -29,7 +29,7 @@
 						</li>
 
 						<li>
-							<router-link to="/kurs">{{
+							<router-link to="/fag">{{
 								$t("nav.coursesHeader")
 							}}</router-link>
 						</li>

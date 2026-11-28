@@ -2,8 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://utvekslingsportalen.no/</loc></url>
   <url><loc>https://utvekslingsportalen.no/utvekslinger</loc></url>
+  <url><loc>https://utvekslingsportalen.no/fag</loc></url>
+  <url><loc>https://utvekslingsportalen.no/erfaringer</loc></url>
+  <url><loc>https://utvekslingsportalen.no/statistikk</loc></url>
+  <url><loc>https://utvekslingsportalen.no/for-du-drar</loc></url>
   <url><loc>https://utvekslingsportalen.no/faq</loc></url>
   <url><loc>https://utvekslingsportalen.no/kontakt</loc></url>
-  <url><loc>https://utvekslingsportalen.no/kurs</loc></url>
-  <url><loc>https://utvekslingsportalen.no/fag</loc></url>
 </urlset>

@@ -5,7 +5,7 @@ export const CHECKLIST_KEY = "beforeYouGoChecklist_v1";
 
 export const CHECKLIST_ITEMS = [
   { id: "application", homeUniversityPicker: true },
-  { id: "approval", internal: [{ to: "/utvekslinger", label: "seeExchanges" }, { to: "/kurs", label: "seeCourses" }] },
+  { id: "approval", internal: [{ to: "/utvekslinger", label: "seeExchanges" }, { to: "/fag", label: "seeCourses" }] },
   { id: "funding", links: ["lanekassen"] },
   { id: "visa", links: ["udTravelInfo"] },
   { id: "insurance", links: ["navAbroad"] },

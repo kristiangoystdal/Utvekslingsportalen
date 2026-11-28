@@ -103,8 +103,13 @@ const routes = [
     }
   },
 
+  // Old address, kept so links and search results still work.
   {
     path: '/kurs',
+    redirect: (to) => ({ path: '/fag', query: to.query, hash: to.hash }),
+  },
+  {
+    path: '/fag',
     name: 'Courses',
     component: Courses,
   },
