@@ -20,6 +20,7 @@ const EditExperience = () => import('../components/experiences/CreateExperience.
 
 import store, { authReadyPromise } from './store.js';
 import { updatePageMeta } from './pageMeta.js';
+import { safeRedirect } from './safeRedirect.js';
 
 // Page title/description text lives in seo.json (no/en), keyed by route
 // name, and is applied locale-aware in router.afterEach — see pageMeta.js.
@@ -178,11 +179,13 @@ router.beforeEach(async (to, from, next) => {
   }
 
   if (to.name === 'Login' && isAuthenticated) {
-    return next({ name: 'Account' });
+    return next(safeRedirect(to.query.redirect));
   }
 
   if (to.matched.some(record => record.meta.requiresAuth) && !isAuthenticated) {
-    return next({ name: 'Login' });
+    // Remember where they were going, e.g. /profil?tab=exchange, so the
+    // exchange form still opens after logging in.
+    return next({ name: 'Login', query: { redirect: to.fullPath } });
   }
 
   next();

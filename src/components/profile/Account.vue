@@ -506,6 +506,8 @@ export default {
 			deleteExperienceDialog: false,
 			deletingExperience: false,
 			editExchangeDialog: false,
+			// Set by ?tab=exchange: open the exchange form once we know if one exists.
+			openExchangeOnLoad: false,
 			myExchange: null,
 			selectedExchange: null,
 			deleteExchangeDialog: false,
@@ -600,6 +602,21 @@ export default {
 			}
 		},
 		openExchangeEdit() { this.editExchangeDialog = true; },
+		// "Legg inn utveksling" links land here with ?tab=exchange. Open the
+		// form (or the existing exchange for editing) as soon as we know which.
+		maybeOpenExchange() {
+			if (!this.openExchangeOnLoad || this.hasExchange === null) return;
+			this.openExchangeOnLoad = false;
+			if (this.hasExchange) this.startExchangeEdit();
+			else this.openExchangeEdit();
+			this.clearQuery("tab");
+		},
+		// Drop a one-off query param so a reload doesn't open the form again.
+		clearQuery(key) {
+			const query = { ...this.$route.query };
+			delete query[key];
+			this.$router.replace({ query });
+		},
 		startExchangeEdit() {
 			this.selectedExchange = null;
 			this.editExchangeDialog = true;
@@ -694,6 +711,9 @@ export default {
 		},
 	},
 	watch: {
+		hasExchange() {
+			this.maybeOpenExchange();
+		},
 		userData: {
 			handler(val) {
 				if (val) this.loadLocalData();
@@ -719,6 +739,11 @@ export default {
 	mounted() {
 		if (this.$route.query.newExperience) {
 			this.newExperience();
+			this.clearQuery("newExperience");
+		}
+		if (this.$route.query.tab === "exchange") {
+			this.openExchangeOnLoad = true;
+			this.maybeOpenExchange();
 		}
 	},
 };
