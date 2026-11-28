@@ -14,7 +14,8 @@
     "Terms and Conditions": "Legal information",
     "NotFound": "404 - Page not found",
     "University": "University",
-    "Statistics": "Statistics"
+    "Statistics": "Statistics",
+    "BeforeYouGo": "Before you go"
   },
   "pageDescriptions": {
     "Home": "Find real experiences from Norwegian students who have been on exchange. Search by country, university, course and study program.",
@@ -31,6 +32,7 @@
     "Terms and Conditions": "Read legal information and terms of use for Utvekslingsportalen.",
     "NotFound": "The page you're trying to open doesn't exist. Go back to the homepage.",
     "University": "See course swaps from Norwegian students and how many have been on exchange at the university.",
-    "Statistics": "See where Norwegian students go on exchange: the most popular universities and countries, with numbers from DBH."
+    "Statistics": "See where Norwegian students go on exchange: the most popular universities and countries, with numbers from DBH.",
+    "BeforeYouGo": "Checklist before an exchange: pre-approval, Lånekassen, visa, insurance, health card, housing and travel advice, with links to official pages."
   }
 }
