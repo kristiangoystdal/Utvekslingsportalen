@@ -72,11 +72,7 @@
 			</div>
 
 			<DbhSource :source="data.stats.source" :fetched-at="data.stats.fetchedAt">
-				<ul>
-					<li>{{ $t("statistics.noteMeasure") }}</li>
-					<li>{{ $t("statistics.noteHidden") }}</li>
-					<li>{{ $t("statistics.noteSeparate") }}</li>
-				</ul>
+				<p>{{ $t("statistics.noteHidden") }}</p>
 			</DbhSource>
 		</template>
 	</div>

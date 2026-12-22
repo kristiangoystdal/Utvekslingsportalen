@@ -19,7 +19,11 @@
     "NotFound": "404 - Siden finnes ikke",
     "University": "Universitet",
     "Statistics": "Statistikk",
-    "BeforeYouGo": "Før du drar"
+    "BeforeYouGo": "Før du drar",
+    "Countries": "Utveksling etter land",
+    "Country": "Utveksling i et land",
+    "Schools": "Utveksling etter studiested",
+    "School": "Utveksling fra et studiested"
   },
   "pageDescriptions": {
     "Home": "Finn ekte erfaringer fra norske studenter som har vært på utveksling. Søk etter land, universitet, fag og studieprogram.",
@@ -37,6 +41,18 @@
     "NotFound": "Siden du prøver å åpne eksisterer ikke. Gå tilbake til forsiden.",
     "University": "Se fagbytter fra norske studenter og hvor mange som har vært på utveksling ved universitetet.",
     "Statistics": "Se hvor norske studenter drar på utveksling: mest populære universiteter og land, med tall fra DBH.",
-    "BeforeYouGo": "Sjekkliste før utveksling: forhåndsgodkjenning, Lånekassen, visum, forsikring, helsetrygdkort, bolig og reiseråd, med lenker til offisielle sider."
+    "BeforeYouGo": "Sjekkliste før utveksling: forhåndsgodkjenning, Lånekassen, visum, forsikring, helsetrygdkort, bolig og reiseråd, med lenker til offisielle sider.",
+    "Countries": "Velg et land og se fagbytter norske studenter har delt, og hvor mange som har reist dit.",
+    "Country": "Fagbytter og tall for utveksling i landet.",
+    "Schools": "Velg studiested og se hvor studentene reiser på utveksling, og hvilke fag de har delt.",
+    "School": "Utveksling fra studiestedet: land, universiteter og fagbytter."
+  },
+  "country": {
+    "title": "Utveksling i {name}: fag og universiteter – Utvekslingsportalen",
+    "description": "Utveksling i {name}: fagbytter norske studenter har delt, mest besøkte universiteter og tall fra DBH."
+  },
+  "school": {
+    "title": "Utveksling fra {name}: land og fag – Utvekslingsportalen",
+    "description": "Utveksling fra {name}: hvor studentene reiser, og fagbytter de har delt. Tall fra DBH."
   }
 }

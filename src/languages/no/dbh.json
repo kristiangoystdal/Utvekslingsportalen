@@ -6,5 +6,6 @@
   "tooFewLegend": "– = for få til å vises (under 3)",
   "atLeast": "minst {n}",
   "atLeastLegend": "+ = minst, noen tall er skjult",
-  "aboutTitle": "Om tallene"
+  "aboutTitle": "Om tallene",
+  "sourceNote": "Opphold per semester, ikke antall studenter. Hentet {date} fra"
 }

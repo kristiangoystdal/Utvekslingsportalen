@@ -113,9 +113,7 @@
 						<v-icon size="small">mdi-arrow-right</v-icon>
 					</router-link>
 
-					<DbhSource :source="dbhData.stats.source" :fetched-at="dbhData.stats.fetchedAt">
-						<p>{{ $t("university.dbhNote") }}</p>
-					</DbhSource>
+					<DbhSource :source="dbhData.stats.source" :fetched-at="dbhData.stats.fetchedAt" />
 				</template>
 			</section>
 		</template>
