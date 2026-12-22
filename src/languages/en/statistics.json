@@ -12,7 +12,6 @@
   "showMore": "Show more",
   "noneToShow": "No numbers to show.",
   "loadError": "Couldn't load the statistics.",
-  "noteHidden": "DBH hides numbers under 3. They are shown as \"too few to show\" and left out of the top lists.",
   "moreInstitutions": "More",
   "including": "incl."
 }

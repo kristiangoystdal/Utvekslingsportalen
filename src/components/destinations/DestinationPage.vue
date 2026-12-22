@@ -33,19 +33,20 @@
 						<li v-for="c in shownCourses" :key="c.key">
 							<div class="course-home">
 								<strong>{{ [c.code, c.name].filter(Boolean).join(" ") }}</strong>
-								<span v-if="!isSchool && c.homeUniversity" class="muted small">{{ c.homeUniversity }}</span>
+								<span v-if="!isSchool && c.homeUniversity" class="muted small" :title="c.homeUniversity">{{ shortSchool(c.homeUniversity) }}</span>
 							</div>
 							<div v-for="t in c.taken.slice(0, 3)" :key="t.name + t.university" class="course-taken">
-								→ {{ t.name }}<span class="muted"> · {{ t.university }}</span>
+								→ {{ t.name }}<span class="muted"> · </span>
+								<router-link v-if="isKnown(t)" class="uni-link" :to="{ name: 'University', params: { country: t.country, university: t.university } }">{{ t.university }}</router-link>
+								<span v-else class="muted">{{ t.university }}</span>
 							</div>
 						</li>
 					</ul>
-					<v-btn v-if="courses.length > shownCourses.length" variant="outlined" size="small" @click="showAll = true">
+					<v-btn v-if="courses.length > shownCourses.length" class="more-btn" variant="text" color="primary" @click="showAll = true">
 						{{ $t("destination.showAll", { n: courses.length }) }}
 					</v-btn>
-					<p class="muted small">{{ $t("destination.coursesNote") }}</p>
 				</template>
-				<v-btn class="share-btn" color="primary" size="large" :to="{ path: '/profil', query: { tab: 'exchange' } }">
+				<v-btn class="share-btn" color="primary" :to="{ path: '/profil', query: { tab: 'exchange' } }">
 					{{ $t("destination.share") }}
 				</v-btn>
 			</section>
@@ -78,10 +79,6 @@
 				<DbhSource :source="dbhData.stats.source" :fetched-at="dbhData.stats.fetchedAt" />
 			</section>
 
-			<router-link class="before-link" :to="{ name: 'BeforeYouGo' }">
-				{{ $t(isSchool ? "nav.beforeYouGoHeader" : "university.beforeYouGo") }}
-				<v-icon size="small">mdi-arrow-right</v-icon>
-			</router-link>
 		</template>
 	</div>
 </template>
@@ -91,10 +88,11 @@ import universitiesData from "../../data/universities.json";
 import DbhSource from "../common/DbhSource.vue";
 import YearChart from "../common/YearChart.vue";
 import dbhFormat from "../../mixins/dbhFormat";
+import { setNoIndex } from "../../js/pageMeta";
 import { loadDbhData, topUniversities, topCountries, combineEntries } from "../../js/dbhStats";
 import { getExchangesData } from "../../js/exchangesCache";
 import { getCoursesData } from "../../js/coursesCache";
-import { COUNTRIES, countryBySlug, schoolBySlug, courseSwaps, groupByHomeCourse, slugify } from "../../js/destinations";
+import { COUNTRIES, SCHOOLS, countryBySlug, schoolBySlug, courseSwaps, groupByHomeCourse, slugify } from "../../js/destinations";
 
 export default {
 	name: "DestinationPage",
@@ -131,7 +129,7 @@ export default {
 			return [years[0], years[years.length - 1]];
 		},
 		total() {
-			if (!this.entry || this.entry[0] === 0) return null;
+			if (!this.entry?.[0]) return null; // 0 = none, null = too few to show
 			return { value: this.entry[0], atLeast: false };
 		},
 		years() {
@@ -142,7 +140,7 @@ export default {
 			const scope = this.isSchool ? this.item.key : "all";
 			return topUniversities(this.dbhData, scope, this.isSchool ? 10 : 1000)
 				.filter((u) => this.isSchool || u.countryCode === this.item.code)
-				.slice(0, 10)
+				.slice(0, 5)
 				.map((u) => ({
 					label: u.portal ? universitiesData.universities[u.portal.country][u.portal.university].original_name : u.dbhName,
 					to: u.portal ? { name: "University", params: u.portal } : null,
@@ -154,7 +152,7 @@ export default {
 		related() {
 			if (!this.dbhData || !this.item) return [];
 			if (this.isSchool) {
-				return topCountries(this.dbhData, this.item.key, 10).map((row) => {
+				return topCountries(this.dbhData, this.item.key, 5).map((row) => {
 					const country = COUNTRIES.find((c) => c.code === row.countryCode);
 					return {
 						label: country ? this.countryName(country.key) : row.dbhName,
@@ -176,7 +174,7 @@ export default {
 					...total,
 				});
 			}
-			return rows.sort((a, b) => b.value - a.value).slice(0, 10);
+			return rows.sort((a, b) => b.value - a.value).slice(0, 5);
 		},
 		courses() {
 			if (!this.item) return [];
@@ -185,13 +183,25 @@ export default {
 				: s.country === this.item.key));
 		},
 		shownCourses() {
-			return this.showAll ? this.courses : this.courses.slice(0, 15);
+			return this.showAll ? this.courses : this.courses.slice(0, 8);
 		},
 	},
 	watch: {
 		"$route.params.slug"() {
 			this.showAll = false;
 			this.setTitle();
+		},
+		courses() {
+			this.updateRobots();
+		},
+		dbhData() {
+			this.updateRobots();
+		},
+		total() {
+			this.updateRobots();
+		},
+		portalLoading() {
+			this.updateRobots();
 		},
 		"$i18n.locale"() {
 			this.setTitle();
@@ -202,6 +212,18 @@ export default {
 		this.load();
 	},
 	methods: {
+		isKnown({ country, university }) {
+			return !!universitiesData.universities[country]?.[university];
+		},
+		// A page with neither DBH numbers nor shared courses is no use as a search result.
+		updateRobots() {
+			const empty = !!this.item && !!this.dbhData && !this.portalLoading && !this.portalError
+				&& !this.total && !this.courses.length;
+			setNoIndex(empty);
+		},
+		shortSchool(fullName) {
+			return SCHOOLS.find((s) => s.fullName === fullName)?.key || fullName;
+		},
 		countryName(key) {
 			const path = `countries.${key}`;
 			const name = this.$t(path);
@@ -239,8 +261,7 @@ export default {
 	padding: 8px 16px 32px;
 	text-align: left;
 }
-.back-link,
-.before-link {
+.back-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -274,6 +295,17 @@ h2 {
 	display: flex;
 	width: fit-content;
 	margin: 16px auto 0;
+	padding-block: 0 !important;
+}
+.more-btn {
+	margin: 0;
+	padding-block: 0 !important;
+}
+.uni-link {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	color: var(--second-color);
 }
 .muted {
 	color: #6b7280;
@@ -301,8 +333,13 @@ h2 {
 	font-size: 0.95rem;
 	overflow-wrap: anywhere;
 }
+.rank-list a {
+	margin: 0;
+	padding: 0;
+}
 .rank-list li {
 	display: flex;
+	align-items: baseline;
 	justify-content: space-between;
 	gap: 12px;
 	padding: 6px 0;

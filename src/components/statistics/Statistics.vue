@@ -71,9 +71,7 @@
 				</section>
 			</div>
 
-			<DbhSource :source="data.stats.source" :fetched-at="data.stats.fetchedAt">
-				<p>{{ $t("statistics.noteHidden") }}</p>
-			</DbhSource>
+			<DbhSource :source="data.stats.source" :fetched-at="data.stats.fetchedAt" />
 		</template>
 	</div>
 </template>

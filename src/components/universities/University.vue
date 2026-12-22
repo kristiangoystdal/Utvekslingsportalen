@@ -19,11 +19,15 @@
 			<header class="uni-header">
 				<div class="uni-place">
 					<img v-if="flagUrl" :src="flagUrl" alt="" width="24" height="18" class="flag" />
-					<span>{{ countryName }}<template v-if="city"> · {{ city }}</template></span>
+					<span>
+						<router-link v-if="countrySlug" class="country-link" :to="{ name: 'Country', params: { slug: countrySlug } }">{{ countryName }}</router-link>
+						<template v-else>{{ countryName }}</template>
+						<template v-if="city"> · {{ city }}</template>
+					</span>
 				</div>
 				<h1 class="uni-title">{{ info.original_name }}</h1>
 				<p v-if="subtitle" class="uni-subtitle">{{ subtitle }}</p>
-				<v-btn class="share-btn" variant="outlined" size="small" prepend-icon="mdi-share-variant-outline"
+				<v-btn class="share-btn" variant="tonal" color="primary" prepend-icon="mdi-share-variant-outline"
 					@click="share">
 					{{ copied ? $t("university.linkCopied") : $t("university.share") }}
 				</v-btn>
@@ -51,7 +55,7 @@
 					<p v-if="portalStats && portalStats.exchanges === 0" class="muted">
 						{{ $t("university.noPortalData") }}
 					</p>
-					<v-btn v-else-if="portalStats" class="btn btn-primary"
+					<v-btn v-else-if="portalStats" class="uni-btn" color="primary"
 						:to="{ name: 'Exchanges', query: { search: university } }">
 						{{ $t("university.seeCourses") }}
 					</v-btn>
@@ -60,7 +64,7 @@
 				<div class="cta">
 					<h3 class="cta-title">{{ $t("university.ctaTitle") }}</h3>
 					<p class="cta-text">{{ $t("university.ctaText", { university: info.original_name }) }}</p>
-					<v-btn class="btn btn-third" :to="{ path: '/profil', query: { tab: 'exchange' } }">
+					<v-btn class="uni-btn" color="primary" :to="{ path: '/profil', query: { tab: 'exchange' } }">
 						{{ $t("university.ctaButton") }}
 					</v-btn>
 					<router-link class="before-link" :to="{ name: 'BeforeYouGo' }">
@@ -132,6 +136,7 @@ import { getExchangesData } from "../../js/exchangesCache";
 import { getCoursesData } from "../../js/coursesCache";
 import { countPortalExchanges } from "../../js/portalUniversityStats";
 import { getExperiencesData } from "../../js/experiencesCache";
+import { COUNTRIES } from "../../js/destinations";
 import { rentSummary } from "../../js/housing";
 import { track } from "../../js/analytics.js";
 
@@ -163,6 +168,9 @@ export default {
 		},
 		locale() {
 			return this.$i18n.locale === "en" ? "en-GB" : "nb-NO";
+		},
+		countrySlug() {
+			return COUNTRIES.find((c) => c.key === this.country)?.slug || null;
 		},
 		countryName() {
 			const key = `countries.${this.country}`;
@@ -290,6 +298,13 @@ export default {
 </script>
 
 <style scoped>
+.country-link {
+	margin: 0;
+	padding: 0;
+	color: var(--second-color);
+	text-decoration: underline;
+}
+
 .university-page {
 	max-width: 900px;
 	margin: 0 auto;
@@ -336,8 +351,14 @@ export default {
 	text-align: left;
 }
 
+/* The global .v-btn padding pushes the label off centre, so reset top/bottom. */
+.uni-btn {
+	padding-block: 0 !important;
+}
+
 .share-btn {
-	margin-top: 10px;
+	margin: 10px 0 0;
+	padding-block: 0 !important;
 }
 
 .uni-subtitle {
@@ -576,7 +597,7 @@ export default {
 		align-items: stretch;
 	}
 
-	.cta .btn {
+	.cta .uni-btn {
 		width: 100%;
 	}
 

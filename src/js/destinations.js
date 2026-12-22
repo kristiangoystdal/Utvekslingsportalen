@@ -79,7 +79,7 @@ export function groupByHomeCourse(swaps) {
     }
     const group = groups.get(key);
     group.exchanges.add(swap.exchangeId);
-    group.taken.set(`${taken.toLowerCase()}|${swap.university}`, { name: taken, university: swap.university });
+    group.taken.set(`${taken.toLowerCase()}|${swap.university}`, { name: taken, university: swap.university, country: swap.country });
   }
   return [...groups.values()]
     .map((g) => ({ ...g, count: g.exchanges.size, taken: [...g.taken.values()] }))
