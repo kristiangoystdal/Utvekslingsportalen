@@ -278,9 +278,9 @@
 </template>
 
 <script>
+import { fetchFavoriteCourses, storeFavoriteCourses } from "../../js/favoriteCourses";
 import { track } from "../../js/analytics.js";
 import { db, auth } from "../../js/firebaseConfig.js";
-import { set, get, child, ref as dbRef } from "firebase/database";
 import countriesInformation from "../../data/countriesInformation.json";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
@@ -707,29 +707,11 @@ export default {
     },
     async loadFavoriteCourses() {
       const user = auth.currentUser;
-      if (!user) {
-        this.favoriteCourses = [];
-        return;
-      }
-
-      const snapshot = await get(dbRef(db, `users/${user.uid}/favoriteCourses`));
-      const courses = snapshot.val();
-      this.favoriteCourses = courses
-        ? Object.keys(courses).map((key) => ({ id: key, ...courses[key] }))
-        : [];
+      this.favoriteCourses = user ? await fetchFavoriteCourses(db, user.uid) : [];
     },
     async saveFavoriteCourses() {
       const user = auth.currentUser;
-      if (!user) return;
-
-      const userRef = dbRef(db, `users/${user.uid}/favoriteCourses`);
-      const updates = {};
-
-      this.favoriteCourses.forEach((course, index) => {
-        updates[index] = course;
-      });
-
-      await set(userRef, updates);
+      if (user) await storeFavoriteCourses(db, user.uid, this.favoriteCourses);
     },
     checkRouterParams() {
       if (!this.$route || !this.$route.query) return;
