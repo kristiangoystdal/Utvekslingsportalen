@@ -31,6 +31,8 @@ export default {
 			{ name: "nav.homeHeader", link: "/" },
 			{ name: "nav.programHeader", link: "/utvekslinger" },
 			{ name: "nav.statisticsHeader", link: "/statistikk" },
+			{ name: "nav.countriesHeader", link: "/land" },
+			{ name: "nav.schoolsHeader", link: "/skole" },
 			{ name: "nav.beforeYouGoHeader", link: "/for-du-drar" },
 			{ name: "nav.profileHeader", link: "/profil" },
 			{ name: "nav.loginHeader", link: "/logg_inn" },

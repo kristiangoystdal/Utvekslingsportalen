@@ -12,9 +12,7 @@
   "showMore": "Show more",
   "noneToShow": "No numbers to show.",
   "loadError": "Couldn't load the statistics.",
-  "noteMeasure": "The numbers are registered exchange stays, not students: a student abroad for a full year is counted once per semester.",
   "noteHidden": "DBH hides numbers under 3. They are shown as \"too few to show\" and left out of the top lists.",
-  "noteSeparate": "These numbers are not part of the portal's own exchange counts.",
   "moreInstitutions": "More",
   "including": "incl."
 }

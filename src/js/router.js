@@ -15,6 +15,8 @@ const University = () => import('../components/universities/University.vue');
 const Statistics = () => import('../components/statistics/Statistics.vue');
 const BeforeYouGo = () => import('../components/beforeYouGo/BeforeYouGo.vue');
 const Experiences = () => import('../components/experiences/Experiences.vue');
+const DestinationPage = () => import('../components/destinations/DestinationPage.vue');
+const DestinationIndex = () => import('../components/destinations/DestinationIndex.vue');
 const CreateExperience = () => import('../components/experiences/CreateExperience.vue');
 const EditExperience = () => import('../components/experiences/CreateExperience.vue');
 
@@ -135,6 +137,10 @@ const routes = [
     name: 'University',
     component: University,
   },
+  { path: '/land', name: 'Countries', component: DestinationIndex },
+  { path: '/land/:slug', name: 'Country', component: DestinationPage },
+  { path: '/skole', name: 'Schools', component: DestinationIndex },
+  { path: '/skole/:slug', name: 'School', component: DestinationPage },
   {
     path: '/terms_and_conditions',
     name: 'Terms and Conditions',

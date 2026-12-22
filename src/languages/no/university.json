@@ -19,7 +19,6 @@
   "allTooFew": "{n} institusjoner med for få til å vises",
   "noDbhData": "Vi har ikke tall fra DBH for dette universitetet.",
   "dbhError": "Klarte ikke å laste tallene fra DBH.",
-  "dbhNote": "Tallene viser registrerte utvekslingsopphold, ikke antall studenter: en student som er ute et helt år, telles én gang per semester. De er ikke med i portalens egne tall.",
   "seeAllStatistics": "Se statistikk for alle studiesteder",
   "beforeYouGo": "Skal du hit? Se sjekklisten før du drar",
   "rentMedian": "Husleie (median): {amount} {currency} per måned",

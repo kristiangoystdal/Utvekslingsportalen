@@ -19,7 +19,11 @@
     "NotFound": "404 - Page not found",
     "University": "University",
     "Statistics": "Statistics",
-    "BeforeYouGo": "Before you go"
+    "BeforeYouGo": "Before you go",
+    "Countries": "Exchange by country",
+    "Country": "Exchange in a country",
+    "Schools": "Exchange by institution",
+    "School": "Exchange from an institution"
   },
   "pageDescriptions": {
     "Home": "Find real experiences from Norwegian students who have been on exchange. Search by country, university, course and study program.",
@@ -37,6 +41,18 @@
     "NotFound": "The page you're trying to open doesn't exist. Go back to the homepage.",
     "University": "See course swaps from Norwegian students and how many have been on exchange at the university.",
     "Statistics": "See where Norwegian students go on exchange: the most popular universities and countries, with numbers from DBH.",
-    "BeforeYouGo": "Checklist before an exchange: pre-approval, Lånekassen, visa, insurance, health card, housing and travel advice, with links to official pages."
+    "BeforeYouGo": "Checklist before an exchange: pre-approval, Lånekassen, visa, insurance, health card, housing and travel advice, with links to official pages.",
+    "Countries": "Choose a country to see course swaps and how many Norwegian students went there.",
+    "Country": "Course swaps and numbers for exchange in the country.",
+    "Schools": "Choose an institution to see where its students go and which courses they shared.",
+    "School": "Exchange from the institution: countries, universities and course swaps."
+  },
+  "country": {
+    "title": "Exchange in {name}: courses and universities – Utvekslingsportalen",
+    "description": "Exchange in {name}: course swaps shared by Norwegian students, popular universities and DBH numbers."
+  },
+  "school": {
+    "title": "Exchange from {name}: countries and courses – Utvekslingsportalen",
+    "description": "Exchange from {name}: where students go and the course swaps they have shared. DBH numbers."
   }
 }

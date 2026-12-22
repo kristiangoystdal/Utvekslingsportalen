@@ -14,5 +14,7 @@
   "programHeader": "Exchanges",
   "experiencesHeader": "Experiences",
   "statisticsHeader": "Statistics",
-  "beforeYouGoHeader": "Before you go"
+  "beforeYouGoHeader": "Before you go",
+  "countriesHeader": "Countries",
+  "schoolsHeader": "Institutions"
 }
