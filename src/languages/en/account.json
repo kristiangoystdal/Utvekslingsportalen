@@ -1,0 +1,8 @@
+{
+  "delete": "Delete account",
+  "deleteText": "This deletes your account, your exchange, courses and experiences. It cannot be undone.",
+  "confirm": "Delete everything",
+  "reauth": "Log in again, then choose \"Delete account\" once more.",
+  "deleted": "Your account has been deleted.",
+  "failed": "The account could not be deleted. Try again or contact us."
+}
