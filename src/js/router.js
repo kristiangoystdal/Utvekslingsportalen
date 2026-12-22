@@ -21,7 +21,7 @@ const CreateExperience = () => import('../components/experiences/CreateExperienc
 const EditExperience = () => import('../components/experiences/CreateExperience.vue');
 
 import store, { authReadyPromise } from './store.js';
-import { updatePageMeta } from './pageMeta.js';
+import { updatePageMeta, setCanonical } from './pageMeta.js';
 import { safeRedirect } from './safeRedirect.js';
 
 // Page title/description text lives in seo.json (no/en), keyed by route
@@ -207,6 +207,7 @@ router.beforeEach(async (to, from, next) => {
 // first load, and GA4 enhanced measurement counts history changes.
 router.afterEach((to) => {
   updatePageMeta(to.name);
+  setCanonical(to.path);
 });
 
 export default router;

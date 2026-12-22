@@ -7,6 +7,7 @@
     "dev": "vite --host",
     "prebuild": "node scripts/seo/generateSitemap.js",
     "build": "vite build",
+    "postbuild": "node scripts/seo/generatePages.js",
     "preview": "vite preview",
     "test:unit": "vitest run",
     "test:unit:ui": "vitest --ui",

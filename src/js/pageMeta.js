@@ -17,6 +17,18 @@ export function setNoIndex(noindex) {
   robots.setAttribute("content", "noindex");
 }
 
+// Each address is its own canonical page. Pre-rendered pages already have the
+// tag, so it has to follow along when the visitor navigates.
+export function setCanonical(path) {
+  let link = document.querySelector("link[rel='canonical']");
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", `https://utvekslingsportalen.no${path === "/" ? "" : path}`);
+}
+
 // Sets document.title and the meta description tag from the seo.json
 // translation files, keyed by route name. Called on every navigation
 // (router.afterEach) and whenever the locale changes without navigating
