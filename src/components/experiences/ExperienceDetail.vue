@@ -51,7 +51,7 @@
 							</div>
 							<div class="star-row">
 								<v-icon v-for="n in 5" :key="n" size="24"
-									:color="n <= (experience.ratings?.[key] || 0) ? 'amber' : 'grey-lighten-1'">
+									:color="n <= (experience.ratings?.[key] || 0) ? '#FFC107' : '#BDBDBD'">
 									{{ n <= (experience.ratings?.[key] || 0) ? 'mdi-star' : 'mdi-star-outline' }}
 								</v-icon>
 							</div>

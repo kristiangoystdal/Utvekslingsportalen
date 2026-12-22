@@ -203,7 +203,7 @@
 						</div>
 
 						<div v-if="myExperiencesList[0].ratings?.overall" class="d-flex align-center ga-1 mb-3">
-							<v-rating :model-value="myExperiencesList[0].ratings.overall" color="amber" readonly density="compact"
+							<v-rating :model-value="myExperiencesList[0].ratings.overall" color="#FFC107" readonly density="compact"
 								size="16" class="d-flex" />
 							<span class="text-caption text-medium-emphasis">{{ $t("experiences.overall") }}</span>
 						</div>

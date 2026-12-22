@@ -3,7 +3,7 @@
 		<div class="section-divider"><span>{{ $t('experiences.ratings') }}</span></div>
 		<div v-for="key in ratingKeys" :key="key" class="rating-row">
 			<span class="rating-label">{{ $t(`experiences.${key}`) }}</span>
-			<v-rating v-model="localRatings[key]" color="amber" hover length="5" size="24"
+			<v-rating v-model="localRatings[key]" color="#FFC107" hover length="5" size="24"
 				@update:model-value="emitRatings" />
 		</div>
 

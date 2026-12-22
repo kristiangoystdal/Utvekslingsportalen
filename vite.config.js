@@ -6,7 +6,10 @@ import { fileURLToPath, URL } from 'node:url';
 export default defineConfig({
   plugins: [
     vue(),
-    vuetify({ autoImport: true }),
+    vuetify({
+      autoImport: true,
+      styles: { configFile: 'src/assets/css/vuetify-settings.scss' },
+    }),
   ],
   resolve: {
     alias: {
@@ -16,10 +19,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'firebase': ['firebase/app', 'firebase/auth', 'firebase/database', 'firebase/storage', 'firebase/functions'],
-          'vendor': ['vue', 'vue-router', 'vuex', 'vue-i18n'],
-          'vuetify': ['vuetify'],
+        manualChunks(id) {
+          if (/node_modules\/(@firebase|firebase)\//.test(id)) return 'firebase';
+          if (/node_modules\/(@vue|vue|vue-router|vuex|vue-i18n|@intlify)\//.test(id)) return 'vendor';
         },
       },
     },

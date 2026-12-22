@@ -55,7 +55,7 @@
 
 		<!-- Empty state -->
 		<div v-else-if="filteredExperiences.length === 0" class="text-center py-8">
-			<v-icon size="64" color="grey">mdi-file-document-outline</v-icon>
+			<v-icon size="64" color="#9E9E9E">mdi-file-document-outline</v-icon>
 			<p class="search-summary mt-2">
 				{{ searchChips.length > 0
 					? $t("experiences.noExperiencesForFilter")
@@ -98,14 +98,14 @@
 					<div class="d-flex align-center justify-space-between mt-2">
 						<div class="d-flex align-center ga-2" role="img"
 							:aria-label="$t('experiences.ratingAria', { n: experience.ratings?.overall || 0 })">
-							<v-rating :model-value="experience.ratings?.overall || 0" color="amber" readonly
+							<v-rating :model-value="experience.ratings?.overall || 0" color="#FFC107" readonly
 								density="compact" size="16" aria-hidden="true" />
 							<span class="text-caption text-medium-emphasis" aria-hidden="true">
 								{{ experience.ratings?.overall || 0 }}/5
 							</span>
 						</div>
 						<div v-if="experience.helpfulCount" class="d-flex align-center ga-1">
-							<v-icon size="14" color="grey-darken-1">mdi-thumb-up-outline</v-icon>
+							<v-icon size="14" color="#757575">mdi-thumb-up-outline</v-icon>
 							<span class="text-caption text-medium-emphasis">{{ experience.helpfulCount }}</span>
 						</div>
 					</div>
