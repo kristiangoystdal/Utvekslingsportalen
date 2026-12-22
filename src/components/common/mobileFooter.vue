@@ -26,6 +26,18 @@
 						<v-icon size="30px">mdi-book-education-outline</v-icon>
 						<span>{{ $t("nav.coursesHeader") }}</span>
 					</router-link>
+					<router-link class="footer-icon" to="/statistikk" @click="showMenuDropdown = false">
+						<v-icon size="30px">mdi-chart-bar</v-icon>
+						<span>{{ $t("nav.statisticsHeader") }}</span>
+					</router-link>
+					<router-link class="footer-icon" to="/land" @click="showMenuDropdown = false">
+						<v-icon size="30px">mdi-earth</v-icon>
+						<span>{{ $t("nav.countriesHeader") }}</span>
+					</router-link>
+					<router-link class="footer-icon" to="/skole" @click="showMenuDropdown = false">
+						<v-icon size="30px">mdi-school-outline</v-icon>
+						<span>{{ $t("nav.schoolsHeader") }}</span>
+					</router-link>
 					<router-link class="footer-icon" to="/for-du-drar" @click="showMenuDropdown = false">
 						<v-icon size="30px">mdi-clipboard-check-outline</v-icon>
 						<span>{{ $t("nav.beforeYouGoHeader") }}</span>
@@ -127,5 +139,11 @@ export default {
 	padding: 10px;
 	width: 60vw;
 	max-width: 90%;
+}
+</style>
+
+<style scoped>
+.menu-dropdown span {
+	white-space: nowrap;
 }
 </style>

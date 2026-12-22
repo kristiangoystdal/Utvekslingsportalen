@@ -8,7 +8,7 @@
   </div>
   <!-- <br /> -->
 
-  <div class="search-summary">
+  <div class="search-summary" :style="{ visibility: coursetableLoading ? 'hidden' : 'visible' }">
     {{ $t("courses.searchInfo", {
       groups: totalSearchGroups.toLocaleString(numberLocale),
       groupWord,
@@ -111,6 +111,13 @@
       :search="courseSearch" :items-per-page-text="this.$t('courses.pageText')"
       :items-per-page-options="[10, 25, 50, 100]" :loading="coursetableLoading"
       :sort-by="[{ key: 'count', order: 'desc' }]" :custom-filter="rowSearchFilter">
+
+      <template v-slot:item.courseName="{ item }">
+        <div>{{ item.courseName }}</div>
+        <div class="mobile-row-meta">
+          {{ shortUniversity(item.homeUniversity) }} · {{ item.count }} {{ item.count === 1 ? $t("courses.exchange_one") : $t("courses.exchange_other") }}
+        </div>
+      </template>
 
       <!-- Expand button with an accessible name -->
       <template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
@@ -309,7 +316,7 @@ export default {
       courseSearch: "",
       homeUniversities: [],
       selectedUniversity: "",
-      coursetableLoading: false,
+      coursetableLoading: true,
       experiences: {},
     };
   },
@@ -443,7 +450,7 @@ export default {
         },
         {
           title: this.$t("database.courseName"),
-          align: "end",
+          align: "start",
           key: "courseName",
         },
       ];
@@ -826,5 +833,12 @@ export default {
 
 .experience-icon-link:hover .v-icon {
   opacity: 0.7;
+}
+</style>
+
+<style scoped>
+.mobile-row-meta {
+  font-size: 0.75rem;
+  opacity: 0.65;
 }
 </style>

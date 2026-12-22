@@ -1,4 +1,5 @@
 import { getDatabase, ref as dbRef, child, get } from "firebase/database";
+import { normalizeExchanges } from "./normalizeExchanges.js";
 
 const CACHE_KEY = "exchanges_cache_v1";
 const CACHE_TIME_KEY = "exchanges_cache_time_v1";
@@ -45,7 +46,7 @@ export async function getExchangesData() {
 
   if (cached) {
     console.log("Loaded exchanges from sessionStorage cache");
-    return cached;
+    return normalizeExchanges(cached);
   }
 
   const db = getDatabase();
@@ -61,7 +62,7 @@ export async function getExchangesData() {
 
   console.log("Loaded exchanges from Firebase");
 
-  return exchanges;
+  return normalizeExchanges(exchanges);
 }
 
 export async function refreshExchangesData() {
