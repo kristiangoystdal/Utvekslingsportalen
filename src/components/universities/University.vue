@@ -351,14 +351,8 @@ export default {
 	text-align: left;
 }
 
-/* The global .v-btn padding pushes the label off centre, so reset top/bottom. */
-.uni-btn {
-	padding-block: 0 !important;
-}
-
 .share-btn {
 	margin: 10px 0 0;
-	padding-block: 0 !important;
 }
 
 .uni-subtitle {
