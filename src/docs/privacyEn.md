@@ -39,6 +39,10 @@ Do **not** submit sensitive personal data or unnecessary personal information.
 
 Utvekslingsportalen uses **Google Analytics (GA4)** in production to understand how the platform is used and to improve functionality.
 
+Google Analytics is only loaded if you accept it. You can change your choice at any time via "Cookies" at the bottom of the page (in the menu on mobile).
+
+With consent we also record what you search for, which exchanges you open, how far you get in the form and technical error messages.
+
 Analytics data is:
 
 - Collected in aggregated form
