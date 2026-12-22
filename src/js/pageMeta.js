@@ -3,7 +3,7 @@ import i18n from "./i18n";
 // Pages that are of no use as a search result.
 const NOINDEX_ROUTES = ["Login", "Account", "Admin", "NotFound"];
 
-function setNoIndex(noindex) {
+export function setNoIndex(noindex) {
   let robots = document.querySelector("meta[name='robots']");
   if (!noindex) {
     robots?.remove();

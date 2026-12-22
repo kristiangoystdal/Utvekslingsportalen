@@ -1,11 +1,9 @@
 {
-  "source": "Source",
-  "table": "Table {table}",
-  "fetched": "Retrieved {date}",
+  "fetched": "fetched {date}",
   "tooFew": "too few to show",
   "tooFewLegend": "– = too few to show (under 3)",
   "atLeast": "at least {n}",
   "atLeastLegend": "+ = at least, some numbers are hidden",
   "aboutTitle": "About the numbers",
-  "sourceNote": "Stays per semester, not number of students. Fetched {date} from"
+  "sourceNote": "Exchange stays counted per semester. Source:"
 }

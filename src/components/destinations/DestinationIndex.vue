@@ -1,10 +1,10 @@
 <!-- Lists every country page (/land) or institution page (/skole), so they can be found. -->
 <template>
 	<div class="destination-index">
-		<h1>{{ $t(isSchool ? "destination.schoolsIndex" : "destination.countriesIndex") }}</h1>
-		<ul>
+		<h1 class="page-title">{{ $t(isSchool ? "destination.schoolsIndex" : "destination.countriesIndex") }}</h1>
+		<ul class="filter-pills">
 			<li v-for="item in items" :key="item.slug">
-				<router-link :to="{ name: isSchool ? 'School' : 'Country', params: { slug: item.slug } }">
+				<router-link class="filter-pill" :to="{ name: isSchool ? 'School' : 'Country', params: { slug: item.slug } }">
 					{{ item.label }}
 				</router-link>
 			</li>
@@ -36,27 +36,15 @@ export default {
 	max-width: 900px;
 	margin: 0 auto;
 	padding: 8px 16px 32px;
-	text-align: left;
 }
+
 h1 {
-	font-size: 1.6rem;
-	color: var(--first-color);
-	text-align: left;
+	margin-bottom: 16px;
 }
+
 ul {
 	list-style: none;
+	justify-content: center;
 	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 8px;
-}
-a {
-	display: block;
-	padding: 12px;
-	border-radius: 10px;
-	border: 1px solid var(--third-color, #dbe2ef);
-	background: #fff;
-	color: var(--first-color);
-	text-decoration: none;
 }
 </style>

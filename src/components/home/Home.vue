@@ -60,10 +60,13 @@
 				<v-icon size="small">mdi-arrow-right</v-icon>
 			</router-link>
 		</div>
+
+		<ExploreLinks />
 	</div>
 </template>
 
 <script>
+import ExploreLinks from "../destinations/ExploreLinks.vue";
 import { defineAsyncComponent } from "vue";
 import countriesInformation from "../../data/countriesInformation.json";
 import { db, auth } from "../../js/firebaseConfig.js";
@@ -94,7 +97,7 @@ const BarChart = defineAsyncComponent(() => import("./BarChart.vue"));
 
 export default {
 	name: "App",
-	components: {
+	components: { ExploreLinks,
 		WorldMap,
 		BarChart,
 	},

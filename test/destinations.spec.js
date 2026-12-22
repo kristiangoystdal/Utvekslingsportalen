@@ -35,6 +35,6 @@ describe("course swaps", () => {
   it("groups by home course and counts exchanges", () => {
     const [first] = groupByHomeCourse(courseSwaps(exchanges, courses));
     expect(first).toMatchObject({ code: "TTT1", count: 2 });
-    expect(first.taken).toEqual([{ name: "Signals", university: "UniPd" }]);
+    expect(first.taken).toEqual([{ name: "Signals", university: "UniPd", country: "Italy" }]);
   });
 });

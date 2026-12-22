@@ -1,14 +1,14 @@
 <!--
 	Small footnote shown wherever DBH (HK-dir) numbers are used: the source,
-	licence and fetch date, plus optional notes (default slot).
+	licence and fetch date.
 -->
 <template>
 	<aside class="dbh-source" :aria-label="$t('dbh.aboutTitle')">
-		<slot />
 		<p>
-			{{ $t("dbh.sourceNote", { date: formattedDate }) }}
-			<a :href="source.url" target="_blank" rel="noopener">{{ source.name }}</a>,
-			<a :href="source.licenseUrl" target="_blank" rel="noopener">{{ source.license }}</a>.
+			{{ $t("dbh.sourceNote") }}
+			<a :href="source.url" target="_blank" rel="noopener">{{ source.name }}</a>
+			(<a :href="source.licenseUrl" target="_blank" rel="noopener">{{ source.license }}</a>),
+			{{ $t("dbh.fetched", { date: formattedDate }) }}.
 		</p>
 	</aside>
 </template>
@@ -43,7 +43,7 @@ export default {
 	text-align: left;
 }
 
-.dbh-source :deep(p) {
+.dbh-source p {
 	margin: 0;
 }
 
