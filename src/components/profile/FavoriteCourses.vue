@@ -92,8 +92,9 @@
 </template>
 
 <script>
+import { fetchFavoriteCourses } from "../../js/favoriteCourses";
 import { db, auth } from "../../js/firebaseConfig";
-import { ref as dbRef, get, set, child } from "firebase/database";
+import { ref as dbRef, set } from "firebase/database";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 
@@ -167,19 +168,8 @@ export default {
         this.favoriteCourses = [];
         return;
       }
-
-      const snapshot = await get(dbRef(db, `users/${user.uid}/favoriteCourses`));
-      const coursesObj = snapshot.val();
-
-      if (!coursesObj) {
-        this.favoriteCourses = [];
-        return;
-      }
-
-      this.favoriteCourses = Object.keys(coursesObj).map((courseKey) => ({
-        courseKey,
-        ...coursesObj[courseKey],
-      }));
+      
+      this.favoriteCourses = await fetchFavoriteCourses(db, user.uid, "courseKey");
       this.$emit("favorites-count", this.favoriteCourses.length);
     },
     async saveFavoriteCourses() {
