@@ -111,6 +111,7 @@ export default {
 			this.$vuetify.locale.current = lang === 'en' ? 'en' : 'no';
 			document.cookie = `locale=${encodeURIComponent(lang)}; Path=/; Max-Age=31536000; SameSite=Lax`;
 			this.showLanguageDropdown = false;
+			document.documentElement.lang = lang;
 			updatePageMeta(this.$route?.name);
 		},
 		handleClickOutside(event) {

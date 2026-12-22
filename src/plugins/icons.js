@@ -10,6 +10,8 @@ import { aliases } from "vuetify/iconsets/mdi";
 import { mdi as mdiSvg } from "vuetify/iconsets/mdi-svg";
 import {
   mdiClipboardCheckOutline,
+  mdiChartBar,
+  mdiCookieOutline,
   mdiShareVariantOutline,
   mdiMapMarkerQuestionOutline,
   mdiTable,
@@ -189,6 +191,8 @@ const paths = {
   "mdi-fullscreen": mdiFullscreen,
   "mdi-fullscreen-exit": mdiFullscreenExit,
   "mdi-gavel": mdiGavel,
+  "mdi-chart-bar": mdiChartBar,
+  "mdi-cookie-outline": mdiCookieOutline,
   "mdi-google": mdiGoogle,
   "mdi-heart": mdiHeart,
   "mdi-heart-outline": mdiHeartOutline,

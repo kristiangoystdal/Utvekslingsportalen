@@ -45,6 +45,8 @@ const i18n = createI18n({
 
 
 
+document.documentElement.lang = savedLocale === "en" ? "en" : "no";
+
 // Export the global i18n instance
 export default i18n;
 

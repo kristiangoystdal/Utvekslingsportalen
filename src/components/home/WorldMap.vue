@@ -15,7 +15,7 @@
 						<v-icon size="15">mdi-magnify-plus-outline</v-icon>
 						<div>
 							<div class="text-caption">
-								{{ this.$t("actions.scrollToZoomHint") }} • {{ this.$t("actions.dragToPanHint") }}
+								{{ this.$t(isTouch ? "actions.pinchToZoomHint" : "actions.scrollToZoomHint") }} • {{ this.$t("actions.dragToPanHint") }}
 							</div>
 						</div>
 					</div>
@@ -56,6 +56,7 @@ export default {
 		return {
 			resizeTimeout: null,
 			showZoomHint: true,
+			isTouch: window.matchMedia?.("(pointer: coarse)").matches ?? false,
 		};
 	},
 	computed: {

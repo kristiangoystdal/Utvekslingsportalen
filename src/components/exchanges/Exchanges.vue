@@ -9,7 +9,7 @@
 	<br />
 
 	<!-- Search Summary -->
-	<div class="search-summary">
+	<div class="search-summary" :style="{ visibility: datatableLoading ? 'hidden' : 'visible' }">
 		{{ $t("exchanges.searchInfo", {
 			groups: totalSearchExchanges.toLocaleString(numberLocale),
 			groupWord,
@@ -235,6 +235,11 @@
 			</template>
 
 			<!-- Expand button with an accessible name -->
+			<template v-slot:item.study="{ item }">
+				<div>{{ item.study }}</div>
+				<div class="mobile-row-meta">{{ mobileMeta(item) }}</div>
+			</template>
+
 			<template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
 				<v-btn :icon="isExpanded(internalItem) ? 'mdi-chevron-up' : 'mdi-chevron-down'" variant="text"
 					size="small" :aria-expanded="isExpanded(internalItem)"
@@ -472,7 +477,7 @@ export default {
 			highlightedIndex: -1,
 			exchangesPerPage: 10,
 			currentPage: 1,
-			datatableLoading: false,
+			datatableLoading: true,
 			experiences: {},
 		};
 	},
@@ -611,7 +616,7 @@ export default {
 				},
 				{
 					title: this.$t("database.study"),
-					align: "end",
+					align: "start",
 					key: "study",
 				},
 			];
@@ -1124,6 +1129,12 @@ export default {
 
 				return result;
 			}, []);
+		},
+		// "NTNU · 2025 · 1 sem."
+		mobileMeta(item) {
+			const home = /\(([^)]+)\)/.exec(item.homeUniversity || "")?.[1] || item.homeUniversity;
+			const semesters = item.numSemesters ? `${item.numSemesters} sem.` : null;
+			return [home, item.year, semesters].filter(Boolean).join(" · ");
 		},
 		universityRoute(item) {
 			const { countryKey, universityKey } = item;
@@ -1884,5 +1895,12 @@ body {
 .university-link:hover {
 	color: var(--second-color);
 	text-decoration-color: currentColor;
+}
+</style>
+
+<style scoped>
+.mobile-row-meta {
+	font-size: 0.75rem;
+	opacity: 0.65;
 }
 </style>
