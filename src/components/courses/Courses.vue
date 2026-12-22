@@ -77,7 +77,7 @@
                   <v-icon v-if="!checkIfFavorite(item)" small class="mr-2" @click="toggleFavorite(item)">
                     mdi-heart-outline
                   </v-icon>
-                  <v-icon v-else small class="mr-2" color="red" @click="toggleFavorite(item)">
+                  <v-icon v-else small class="mr-2" color="#F44336" @click="toggleFavorite(item)">
                     mdi-heart
                   </v-icon>
                 </template>
@@ -173,7 +173,7 @@
                     <v-icon v-if="!checkIfFavorite(course)" small @click="toggleFavorite(course)">
                       mdi-heart-outline
                     </v-icon>
-                    <v-icon v-else small color="red" @click="toggleFavorite(course)">
+                    <v-icon v-else small color="#F44336" @click="toggleFavorite(course)">
                       mdi-heart
                     </v-icon>
                   </v-col>

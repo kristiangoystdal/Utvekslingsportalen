@@ -14,7 +14,7 @@
 			<div v-if="hasRatings" class="mb-3">
 				<div v-for="key in ratingKeys" :key="'r-' + key" class="d-flex align-center gap-2 mb-1">
 					<span class="review-key">{{ $t(`experiences.${key}`) }}</span>
-					<v-rating :model-value="experience.ratings[key]" color="amber" readonly density="compact" size="16" />
+					<v-rating :model-value="experience.ratings[key]" color="#FFC107" readonly density="compact" size="16" />
 				</div>
 			</div>
 

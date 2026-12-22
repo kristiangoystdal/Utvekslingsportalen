@@ -27,7 +27,7 @@
 
 		<!-- Empty state -->
 		<div v-else-if="!filteredFaqs.length" class="text-center py-8">
-			<v-icon size="64" color="grey">mdi-help-circle-outline</v-icon>
+			<v-icon size="64" color="#9E9E9E">mdi-help-circle-outline</v-icon>
 			<p class="search-summary mt-2">{{ $t("faq.noResults") }}</p>
 		</div>
 

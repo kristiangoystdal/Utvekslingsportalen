@@ -87,7 +87,7 @@
 import { db, auth, storage } from "../../js/firebaseConfig";
 import { ref as dbRef, get, set, remove } from "firebase/database";
 import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 

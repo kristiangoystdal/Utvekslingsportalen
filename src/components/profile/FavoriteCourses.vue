@@ -73,7 +73,7 @@
               </p>
 
               <div class="d-flex align-center">
-                <v-icon @click.stop="toggleFavorite(course)" :color="checkIfFavorite(course) ? 'red' : 'grey'"
+                <v-icon @click.stop="toggleFavorite(course)" :color="checkIfFavorite(course) ? '#F44336' : '#9E9E9E'"
                   class="mr-3" style="cursor:pointer">
                   mdi-heart
                 </v-icon>

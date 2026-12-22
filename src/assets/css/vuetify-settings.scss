@@ -1,0 +1,4 @@
+// The Material color classes are not used, so leave them out of the CSS.
+@use "vuetify/settings" with (
+  $color-pack: false
+);

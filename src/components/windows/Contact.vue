@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 
