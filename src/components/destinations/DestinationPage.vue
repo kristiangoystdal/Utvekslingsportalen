@@ -295,11 +295,9 @@ h2 {
 	display: flex;
 	width: fit-content;
 	margin: 16px auto 0;
-	padding-block: 0 !important;
 }
 .more-btn {
 	margin: 0;
-	padding-block: 0 !important;
 }
 .uni-link {
 	display: inline;
