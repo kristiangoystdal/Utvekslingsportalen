@@ -23,6 +23,10 @@
 				</div>
 				<h1 class="uni-title">{{ info.original_name }}</h1>
 				<p v-if="subtitle" class="uni-subtitle">{{ subtitle }}</p>
+				<v-btn class="share-btn" variant="outlined" size="small" prepend-icon="mdi-share-variant-outline"
+					@click="share">
+					{{ copied ? $t("university.linkCopied") : $t("university.share") }}
+				</v-btn>
 			</header>
 
 			<!-- Portal data (user-submitted) + call to action -->
@@ -131,6 +135,7 @@ import { getCoursesData } from "../../js/coursesCache";
 import { countPortalExchanges } from "../../js/portalUniversityStats";
 import { getExperiencesData } from "../../js/experiencesCache";
 import { rentSummary } from "../../js/housing";
+import { track } from "../../js/analytics.js";
 
 const EXTRA_COUNTRY_CODES = { "Costa Rica": "CR", Palestine: "PS" };
 
@@ -145,6 +150,7 @@ export default {
 			dbhData: null,
 			dbhLoading: true,
 			dbhError: false,
+			copied: false,
 		};
 	},
 	computed: {
@@ -235,9 +241,26 @@ export default {
 			document.title = this.$t("seo.university.title", params);
 			document.querySelector("meta[name='description']")?.setAttribute("content", this.$t("seo.university.description", params));
 		},
+		async share() {
+			const url = window.location.href;
+			try {
+				if (navigator.share) {
+					await navigator.share({ title: document.title, url });
+				} else {
+					await navigator.clipboard.writeText(url);
+					this.copied = true;
+					setTimeout(() => { this.copied = false; }, 2000);
+				}
+				track("share", { content_type: "university", item_id: this.university });
+			} catch (error) {
+				// AbortError means the user closed the share sheet.
+				if (error.name !== "AbortError") console.error("Could not share:", error);
+			}
+		},
 		async load() {
 			this.setTitle();
 			if (!this.info) return;
+			track("open_university", { country: this.country, university: this.university });
 
 			this.dbhLoading = true;
 			this.dbhError = false;
@@ -313,6 +336,10 @@ export default {
 	line-height: 1.2;
 	color: var(--first-color);
 	text-align: left;
+}
+
+.share-btn {
+	margin-top: 10px;
 }
 
 .uni-subtitle {

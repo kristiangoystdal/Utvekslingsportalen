@@ -39,6 +39,10 @@ Ikke send inn sensitive personopplysninger eller unødvendig personlig informasj
 
 Utvekslingsportalen bruker **Google Analytics (GA4)** i produksjon for å forstå hvordan plattformen brukes og for å forbedre funksjonalitet og brukeropplevelse.
 
+Google Analytics lastes bare hvis du sier ja. Du kan når som helst endre valget ditt via «Informasjonskapsler» nederst på siden (i menyen på mobil).
+
+Med samtykke registreres også hva du søker etter, hvilke utvekslinger du åpner, hvor langt du kommer i skjemaet og tekniske feilmeldinger.
+
 Analyse­data:
 
 - Samles inn i aggregert form

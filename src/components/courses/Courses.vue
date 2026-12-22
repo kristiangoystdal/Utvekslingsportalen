@@ -278,6 +278,7 @@
 </template>
 
 <script>
+import { track } from "../../js/analytics.js";
 import { db, auth } from "../../js/firebaseConfig.js";
 import { set, get, child, ref as dbRef } from "firebase/database";
 import countriesInformation from "../../data/countriesInformation.json";
@@ -692,6 +693,7 @@ export default {
       // Add course to favorites if not already favorited, else remove it
       if (!this.checkIfFavorite(course)) {
         this.favoriteCourses.push(course);
+        track("add_favorite");
       } else {
         this.favoriteCourses = this.favoriteCourses.filter(favCourse =>
           !Object.keys(course).every(key => course[key] === favCourse[key])

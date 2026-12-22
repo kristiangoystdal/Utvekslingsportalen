@@ -42,6 +42,10 @@
 						<v-icon size="30px">mdi-gavel</v-icon>
 						<span>{{ $t("nav.legalHeader") }}</span>
 					</router-link>
+					<a class="footer-icon" role="button" tabindex="0" @click="openConsent" @keydown.enter="openConsent">
+						<v-icon size="30px">mdi-cookie-outline</v-icon>
+						<span>{{ $t("consent.settings") }}</span>
+					</a>
 				</div>
 			</div>
 		</div>
@@ -49,6 +53,8 @@
 </template>
 
 <script>
+import { bannerOpen } from "../../js/consent.js";
+
 export default {
 	name: "MobileFooter",
 	data() {
@@ -59,6 +65,10 @@ export default {
 	methods: {
 		toggleMenu() {
 			this.showMenuDropdown = !this.showMenuDropdown;
+		},
+		openConsent() {
+			this.showMenuDropdown = false;
+			bannerOpen.value = true;
 		},
 		removeDropdowns() {
 			this.showMenuDropdown = false;

@@ -7,6 +7,7 @@
 			<header>
 				<Header></Header>
 			</header>
+			<ConsentBanner />
 			<div id="app">
 				<main id="main-content" tabindex="-1">
 					<router-view></router-view>
@@ -29,6 +30,7 @@ import { useStore } from "vuex";
 import Header from "./components/common/Header.vue";
 import MobileFooter from "./components/common/mobileFooter.vue";
 import Footer from "./components/common/Footer.vue";
+import ConsentBanner from "./components/common/ConsentBanner.vue";
 import DisclaimerBanner from "./components/common/DisclaimerBanner.vue";
 
 const store = useStore();

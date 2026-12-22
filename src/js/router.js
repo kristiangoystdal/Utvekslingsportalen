@@ -42,6 +42,12 @@ const routes = [
     redirect: { path: '/profil', query: { tab: 'exchange' } },
   },
 
+  // Old upload page, still listed in Google.
+  {
+    path: '/last_opp',
+    redirect: { path: '/profil', query: { tab: 'exchange' } },
+  },
+
   {
     path: '/kontakt',
     name: 'Contact',
@@ -191,18 +197,10 @@ router.beforeEach(async (to, from, next) => {
   next();
 });
 
+// Page views are not sent from here: gtag("config") in index.html counts the
+// first load, and GA4 enhanced measurement counts history changes.
 router.afterEach((to) => {
   updatePageMeta(to.name);
-
-  // ---- Google Analytics ----
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "page_view", {
-      page_path: to.fullPath,
-      page_title: document.title,
-    });
-  }
 });
-
-
 
 export default router;

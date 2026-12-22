@@ -430,6 +430,8 @@ import { getCoursesData } from "../../js/coursesCache";
 import { getExperiencesData } from "../../js/experiencesCache";
 import placeholderFlag from "../../assets/images/placeholder_flag.png";
 import { fuzzyMatch } from "../../js/fuzzyMatch.js";
+import { parseSearch, courseSearchText } from "../../js/searchQuery.js";
+import { track } from "../../js/analytics.js";
 
 export default {
 	setup() {
@@ -488,17 +490,28 @@ export default {
 		this.updateScreenWidth();
 	},
 	beforeUnmount() {
+		clearTimeout(this.searchTrackingTimer);
 		window.removeEventListener("resize", this.updateScreenWidth);
 	},
 	watch: {
 		searchInput() {
 			this.highlightedIndex = -1;
+			this.currentPage = 1;
+			this.scheduleSearchTracking();
+		},
+		"searchChips.length"() {
+			this.currentPage = 1;
+			this.scheduleSearchTracking();
 		},
 		locale(newLocale, oldLocale) {
 			this.fetchExchangeData();
 			this.getValuesFromDatabase();
 		},
 		async expanded(newVal, oldVal) {
+			for (const id of newVal.filter((v) => !oldVal.includes(v))) {
+				const row = this.exchangeList.find((e) => e.id === id);
+				if (row) track("open_exchange", { country: row.countryKey, university: row.universityKey });
+			}
 			if (newVal != null && newVal.length != oldVal.length && newVal.length > 0) {
 				const exchangesString = newVal.join(",");
 				this.$router.replace({ query: { ...this.$route.query, r: exchangesString } });
@@ -682,7 +695,12 @@ export default {
 			return this.searchChips.length > 0;
 		},
 		filteredExchangeList() {
-			if (this.searchChips.length === 0) return this.exchangeList;
+			// Filter while typing too, not only after Enter.
+			const typed = this.searchInput.trim().length >= 3
+				? this.parseChips(this.searchInput)
+				: [];
+			const chips = [...this.searchChips, ...typed];
+			if (chips.length === 0) return this.exchangeList;
 
 			// Country/university chips only match their own field (not
 			// secondCountry, study, etc.) and OR together within their own
@@ -691,7 +709,7 @@ export default {
 			// (typed free text, study names) keeps the old AND-narrowing
 			// fuzzy match across the row.
 			const groups = { country: [], university: [], text: [] };
-			for (const chip of this.searchChips) {
+			for (const chip of chips) {
 				const bucket = groups[chip.field] ? chip.field : "text";
 				groups[bucket].push(chip.label.toLowerCase());
 			}
@@ -720,7 +738,12 @@ export default {
 						.map(key => (item[key] != null ? String(item[key]) : ""))
 						.join(" ")
 						.toLowerCase();
-					const allMatch = groups.text.every(t => fuzzyMatch(rowText, t));
+					// Course names and codes match exactly, without typo
+					// tolerance: there are too many of them to guess between.
+					const courseText = courseSearchText(item);
+					const allMatch = groups.text.every(
+						t => fuzzyMatch(rowText, t) || courseText.includes(t)
+					);
 					if (!allMatch) return false;
 				}
 
@@ -785,20 +808,7 @@ export default {
 			this.experiences = await getExperiencesData();
 		},
 		findExperienceForExchange(exchangeUserId) {
-			const match = this.experiencesByExchangeId[exchangeUserId];
-			if (!match) {
-				console.error("No experience matched for exchange", {
-					exchangeUserId,
-					availableExperienceAuthorIds: Object.keys(this.experiencesByExchangeId),
-					totalExperiences: Object.keys(this.experiences).length,
-					experiences: Object.entries(this.experiences).map(([id, e]) => ({
-						id,
-						authorId: e.authorId,
-						exchangeId: e.exchangeId,
-					})),
-				});
-			}
-			return match;
+			return this.experiencesByExchangeId[exchangeUserId];
 		},
 		openExperienceFromExchange(experienceId) {
 			this.$router.push({ name: "ExperienceDetail", params: { id: experienceId } });
@@ -885,37 +895,40 @@ export default {
 			}
 			const input = this.searchInput.trim();
 			if (input) {
-				const countryLabel = this.resolveCountryFromInput(input);
-				const label = countryLabel || input;
-				const field = countryLabel ? "country" : this.resolveChipField(input);
-				if (!this.searchChips.some(chip => chip.label === label)) {
-					this.searchChips.push({ label, field });
-				}
+				this.addSearchChips(input);
 				this.searchInput = "";
 				this.highlightedIndex = -1;
 				this.updateSearchQuery();
 			}
 		},
-		// Recognizes a country name typed in either English or Norwegian
-		// (including multi-word names like "South Korea") and returns it
-		// translated into the current locale, or null if `input` isn't a
-		// country name at all.
-		resolveCountryFromInput(input) {
-			const words = input.split(/\s+/);
-			for (const [index, word] of words.entries()) {
-				if (!isNaN(word) || word.length <= 3) continue;
-				const current_word = this.normalizeCountrySearchWord(words, index);
-				const canonicalKey = this.getCountryKeyFromUserInput(current_word);
-				if (canonicalKey) {
-					return this.$t(`countries.${canonicalKey}`);
+		// Waits until the user pauses, so half-typed words are not reported.
+		scheduleSearchTracking() {
+			clearTimeout(this.searchTrackingTimer);
+			this.searchTrackingTimer = setTimeout(() => {
+				const term = [...this.searchChips.map((c) => c.label), this.searchInput.trim()]
+					.filter(Boolean)
+					.join(" ");
+				if (!term || term === this.lastTrackedSearch || this.datatableLoading) return;
+				this.lastTrackedSearch = term;
+				track("exchange_search", { search_term: term, results: this.totalSearchExchanges });
+			}, 1500);
+		},
+		parseChips(input) {
+			const countryLabels = new Map();
+			for (const key of Object.keys(countriesNameEn)) {
+				const label = this.$t(`countries.${key}`);
+				for (const name of [countriesNameEn[key], countriesNameNo[key]]) {
+					if (name) countryLabels.set(name.toLowerCase(), label);
 				}
 			}
-			return null;
+			return parseSearch(input, { countryLabels, suggestions: this.allSuggestions });
 		},
-		resolveChipField(label) {
-			const lower = label.toLowerCase();
-			const match = this.allSuggestions.find(s => s.label.toLowerCase() === lower);
-			return match ? match.field : "text";
+		addSearchChips(input) {
+			for (const chip of this.parseChips(input)) {
+				if (!this.searchChips.some(existing => existing.label === chip.label)) {
+					this.searchChips.push(chip);
+				}
+			}
 		},
 		chipIcon(field) {
 			if (field === "country") return "mdi-earth";
@@ -1207,6 +1220,7 @@ export default {
 			};
 
 			if (!this.checkIfFavorite(enrichedCourse)) {
+				track("add_favorite");
 				this.favoriteCourses.push(enrichedCourse);
 			} else {
 				this.favoriteCourses = this.favoriteCourses.filter(
@@ -1262,80 +1276,6 @@ export default {
 
 			return null;
 		},
-		normalizeCountrySearchWord(words, index) {
-			const current = words[index]?.toLowerCase();
-			const next1 = words[index + 1]?.toLowerCase();
-			const next2 = words[index + 2]?.toLowerCase();
-
-			// English / Norwegian multi-word aliases
-			if (current === "south" && next1 === "korea") {
-				words.splice(index + 1, 1);
-				return this.locale === "no" ? "Sør-Korea" : "South Korea";
-			}
-
-			if (current === "south" && next1 === "africa") {
-				words.splice(index + 1, 1);
-				return this.locale === "no" ? "Sør-Afrika" : "South Africa";
-			}
-
-			if (current === "north" && next1 === "macedonia") {
-				words.splice(index + 1, 1);
-				return this.locale === "no" ? "Nord-Makedonia" : "North Macedonia";
-			}
-
-			if (current === "czech" && next1 === "republic") {
-				words.splice(index + 1, 1);
-				return this.locale === "no" ? "Tsjekkia" : "Czech Republic";
-			}
-
-			if (current === "faroe" && next1 === "islands") {
-				words.splice(index + 1, 1);
-				return this.locale === "no" ? "Færøyene" : "Faroe Islands";
-			}
-
-			if (current === "bosnia" && next1 === "and" && next2 === "herzegovina") {
-				words.splice(index + 1, 2);
-				return this.locale === "no" ? "Bosnia-Hercegovina" : "Bosnia and Herzegovina";
-			}
-
-			// Norwegian forms already combined
-			if (current === "sør-korea") {
-				return this.locale === "no" ? "Sør-Korea" : "South Korea";
-			}
-
-			if (current === "sør-afrika") {
-				return this.locale === "no" ? "Sør-Afrika" : "South Africa";
-			}
-
-			if (current === "nord-makedonia") {
-				return this.locale === "no" ? "Nord-Makedonia" : "North Macedonia";
-			}
-
-			if (current === "bosnia-hercegovina") {
-				return this.locale === "no" ? "Bosnia-Hercegovina" : "Bosnia and Herzegovina";
-			}
-
-			if (current === "færøyene") {
-				return this.locale === "no" ? "Færøyene" : "Faroe Islands";
-			}
-
-			// Normal translations
-			if (current === "afrika") {
-				return this.locale === "no" ? "Afrika" : "Africa";
-			}
-			if (current === "africa") {
-				return this.locale === "no" ? "Afrika" : "Africa";
-			}
-			if (current === "makedonia") {
-				return this.locale === "no" ? "Makedonia" : "Macedonia";
-			}
-			if (current === "macedonia") {
-				return this.locale === "no" ? "Makedonia" : "Macedonia";
-			}
-
-			// Fallback: leave word unchanged
-			return words[index];
-		},
 		async checkRouterParams() {
 			if (!this.$route || !this.$route.query) return;
 
@@ -1343,12 +1283,7 @@ export default {
 			if (search) {
 				const chips = search.split(',').map(s => s.trim()).filter(Boolean);
 				for (const chip of chips) {
-					const countryLabel = this.resolveCountryFromInput(chip);
-					const resolved = countryLabel || chip;
-					const field = countryLabel ? "country" : this.resolveChipField(resolved);
-					if (!this.searchChips.some(existing => existing.label === resolved)) {
-						this.searchChips.push({ label: resolved, field });
-					}
+					this.addSearchChips(chip);
 				}
 				this.updateSearchQuery();
 			}

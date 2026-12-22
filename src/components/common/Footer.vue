@@ -5,6 +5,9 @@
 				<span v-for="item in filteredLinks" :key="item.name" class="footer-link">
 					<router-link :to="item.link">{{ item.name }}</router-link>
 				</span>
+				<span class="footer-link">
+					<button type="button" class="cookie-link" @click="openConsent">{{ $t("consent.settings") }}</button>
+				</span>
 			</div>
 			<div class="footer-disclaimer">
 				{{ $t("homepage.disclaimer") }}
@@ -20,6 +23,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+import { bannerOpen } from "../../js/consent.js";
 
 export default {
 	data: () => ({
@@ -35,6 +39,11 @@ export default {
 			{ name: "nav.legalHeader", link: "/terms_and_conditions" },
 		],
 	}),
+	methods: {
+		openConsent() {
+			bannerOpen.value = true;
+		},
+	},
 	computed: {
 		...mapGetters(["isAuthenticated"]),
 		currentYear() {
@@ -101,6 +110,14 @@ export default {
 }
 
 .footer-link a:hover {
+	text-decoration: underline;
+}
+
+.cookie-link {
+	color: white;
+}
+
+.cookie-link:hover {
 	text-decoration: underline;
 }
 

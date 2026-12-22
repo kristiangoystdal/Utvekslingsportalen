@@ -3,6 +3,8 @@ import App from "./App.vue";
 import store from "./js/store";
 import vuetify from "./plugins/vuetify";
 import router from "./js/router.js";
+import { loadAnalytics } from "./js/consent.js";
+import { trackErrors } from "./js/analytics.js";
 import Vue3Toastify from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import i18n from "./js/i18n.js";
@@ -24,8 +26,12 @@ import "./assets/css/profile-card.css";
 import "./assets/css/custom-toastify.css";
 
 store.dispatch("fetchUser");
+loadAnalytics();
 
-createApp(App)
+const app = createApp(App);
+trackErrors(app);
+
+app
 	.use(store)
 	.use(vuetify)
 	.use(router)

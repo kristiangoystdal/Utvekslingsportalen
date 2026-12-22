@@ -111,6 +111,7 @@ import { refreshExchangesData } from "../../js/exchangesCache";
 import { getCoursesForExchange, clearCachedCourses } from "../../js/coursesCache";
 import { syncHomeInfoToUserExperiences } from "../../js/experiencesCache";
 
+import { track } from "../../js/analytics.js";
 import BasicInfoStep from "./BasicInfoStep.vue";
 import CoursesStep from "./CoursesStep.vue";
 import ReviewStep from "./ReviewStep.vue";
@@ -224,6 +225,9 @@ export default {
 		};
 	},
 	watch: {
+		step(step) {
+			track("exchange_form_step", { step });
+		},
 		async user(newUser) {
 			if (newUser && !this.adminMode) {
 				this.loadData();
@@ -844,6 +848,7 @@ export default {
 					this.userExchange = JSON.parse(JSON.stringify(cleanPayload));
 
 					toast.success(this.$t("notifications.exchangeUpdated"));
+					track("exchange_submitted");
 					try {
 						await syncHomeInfoToUserExperiences(auth.currentUser.uid, homeInfoSnapshot);
 					} catch (syncError) {
