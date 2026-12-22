@@ -1220,6 +1220,7 @@ export default {
 			};
 
 			if (!this.checkIfFavorite(enrichedCourse)) {
+				track("add_favorite");
 				this.favoriteCourses.push(enrichedCourse);
 			} else {
 				this.favoriteCourses = this.favoriteCourses.filter(

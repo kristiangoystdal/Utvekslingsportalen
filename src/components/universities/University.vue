@@ -135,6 +135,7 @@ import { getCoursesData } from "../../js/coursesCache";
 import { countPortalExchanges } from "../../js/portalUniversityStats";
 import { getExperiencesData } from "../../js/experiencesCache";
 import { rentSummary } from "../../js/housing";
+import { track } from "../../js/analytics.js";
 
 const EXTRA_COUNTRY_CODES = { "Costa Rica": "CR", Palestine: "PS" };
 
@@ -250,7 +251,7 @@ export default {
 					this.copied = true;
 					setTimeout(() => { this.copied = false; }, 2000);
 				}
-				window.gtag?.("event", "share", { content_type: "university", item_id: this.university });
+				track("share", { content_type: "university", item_id: this.university });
 			} catch (error) {
 				// AbortError means the user closed the share sheet.
 				if (error.name !== "AbortError") console.error("Could not share:", error);
@@ -259,6 +260,7 @@ export default {
 		async load() {
 			this.setTitle();
 			if (!this.info) return;
+			track("open_university", { country: this.country, university: this.university });
 
 			this.dbhLoading = true;
 			this.dbhError = false;

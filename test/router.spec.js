@@ -126,6 +126,10 @@ describe("router navigation guards", () => {
     expect(router.currentRoute.value.query.tab).toBe("exchange");
   });
 
+  it("redirects the old /last_opp address to the exchange form", () => {
+    expect(router.resolve("/last_opp").matched[0].redirect).toEqual({ path: "/profil", query: { tab: "exchange" } });
+  });
+
   it("redirects /erfaringer/ny straight to /profil", async () => {
     mockState.isAuthenticated = true;
     mockState.user = { uid: "user-1" };

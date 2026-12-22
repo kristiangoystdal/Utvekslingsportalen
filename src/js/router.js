@@ -42,6 +42,12 @@ const routes = [
     redirect: { path: '/profil', query: { tab: 'exchange' } },
   },
 
+  // Old upload page, still listed in Google.
+  {
+    path: '/last_opp',
+    redirect: { path: '/profil', query: { tab: 'exchange' } },
+  },
+
   {
     path: '/kontakt',
     name: 'Contact',
