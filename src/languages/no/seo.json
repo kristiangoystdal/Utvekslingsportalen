@@ -1,6 +1,10 @@
 {
+  "university": {
+    "title": "Utveksling til {name} – Utvekslingsportalen",
+    "description": "Utveksling til {name}: se fagbytter fra norske studenter og tall på hvor mange som har reist dit."
+  },
   "pageTitles": {
-    "Home": "Utvekslingsportalen",
+    "Home": "Utvekslingsportalen – utveksling for norske studenter",
     "Exchanges": "Utvekslinger",
     "Contact": "Kontakt oss",
     "Account": "Min profil",
