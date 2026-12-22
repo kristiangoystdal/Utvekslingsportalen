@@ -10,6 +10,7 @@ import { aliases } from "vuetify/iconsets/mdi";
 import { mdi as mdiSvg } from "vuetify/iconsets/mdi-svg";
 import {
   mdiClipboardCheckOutline,
+  mdiShareVariantOutline,
   mdiMapMarkerQuestionOutline,
   mdiTable,
   mdiScaleBalance,
@@ -126,6 +127,7 @@ import {
 
 const paths = {
   "mdi-clipboard-check-outline": mdiClipboardCheckOutline,
+  "mdi-share-variant-outline": mdiShareVariantOutline,
   "mdi-map-marker-question-outline": mdiMapMarkerQuestionOutline,
   "mdi-table": mdiTable,
   "mdi-scale-balance": mdiScaleBalance,
