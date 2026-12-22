@@ -1,8 +1,8 @@
 {
-  "title": "Informasjonskapsler",
-  "text": "Vil du la oss bruke Google Analytics til å se hvordan siden brukes, hva folk søker etter og hvor noe feiler? Det setter informasjonskapsler i nettleseren din. Siden virker like godt om du sier nei.",
+  "title": "Hjelp neste utvekslingsstudent 🌍",
+  "text": "Sier du ja til informasjonskapsler fra Google Analytics, ser vi hva folk leter etter og hvor noe feiler, så vi kan gjøre siden bedre.",
   "readMore": "Les mer",
-  "accept": "Godta",
-  "decline": "Avslå",
+  "accept": "Ja, jeg vil hjelpe",
+  "decline": "Nei takk",
   "settings": "Informasjonskapsler"
 }
