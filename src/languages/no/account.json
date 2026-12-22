@@ -1,0 +1,8 @@
+{
+  "delete": "Slett konto",
+  "deleteText": "Dette sletter kontoen din, utvekslingen, fagene og erfaringene dine. Det kan ikke angres.",
+  "confirm": "Slett alt",
+  "reauth": "Logg inn på nytt, og velg «Slett konto» igjen.",
+  "deleted": "Kontoen er slettet.",
+  "failed": "Kontoen kunne ikke slettes. Prøv igjen eller kontakt oss."
+}

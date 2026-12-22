@@ -82,6 +82,9 @@
 							<v-icon start size="16">mdi-logout</v-icon>
 							{{ $t("actions.signOut") }}
 						</v-btn>
+						<v-btn variant="text" size="small" block class="mt-1" @click="deleteAccountDialog = true">
+							{{ $t("account.delete") }}
+						</v-btn>
 					</div>
 				</div>
 			</div>
@@ -391,6 +394,21 @@
 			</v-card>
 		</v-dialog>
 
+		<!-- Delete Account confirmation -->
+		<v-dialog v-model="deleteAccountDialog" max-width="420">
+			<v-card rounded="xl">
+				<v-card-title class="pa-5 pb-2">{{ $t("account.delete") }}</v-card-title>
+				<v-card-text class="pa-5 pt-1 text-medium-emphasis">{{ $t("account.deleteText") }}</v-card-text>
+				<v-card-actions class="pa-4 pt-0 ga-2">
+					<v-spacer />
+					<v-btn variant="text" @click="deleteAccountDialog = false">{{ $t("actions.no") }}</v-btn>
+					<v-btn color="error" variant="tonal" :loading="deletingAccount" @click="confirmDeleteAccount">
+						{{ $t("account.confirm") }}
+					</v-btn>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
+
 		<!-- Delete Exchange confirmation -->
 		<v-dialog v-model="deleteExchangeDialog" max-width="420">
 			<v-card rounded="xl">
@@ -484,6 +502,7 @@ import { ref as dbRef, update } from "firebase/database";
 import homeUniversityJson from "../../data/homeUniversities.json";
 import { getStudiesForHomeUniversity } from "../../js/homeStudiesData.js";
 import FavoriteCourses from "./FavoriteCourses.vue";
+import { deleteAccount } from "../../js/deleteAccount";
 import { toast } from "vue3-toastify";
 import { getUserExperiences, deleteExperience } from "../../js/experiencesCache";
 import { getExchangesData, clearCachedExchanges } from "../../js/exchangesCache";
@@ -511,6 +530,8 @@ export default {
 			myExchange: null,
 			selectedExchange: null,
 			deleteExchangeDialog: false,
+			deleteAccountDialog: false,
+			deletingAccount: false,
 			deletingExchange: false,
 			localEditData: { displayName: "", email: "", homeUniversity: null, study: "" },
 			verificationDialog: false,
@@ -671,6 +692,25 @@ export default {
 				} catch (e) {
 					toast.error(this.$t("notifications.profileUpdateFailure"));
 				}
+			}
+		},
+		async confirmDeleteAccount() {
+			this.deletingAccount = true;
+			try {
+				const result = await deleteAccount(db, auth.currentUser);
+				if (result === "reauth") {
+					toast.info(this.$t("account.reauth"));
+					await this.signOut();
+					return;
+				}
+				toast.success(this.$t("account.deleted"));
+				this.$router.push("/");
+			} catch (error) {
+				console.error("Error deleting account:", error);
+				toast.error(this.$t("account.failed"));
+			} finally {
+				this.deletingAccount = false;
+				this.deleteAccountDialog = false;
 			}
 		},
 		async signOut() {
