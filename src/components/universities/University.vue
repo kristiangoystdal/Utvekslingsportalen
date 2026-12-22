@@ -230,7 +230,10 @@ export default {
 			return inst.inPortal && homeUniversities[inst.key] ? inst.key : inst.name;
 		},
 		setTitle() {
-			if (this.info) document.title = `${this.info.original_name} – Utvekslingsportalen`;
+			if (!this.info) return;
+			const params = { name: this.info.original_name };
+			document.title = this.$t("seo.university.title", params);
+			document.querySelector("meta[name='description']")?.setAttribute("content", this.$t("seo.university.description", params));
 		},
 		async load() {
 			this.setTitle();

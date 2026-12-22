@@ -1,4 +1,8 @@
 {
+  "university": {
+    "title": "Exchange at {name} – Utvekslingsportalen",
+    "description": "Exchange at {name}: see course matches from Norwegian students and how many have gone there."
+  },
   "pageTitles": {
     "Home": "Utvekslingsportalen",
     "Exchanges": "Exchanges",

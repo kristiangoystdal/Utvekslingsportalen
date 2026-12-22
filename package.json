@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "prebuild": "node scripts/seo/generateSitemap.js",
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest run",
