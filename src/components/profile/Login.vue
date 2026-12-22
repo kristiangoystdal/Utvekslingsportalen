@@ -74,6 +74,7 @@
 </template>
 
 <script>
+import { track } from "../../js/analytics.js";
 import { safeRedirect } from "../../js/safeRedirect";
 import { auth, provider } from "../../js/firebaseConfig";
 import { signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "firebase/auth";
@@ -107,6 +108,7 @@ export default {
 			try {
 				const result = await signInWithPopup(auth, provider);
 				const user = result.user;
+				track("login", { method: "google" });
 
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
@@ -120,6 +122,7 @@ export default {
 				const password = this.password;
 
 				await signInWithEmailAndPassword(auth, email, password);
+				track("login", { method: "email" });
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email sign-in:", error);
@@ -159,6 +162,7 @@ export default {
 				await this.createUserProfile(user);
 
 				toast.success(this.$t("notifications.registerSuccess"));
+				track("sign_up", { method: "email" });
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email registration:", error);

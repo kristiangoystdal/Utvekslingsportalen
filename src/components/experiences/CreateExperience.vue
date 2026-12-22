@@ -155,6 +155,7 @@ import { ref as dbRef, update } from "firebase/database";
 import { getExchangesData } from "../../js/exchangesCache";
 import { getCoursesForExchange } from "../../js/coursesCache";
 import { createExperience, updateExperience, getExperienceById } from "../../js/experiencesCache";
+import { track } from "../../js/analytics.js";
 import universitiesData from "../../data/universities.json";
 import countriesInformation from "../../data/countriesInformation.json";
 import { defaultCurrency, normalizeHousing, validateHousing } from "../../js/housing";
@@ -398,6 +399,7 @@ export default {
 				} else {
 					await createExperience(experienceData);
 					toast.success(this.$t("notifications.experienceCreated"));
+					track("experience_submitted");
 				}
 
 				// Admin-mode edits belong to another user's report — don't sync this

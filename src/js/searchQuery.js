@@ -4,7 +4,7 @@
 // match, not the exact phrase. Country names (also multi-word ones) become
 // country chips, and input that is exactly a suggestion stays whole.
 
-const FILLER_WORDS = new Set(["i", "in", "på", "og", "and"]);
+const FILLER_WORDS = new Set(["i", "in", "på", "og", "and", "of"]);
 const MAX_COUNTRY_WORDS = 3;
 
 // countryLabels: Map of lowercased country name (any language) -> label in the
@@ -44,4 +44,14 @@ export function parseSearch(input, { countryLabels, suggestions = [] }) {
     i += used;
   }
   return chips;
+}
+
+// All course names and codes on an exchange row, lowercased, for searching.
+export function courseSearchText(item) {
+  return Object.values(item?.courses || {})
+    .flat()
+    .flatMap((c) => [c?.courseName, c?.courseCode, c?.replacedCourseName, c?.replacedCourseCode])
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 }

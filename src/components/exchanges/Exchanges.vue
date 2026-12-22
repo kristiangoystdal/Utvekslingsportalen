@@ -430,7 +430,8 @@ import { getCoursesData } from "../../js/coursesCache";
 import { getExperiencesData } from "../../js/experiencesCache";
 import placeholderFlag from "../../assets/images/placeholder_flag.png";
 import { fuzzyMatch } from "../../js/fuzzyMatch.js";
-import { parseSearch } from "../../js/searchQuery.js";
+import { parseSearch, courseSearchText } from "../../js/searchQuery.js";
+import { track } from "../../js/analytics.js";
 
 export default {
 	setup() {
@@ -489,17 +490,28 @@ export default {
 		this.updateScreenWidth();
 	},
 	beforeUnmount() {
+		clearTimeout(this.searchTrackingTimer);
 		window.removeEventListener("resize", this.updateScreenWidth);
 	},
 	watch: {
 		searchInput() {
 			this.highlightedIndex = -1;
+			this.currentPage = 1;
+			this.scheduleSearchTracking();
+		},
+		"searchChips.length"() {
+			this.currentPage = 1;
+			this.scheduleSearchTracking();
 		},
 		locale(newLocale, oldLocale) {
 			this.fetchExchangeData();
 			this.getValuesFromDatabase();
 		},
 		async expanded(newVal, oldVal) {
+			for (const id of newVal.filter((v) => !oldVal.includes(v))) {
+				const row = this.exchangeList.find((e) => e.id === id);
+				if (row) track("open_exchange", { country: row.countryKey, university: row.universityKey });
+			}
 			if (newVal != null && newVal.length != oldVal.length && newVal.length > 0) {
 				const exchangesString = newVal.join(",");
 				this.$router.replace({ query: { ...this.$route.query, r: exchangesString } });
@@ -683,7 +695,12 @@ export default {
 			return this.searchChips.length > 0;
 		},
 		filteredExchangeList() {
-			if (this.searchChips.length === 0) return this.exchangeList;
+			// Filter while typing too, not only after Enter.
+			const typed = this.searchInput.trim().length >= 3
+				? this.parseChips(this.searchInput)
+				: [];
+			const chips = [...this.searchChips, ...typed];
+			if (chips.length === 0) return this.exchangeList;
 
 			// Country/university chips only match their own field (not
 			// secondCountry, study, etc.) and OR together within their own
@@ -692,7 +709,7 @@ export default {
 			// (typed free text, study names) keeps the old AND-narrowing
 			// fuzzy match across the row.
 			const groups = { country: [], university: [], text: [] };
-			for (const chip of this.searchChips) {
+			for (const chip of chips) {
 				const bucket = groups[chip.field] ? chip.field : "text";
 				groups[bucket].push(chip.label.toLowerCase());
 			}
@@ -721,7 +738,12 @@ export default {
 						.map(key => (item[key] != null ? String(item[key]) : ""))
 						.join(" ")
 						.toLowerCase();
-					const allMatch = groups.text.every(t => fuzzyMatch(rowText, t));
+					// Course names and codes match exactly, without typo
+					// tolerance: there are too many of them to guess between.
+					const courseText = courseSearchText(item);
+					const allMatch = groups.text.every(
+						t => fuzzyMatch(rowText, t) || courseText.includes(t)
+					);
 					if (!allMatch) return false;
 				}
 
@@ -879,7 +901,19 @@ export default {
 				this.updateSearchQuery();
 			}
 		},
-		addSearchChips(input) {
+		// Waits until the user pauses, so half-typed words are not reported.
+		scheduleSearchTracking() {
+			clearTimeout(this.searchTrackingTimer);
+			this.searchTrackingTimer = setTimeout(() => {
+				const term = [...this.searchChips.map((c) => c.label), this.searchInput.trim()]
+					.filter(Boolean)
+					.join(" ");
+				if (!term || term === this.lastTrackedSearch || this.datatableLoading) return;
+				this.lastTrackedSearch = term;
+				track("exchange_search", { search_term: term, results: this.totalSearchExchanges });
+			}, 1500);
+		},
+		parseChips(input) {
 			const countryLabels = new Map();
 			for (const key of Object.keys(countriesNameEn)) {
 				const label = this.$t(`countries.${key}`);
@@ -887,7 +921,10 @@ export default {
 					if (name) countryLabels.set(name.toLowerCase(), label);
 				}
 			}
-			for (const chip of parseSearch(input, { countryLabels, suggestions: this.allSuggestions })) {
+			return parseSearch(input, { countryLabels, suggestions: this.allSuggestions });
+		},
+		addSearchChips(input) {
+			for (const chip of this.parseChips(input)) {
 				if (!this.searchChips.some(existing => existing.label === chip.label)) {
 					this.searchChips.push(chip);
 				}
