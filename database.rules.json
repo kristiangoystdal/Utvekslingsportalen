@@ -4,50 +4,83 @@
       ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 320"
+        }
       }
     },
-
     "exchanges": {
       ".read": "true",
       "$uid": {
-        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        "university": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "secondUniversity": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "homeUniversity": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "study": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "country": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "secondCountry": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        }
       },
-      ".indexOn": ["country", "university", "study", "numSemesters"]
+      ".indexOn": [
+        "country",
+        "university",
+        "study",
+        "numSemesters"
+      ]
     },
-
     "courses": {
       ".read": "true",
       "$uid": {
         ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)"
       }
     },
-
     "faq": {
       ".read": "true",
       ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
     },
-
     "admins": {
       ".read": "auth != null",
       ".write": "root.child('admins').child(auth.uid).val() === true"
     },
-
     "uploads": {
       "$uid": {
         ".read": "$uid === auth.uid",
         ".write": "$uid === auth.uid"
       }
     },
-
     "experiences": {
       ".read": "true",
-      ".indexOn": ["authorId", "university", "country", "status"],
+      ".indexOn": [
+        "authorId",
+        "university",
+        "country",
+        "status"
+      ],
       "$experienceId": {
-        ".write": "auth != null && ((!data.exists() && newData.child('authorId').val() === auth.uid) || (data.exists() && data.child('authorId').val() === auth.uid) || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && ((!data.exists() && newData.child('authorId').val() === auth.uid) || (data.exists() && data.child('authorId').val() === auth.uid && (!newData.exists() || newData.child('authorId').val() === auth.uid)) || root.child('admins').child(auth.uid).val() === true)",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "content": {
+          ".validate": "newData.isString() && newData.val().length <= 50000"
+        }
       }
     },
-
     "url_tokens": {
       ".read": false,
       ".write": false

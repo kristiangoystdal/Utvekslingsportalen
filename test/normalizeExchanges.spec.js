@@ -17,6 +17,20 @@ describe("normalizeExchanges", () => {
     expect(out.a.sameUniversity).toBe(true);
   });
 
+  it("merges study programme variants", () => {
+    const out = normalizeExchanges({
+      a: { study: "Psykologi (Bachelor)" },
+      b: { study: "psykologi bachelor" },
+      c: { study: "Lektor 8–13" },
+      d: { study: "Industriell økonomi" },
+      e: { study: "Industriell økonomi" },
+      f: { study: "Industriell Økonomi" },
+    });
+    expect(out.b.study).toBe("Psykologi (Bachelor)");
+    expect(out.c.study).toBe("Lektor 8-13");
+    expect(out.f.study).toBe("Industriell økonomi");
+  });
+
   it("leaves real split exchanges alone", () => {
     const out = normalizeExchanges({ a: { sameUniversity: false, secondUniversity: "X" } });
     expect(out.a.sameUniversity).toBe(false);

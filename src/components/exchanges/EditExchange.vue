@@ -101,6 +101,7 @@
 </template>
 
 <script>
+import { normalizeStudy } from "../../js/normalizeExchanges";
 import { mapGetters } from "vuex";
 import { db, auth } from "../../js/firebaseConfig";
 import { ref as dbRef, get, update } from "firebase/database";
@@ -718,6 +719,7 @@ export default {
 
 			// Normalize country values before cleaning
 			payload.country = this.getCountryKey(payload.country);
+			payload.study = normalizeStudy(payload.study);
 
 			if (payload.sameUniversity) {
 				payload.secondUniversity = null;
@@ -744,6 +746,8 @@ export default {
 					const cleanedCourse = {};
 
 					for (const [courseKey, value] of Object.entries(course)) {
+						// Leftovers that are not course fields.
+						if (courseKey === "exchangeID" || /^\d+$/.test(courseKey)) continue;
 						if (typeof value === "string") {
 							const trimmed = value.trim();
 							if (trimmed !== "" && trimmed !== "null") {
