@@ -1,5 +1,5 @@
-// Analytics cookies require consent, so Google Analytics is only loaded after
-// the visitor has accepted.
+// Analytics cookies require consent. Without it Google Analytics only counts page
+// views, without cookies. Accepting adds cookies and events (see analytics.js).
 import { ref } from "vue";
 
 const GA_ID = "G-31CD94Y5G7";
@@ -17,13 +17,18 @@ export const consent = ref(read()); // "yes", "no" or null (not asked)
 export const bannerOpen = ref(consent.value === null);
 
 export function loadAnalytics() {
-  if (consent.value !== "yes" || window.gtag) return;
+  if (window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
   };
   window.gtag("js", new Date());
-  window.gtag("config", GA_ID);
+  const cookieless = {
+    client_storage: "none",
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  };
+  window.gtag("config", GA_ID, consent.value === "yes" ? {} : cookieless);
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -42,6 +47,7 @@ function deleteAnalyticsCookies() {
 }
 
 export function setConsent(value) {
+  const withdrawn = consent.value === "yes" && value !== "yes";
   consent.value = value;
   bannerOpen.value = false;
   try {
@@ -49,12 +55,11 @@ export function setConsent(value) {
   } catch {
     // Without storage the question is simply asked again next visit.
   }
-  if (value === "yes") {
-    loadAnalytics();
-  } else if (window.gtag) {
-    // Withdrawn: stop the loaded script by reloading without it.
-    window[`ga-disable-${GA_ID}`] = true;
+  if (withdrawn) {
+    // Reload, so Google Analytics starts again without cookies and events.
     deleteAnalyticsCookies();
     window.location.reload();
+  } else {
+    loadAnalytics();
   }
 }

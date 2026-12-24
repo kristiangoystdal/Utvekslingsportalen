@@ -1,15 +1,20 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { track, cleanMessage } from "../src/js/analytics.js";
+import { consent } from "../src/js/consent.js";
 import { courseSearchText, parseSearch } from "../src/js/searchQuery.js";
 
 afterEach(() => {
   delete window.gtag;
+  consent.value = null;
 });
 
 describe("analytics", () => {
   it("does nothing without gtag, and forwards events with it", () => {
     expect(() => track("x")).not.toThrow();
     window.gtag = vi.fn();
+    track("exchange_search", { results: 0 });
+    expect(window.gtag).not.toHaveBeenCalled();
+    consent.value = "yes";
     track("exchange_search", { results: 0 });
     expect(window.gtag).toHaveBeenCalledWith("event", "exchange_search", { results: 0 });
   });

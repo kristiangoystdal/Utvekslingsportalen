@@ -1,6 +1,9 @@
-// Thin wrapper around gtag, so a blocked or missing script never breaks the app.
+import { consent } from "./consent.js";
+
+// Events are only sent with consent. The wrapper also means a blocked or missing
+// script never breaks the app.
 export function track(name, params = {}) {
-  if (typeof window.gtag === "function") {
+  if (consent.value === "yes" && typeof window.gtag === "function") {
     window.gtag("event", name, params);
   }
 }

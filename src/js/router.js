@@ -203,7 +203,7 @@ router.beforeEach(async (to, from, next) => {
   next();
 });
 
-// Page views are not sent from here: gtag("config") in index.html counts the
+// Page views are not sent from here: gtag("config") in consent.js counts the
 // first load, and GA4 enhanced measurement counts history changes.
 router.afterEach((to) => {
   updatePageMeta(to.name);
