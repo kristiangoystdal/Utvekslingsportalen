@@ -10,24 +10,31 @@ describe("consent", () => {
     delete window.gtag;
   });
 
-  it("loads nothing before the visitor has answered", async () => {
+  const config = () => Array.from(window.dataLayer.find((a) => a[0] === "config"))[2];
+
+  beforeEach(() => {
+    delete window.dataLayer;
+  });
+
+  it("counts without cookies before the visitor has answered", async () => {
     const { loadAnalytics, bannerOpen } = await import("../src/js/consent.js");
     loadAnalytics();
     expect(bannerOpen.value).toBe(true);
-    expect(script()).toBeNull();
+    expect(script()).not.toBeNull();
+    expect(config().client_storage).toBe("none");
   });
 
-  it("loads analytics after accept, and remembers it", async () => {
+  it("uses cookies after accept, and remembers it", async () => {
     const { setConsent } = await import("../src/js/consent.js");
     setConsent("yes");
-    expect(script()).not.toBeNull();
+    expect(config()).toEqual({});
     expect(localStorage.getItem("analyticsConsent")).toBe("yes");
   });
 
-  it("loads nothing after decline", async () => {
+  it("stays without cookies after decline", async () => {
     const { setConsent, bannerOpen } = await import("../src/js/consent.js");
     setConsent("no");
-    expect(script()).toBeNull();
+    expect(config().client_storage).toBe("none");
     expect(bannerOpen.value).toBe(false);
   });
 });
