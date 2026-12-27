@@ -2,7 +2,7 @@
 // description and link preview, since Facebook, Messenger, Slack and the like
 // do not run JavaScript. Firebase serves dist/faq.html on /faq ("cleanUrls").
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SITE = "https://utvekslingsportalen.no";
@@ -49,19 +49,25 @@ function render(html, { title, description }, url) {
   return html.replace("</head>", () => `<link rel="canonical" href="${escape(url)}" />\n</head>`);
 }
 
+const dist = fileURLToPath(new URL("dist/", root));
 const template = read("dist/index.html");
 const urls = [...read("public/sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)]
   .map((match) => match[1].replace(/&amp;/g, "&").replace(/&apos;/g, "'"));
 
+// A "/" inside a name is %2F in the address. Depending on whether the server
+// decodes it, the file is looked up as "A%2FB.html" or "A/B.html", so both are written.
 let written = 0;
 for (const url of urls) {
   const path = url.slice(SITE.length);
   const meta = path !== "/" && metaFor(path);
+  if (!meta) continue;
   const parts = path.slice(1).split("/").map(decodeURIComponent);
-  if (!meta || parts.some((part) => part.includes("/"))) continue;
-  const file = new URL(`dist/${parts.join("/").replace(/\?/g, "%3F").replace(/#/g, "%23")}.html`, root);
-  mkdirSync(dirname(fileURLToPath(file)), { recursive: true });
-  writeFileSync(file, render(template, meta, url));
+  const names = new Set([parts.map((part) => part.replace(/\//g, "%2F")).join("/"), parts.join("/")]);
+  for (const name of names) {
+    const file = join(dist, `${name}.html`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, render(template, meta, url));
+  }
   written++;
 }
 console.log(`pages: ${written} of ${urls.length} URLs`);
