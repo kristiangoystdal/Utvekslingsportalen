@@ -19,7 +19,7 @@
 					<p v-if="inAppBrowser" class="in-app-note">{{ $t("auth.inAppBrowser") }}</p>
 					<template v-else>
 						<v-btn class="action-btn google-btn" variant="outlined" @click="loginWithGoogle">
-							<v-icon left class="icon-spacing">mdi-google</v-icon>
+							<img class="icon-spacing" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" />
 							{{ $t("auth.continueWithGoogle") }}
 						</v-btn>
 						<p class="google-terms">
