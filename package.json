@@ -33,7 +33,7 @@
     "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@types/node": "^25.0.1",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vitest/ui": "^4.1.0",
     "@vue/test-utils": "^2.4.6",
