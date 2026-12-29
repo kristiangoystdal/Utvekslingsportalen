@@ -4,6 +4,12 @@
 		<p class="page-summary">
 			{{ $t("exchanges.info") }}
 		</p>
+		<p class="page-summary share-prompt">
+			{{ $t("homepage.shareQuestion") }}
+			<router-link :to="{ path: '/profil', query: { tab: 'exchange' } }" @click="track('share_click', { from: 'exchanges' })">
+				{{ $t("homepage.shareLink") }}
+			</router-link>
+		</p>
 	</div>
 
 	<br />
@@ -809,6 +815,7 @@ export default {
 		},
 	},
 	methods: {
+		track,
 		async loadExperiences() {
 			this.experiences = await getExperiencesData();
 		},
@@ -1395,6 +1402,12 @@ export default {
 </script>
 
 <style>
+.share-prompt a {
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .search-chip-container {
 	display: flex;
 	flex-wrap: wrap;

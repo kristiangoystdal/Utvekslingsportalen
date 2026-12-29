@@ -19,12 +19,12 @@
 			<p v-if="popularCountries.length" class="hero-popular">
 				<span>{{ $t("homepage.popular") }}</span>
 				<router-link v-for="country in popularCountries" :key="country" class="filter-pill"
-					:to="{ name: 'Exchanges', query: { search: country } }">{{ country }}</router-link>
+					:to="{ name: 'Exchanges', query: { search: country } }" @click="track('popular_country', { country })">{{ country }}</router-link>
 			</p>
 
 			<p class="hero-share">
 				{{ $t("homepage.shareQuestion") }}
-				<router-link :to="{ path: '/profil', query: { tab: 'exchange' } }">
+				<router-link :to="{ path: '/profil', query: { tab: 'exchange' } }" @click="track('share_click', { from: 'home' })">
 					{{ $t("homepage.shareLink") }}
 				</router-link>
 			</p>
@@ -73,6 +73,7 @@ import { db, auth } from "../../js/firebaseConfig.js";
 import { getFlagUrl } from '../../js/i18nHelpers';
 
 import { getExchangesData } from "../../js/exchangesCache";
+import { track } from "../../js/analytics.js";
 import { getExchangeIdsWithCourses } from "../../js/coursesCache";
 
 // Destination universities of an exchange (two when the semesters were split).
@@ -225,12 +226,14 @@ export default {
 		},
 		search() {
 			const text = this.searchText.trim();
+			if (text) track("home_search", { search_term: text });
 			this.$router.push(text ? { name: "Exchanges", query: { search: text } } : { name: "Exchanges" });
 		},
 		goToRoute(route) {
 			this.$router.push(route);
 		},
-		getFlagUrl
+		getFlagUrl,
+		track
 	},
 };
 </script>
