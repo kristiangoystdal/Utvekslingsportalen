@@ -46,7 +46,7 @@
 							</button>
 						</div>
 						<br />
-						<v-btn class="action-btn" color="primary" dark type="submit">
+						<v-btn class="action-btn" color="primary" variant="outlined" type="submit">
 							{{ $t("actions.signIn") }}
 						</v-btn>
 					</v-form>
@@ -72,7 +72,7 @@
 							</template>
 						</v-checkbox>
 
-						<v-btn class="action-btn" color="primary" dark type="submit" :disabled="!isFormValid">
+						<v-btn class="action-btn" color="primary" variant="outlined" type="submit" :disabled="!isFormValid">
 							{{ $t("actions.register") }}
 						</v-btn>
 					</v-form>
