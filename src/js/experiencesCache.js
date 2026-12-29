@@ -107,7 +107,8 @@ export async function createExperience(experienceData) {
 export async function updateExperience(experienceId, experienceData) {
   const db = getDatabase();
   const existing = await getExperienceById(experienceId);
-  await set(dbRef(db, `experiences/${experienceId}`), {
+  // update, not set: the votes on the report must survive an edit.
+  await update(dbRef(db, `experiences/${experienceId}`), {
     ...experienceData,
     status: existing?.status ?? "published",
     createdAt: existing?.createdAt ?? Date.now(),

@@ -88,11 +88,13 @@ describe("experiencesCache", () => {
     dbState.get.mockResolvedValue(
       snapshot(true, { status: "pending", createdAt: 123, title: "Old" })
     );
-    dbState.set.mockResolvedValue();
+    dbState.update.mockResolvedValue();
 
     await updateExperience("id1", { title: "New" });
 
-    expect(dbState.set).toHaveBeenCalledWith(
+    // update() leaves the helpful votes in place.
+    expect(dbState.set).not.toHaveBeenCalled();
+    expect(dbState.update).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ status: "pending", createdAt: 123, title: "New" })
     );

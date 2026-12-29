@@ -123,7 +123,14 @@
           ".validate": "newData.isString() && newData.val().length <= 10000"
         },
         "helpfulCount": {
-          ".validate": "root.child('admins').child(auth.uid).val() === true || (newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() + 1 : 1))"
+          ".write": "auth != null && data.parent().child('authorId').exists() && ((!data.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulCount').val() === (data.parent().child('helpfulCount').exists() ? data.parent().child('helpfulCount').val() + 1 : 1)) || (data.parent().child('helpfulVotes').child(auth.uid).exists() && !newData.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulCount').val() === data.parent().child('helpfulCount').val() - 1))",
+          ".validate": "root.child('admins').child(auth.uid).val() === true || (newData.isNumber() && newData.val() >= 0 && ((data.exists() && newData.val() === data.val()) || ((!data.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulCount').val() === (data.parent().child('helpfulCount').exists() ? data.parent().child('helpfulCount').val() + 1 : 1)) || (data.parent().child('helpfulVotes').child(auth.uid).exists() && !newData.parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().child('helpfulCount').val() === data.parent().child('helpfulCount').val() - 1))))"
+        },
+        "helpfulVotes": {
+          "$voter": {
+            ".write": "auth != null && auth.uid === $voter && data.parent().parent().child('authorId').exists() && ((!data.parent().parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().parent().child('helpfulCount').val() === (data.parent().parent().child('helpfulCount').exists() ? data.parent().parent().child('helpfulCount').val() + 1 : 1)) || (data.parent().parent().child('helpfulVotes').child(auth.uid).exists() && !newData.parent().parent().child('helpfulVotes').child(auth.uid).exists() && newData.parent().parent().child('helpfulCount').val() === data.parent().parent().child('helpfulCount').val() - 1))",
+            ".validate": "newData.val() === true"
+          }
         }
       }
     },

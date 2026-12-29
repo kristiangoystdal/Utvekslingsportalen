@@ -3,6 +3,12 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const update = vi.fn();
 const deleteUser = vi.fn();
 vi.mock("firebase/auth", () => ({ deleteUser }));
+const deleteObject = vi.fn();
+vi.mock("firebase/storage", () => ({
+  ref: (_, path) => path,
+  listAll: async (path) => ({ items: [`${path}/a.pdf`] }),
+  deleteObject,
+}));
 vi.mock("firebase/database", () => ({ ref: () => "root", update }));
 vi.mock("../src/js/experiencesCache", () => ({ getUserExperiences: async () => ({ e1: {} }) }));
 vi.mock("../src/js/exchangesCache", () => ({ clearCachedExchanges: () => {} }));
@@ -26,5 +32,13 @@ describe("deleteAccount", () => {
       ["courses/u1", "exchanges/u1", "experiences/e1", "uploads/u1", "users/u1"]
     );
     expect(deleteUser).toHaveBeenCalled();
+    expect(deleteObject).toHaveBeenCalledWith("uploads/u1/a.pdf");
+  });
+
+  it("keeps the account if a file cannot be removed", async () => {
+    deleteObject.mockRejectedValueOnce(new Error("offline"));
+    await expect(deleteAccount({}, user(1000))).rejects.toThrow("offline");
+    expect(update).not.toHaveBeenCalled();
+    expect(deleteUser).not.toHaveBeenCalled();
   });
 });
