@@ -10,6 +10,9 @@
         },
         "email": {
           ".validate": "newData.isString() && newData.val().length <= 320"
+        },
+        "$other": {
+          ".validate": "!newData.isString() || newData.val().length <= 1000"
         }
       }
     },
@@ -34,6 +37,9 @@
         },
         "secondCountry": {
           ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "$other": {
+          ".validate": "!newData.isString() || newData.val().length <= 1000"
         }
       },
       ".indexOn": [
@@ -46,7 +52,14 @@
     "courses": {
       ".read": "true",
       "$uid": {
-        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)"
+        ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        "$semester": {
+          "$course": {
+            "$field": {
+              ".validate": "!newData.isString() || newData.val().length <= 5000"
+            }
+          }
+        }
       }
     },
     "faq": {
@@ -54,13 +67,34 @@
       ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
     },
     "admins": {
-      ".read": "auth != null",
-      ".write": "root.child('admins').child(auth.uid).val() === true"
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
     },
     "uploads": {
       "$uid": {
         ".read": "$uid === auth.uid",
-        ".write": "$uid === auth.uid"
+        ".write": "$uid === auth.uid",
+        "filename": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "url": {
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "comment": {
+          ".validate": "newData.isString() && newData.val().length <= 5000"
+        },
+        "storagePath": {
+          ".validate": "newData.isString() && newData.val().beginsWith('uploads/' + $uid + '/')"
+        },
+        "uploadedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "experiences": {
@@ -78,6 +112,18 @@
         },
         "content": {
           ".validate": "newData.isString() && newData.val().length <= 50000"
+        },
+        "status": {
+          ".validate": "root.child('admins').child(auth.uid).val() === true || (data.exists() ? newData.val() === data.val() : newData.val() === 'published')"
+        },
+        "authorName": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "tips": {
+          ".validate": "newData.isString() && newData.val().length <= 10000"
+        },
+        "helpfulCount": {
+          ".validate": "root.child('admins').child(auth.uid).val() === true || (newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() + 1 : 1))"
         }
       }
     },

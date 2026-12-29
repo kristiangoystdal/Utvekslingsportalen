@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /uploads/{userId}/{file} {
+      // Only the owner can fetch or list. The link e-mailed on upload has its
+      // own access token and keeps working.
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+                            && request.auth.uid == userId
+                            && request.resource.size < 10 * 1024 * 1024
+                            && request.resource.contentType.matches('image/png|image/jpeg|application/pdf');
+      allow delete: if request.auth != null
+                    && request.auth.uid == userId;
+    }
+  }
+}
