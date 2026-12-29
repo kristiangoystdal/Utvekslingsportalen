@@ -1,5 +1,6 @@
 import { deleteUser } from "firebase/auth";
 import { ref as dbRef, update } from "firebase/database";
+import { ref as storageRef, listAll, deleteObject } from "firebase/storage";
 import { getUserExperiences } from "./experiencesCache";
 import { clearCachedExchanges } from "./exchangesCache";
 import { clearCachedCourses } from "./coursesCache";
@@ -13,7 +14,7 @@ export function hasRecentLogin(user, now = Date.now()) {
 
 // Removes the user's content and then the login. Returns "reauth" without
 // touching anything if the user has to log in again first.
-export async function deleteAccount(db, user) {
+export async function deleteAccount(db, user, storage) {
   if (!hasRecentLogin(user)) return "reauth";
 
   const uid = user.uid;
@@ -26,6 +27,10 @@ export async function deleteAccount(db, user) {
   for (const id of Object.keys((await getUserExperiences(uid)) || {})) {
     paths[`experiences/${id}`] = null;
   }
+
+  // Uploaded files first: if this fails, the account is still there to retry.
+  const { items } = await listAll(storageRef(storage, `uploads/${uid}`));
+  await Promise.all(items.map((item) => deleteObject(item)));
 
   await update(dbRef(db), paths);
   clearCachedExchanges();

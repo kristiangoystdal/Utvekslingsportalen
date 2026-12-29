@@ -496,7 +496,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapGetters } from "vuex";
-import { auth, db } from "../../js/firebaseConfig";
+import { auth, db, storage } from "../../js/firebaseConfig";
 import { signOut, sendEmailVerification, sendPasswordResetEmail } from "firebase/auth";
 import { ref as dbRef, update } from "firebase/database";
 import homeUniversityJson from "../../data/homeUniversities.json";
@@ -697,7 +697,7 @@ export default {
 		async confirmDeleteAccount() {
 			this.deletingAccount = true;
 			try {
-				const result = await deleteAccount(db, auth.currentUser);
+				const result = await deleteAccount(db, auth.currentUser, storage);
 				if (result === "reauth") {
 					toast.info(this.$t("account.reauth"));
 					await this.signOut();
