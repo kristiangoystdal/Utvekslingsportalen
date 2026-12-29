@@ -303,7 +303,9 @@ export default {
 }
 
 .google-terms {
+	margin-top: 12px;
 	text-align: center;
+	line-height: 1.5;
 }
 
 .google-terms a {
@@ -329,7 +331,7 @@ export default {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	margin: 12px 0;
+	margin: 20px 0 16px;
 }
 
 .or-text {
@@ -338,11 +340,14 @@ export default {
 	white-space: nowrap;
 }
 
-.google-btn {
-	border-color: var(--third-color, #dbe2ef);
-	color: var(--text-color, #333);
+.action-btn.google-btn {
+	min-height: 48px;
+	margin: 8px 0 0;
+	border: 1px solid #747775;
+	background: #fff;
+	color: #1f1f1f;
 	text-transform: none;
-	font-weight: 500;
+	font-weight: 600;
 }
 
 /* --- MOBILE RESPONSIVE --- */
