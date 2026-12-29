@@ -1,8 +1,9 @@
 <template>
 	<div>
-		<h1 v-if="login" class="sr-only">{{ $t("auth.loginTitle") }}</h1>
-		<h1 v-else class="sr-only">{{ $t("auth.registerTitle") }}</h1>
-		<br />
+		<div class="auth-intro">
+			<h1 class="sr-only">{{ login ? $t("auth.loginTitle") : $t("auth.registerTitle") }}</h1>
+			<p class="auth-reason">{{ reason }}</p>
+		</div>
 		<div class="login-container">
 			<v-card class="auth-card" elevation="1">
 				<div class="auth-tabs">
@@ -15,15 +16,34 @@
 				</div>
 
 				<v-card-text>
+					<p v-if="inAppBrowser" class="in-app-note">{{ $t("auth.inAppBrowser") }}</p>
+					<template v-else>
+						<v-btn class="action-btn google-btn" variant="outlined" @click="loginWithGoogle">
+							<v-icon left class="icon-spacing">mdi-google</v-icon>
+							{{ $t("auth.continueWithGoogle") }}
+						</v-btn>
+						<p class="google-terms">
+							{{ $t("auth.googleTerms") }}
+							<a href="/terms_and_conditions" target="_blank" rel="noopener noreferrer">{{ $t("auth.termsAndConditions") }}</a>
+						</p>
+					</template>
+
+					<div class="or-divider">
+						<v-divider></v-divider>
+						<span class="or-text">{{ $t("auth.or") }}</span>
+						<v-divider></v-divider>
+					</div>
+
 					<v-form v-if="login" @submit.prevent="loginWithEmail">
-						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required variant="outlined" hide-details></v-text-field>
+						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required variant="outlined" hide-details
+							autocomplete="username"></v-text-field>
 						<br />
 						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required variant="outlined"
-							hide-details></v-text-field>
+							hide-details autocomplete="current-password"></v-text-field>
 						<div class="forgot-password-wrapper">
-							<span @click.prevent="sendResetPasswordEmail" class="forgot-password-link">
+							<button type="button" @click="sendResetPasswordEmail" class="forgot-password-link">
 								{{ $t("auth.forgotPassword") }}
-							</span>
+							</button>
 						</div>
 						<br />
 						<v-btn class="action-btn" color="primary" dark type="submit">
@@ -38,8 +58,8 @@
 						<v-text-field :label="$t('auth.email')" v-model="email" type="email" required variant="outlined" hide-details
 							autocomplete="username" />
 						<br />
-						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required variant="outlined" hide-details
-							autocomplete="new-password" />
+						<v-text-field :label="$t('auth.password')" v-model="password" type="password" required variant="outlined"
+							:hint="$t('auth.passwordHint')" persistent-hint autocomplete="new-password" />
 
 						<v-checkbox v-model="acceptTerms" required>
 							<template #label>
@@ -57,16 +77,6 @@
 						</v-btn>
 					</v-form>
 
-					<div class="or-divider">
-						<v-divider></v-divider>
-						<span class="or-text">{{ $t("auth.or") }}</span>
-						<v-divider></v-divider>
-					</div>
-
-					<v-btn class="action-btn google-btn" variant="outlined" @click="loginWithGoogle">
-						<v-icon left class="icon-spacing">mdi-google</v-icon>
-						{{ $t("auth.continueWithGoogle") }}
-					</v-btn>
 				</v-card-text>
 			</v-card>
 		</div>
@@ -76,6 +86,7 @@
 <script>
 import { track } from "../../js/analytics.js";
 import { safeRedirect } from "../../js/safeRedirect";
+import { authErrorKey, isInAppBrowser } from "../../js/authHelpers";
 import { auth, provider } from "../../js/firebaseConfig";
 import { signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "firebase/auth";
 import { getDatabase, ref, set } from "firebase/database"; // ✅ new imports for Realtime Database
@@ -93,9 +104,14 @@ export default {
 			password: "",
 			login: true,
 			acceptTerms: false,
+			inAppBrowser: isInAppBrowser(navigator.userAgent),
 		};
 	},
 	computed: {
+		reason() {
+			const redirect = String(this.$route.query.redirect || "");
+			return this.$t(redirect.includes("tab=exchange") ? "auth.reasonExchange" : "auth.reason");
+		},
 		isFormValid() {
 			const isPasswordValid = this.password.length >= 6 && this.password.length <= 50;
 			const isEmailValid = EMAIL_REGEX.test(this.email);
@@ -113,7 +129,7 @@ export default {
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during sign-in:", error);
-				toast.error(this.$t("notifications.loginFailure"));
+				this.showAuthError(error, "notifications.loginFailure");
 			}
 		},
 		async loginWithEmail() {
@@ -126,7 +142,7 @@ export default {
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email sign-in:", error);
-				toast.error(this.$t("notifications.loginFailure"));
+				this.showAuthError(error, "notifications.loginFailure");
 			}
 		},
 		async registerWithEmail() {
@@ -166,8 +182,12 @@ export default {
 				this.$router.push(safeRedirect(this.$route.query.redirect));
 			} catch (error) {
 				console.error("Error during email registration:", error);
-				toast.error(this.$t("errors.registerFailure"));
+				this.showAuthError(error, "errors.registerFailure");
 			}
+		},
+		showAuthError(error, fallback) {
+			const key = authErrorKey(error?.code, fallback);
+			if (key) toast.error(this.$t(key));
 		},
 		async createUserProfile(user) {
 			try {
@@ -255,23 +275,46 @@ export default {
 	margin-right: 8px;
 }
 
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	border: 0;
-}
-
 .forgot-password-wrapper {
 	text-align: right;
 	margin-top: 10px;
 }
 
+.auth-intro {
+	text-align: center;
+	margin: 0 auto 8px;
+	max-width: 420px;
+	padding: 0 16px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+}
+
+.auth-reason,
+.google-terms,
+.in-app-note {
+	font-size: 0.85rem;
+	color: #4b5563;
+}
+
+.google-terms {
+	text-align: center;
+}
+
+.google-terms a {
+	color: rgb(var(--v-theme-primary));
+	text-decoration: underline;
+}
+
 .forgot-password-link {
+	background: transparent;
+	border: none;
+	padding: 0;
 	color: var(--second-color);
 	text-decoration: none;
 	cursor: pointer;
@@ -286,7 +329,7 @@ export default {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	margin: 20px 0;
+	margin: 12px 0;
 }
 
 .or-text {

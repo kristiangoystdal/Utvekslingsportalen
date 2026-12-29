@@ -34,5 +34,8 @@
   "userDeleteFailure": "Feil ved sletting av bruker",
   "userDeleted": "Bruker slettet",
   "verificationEmailFailure": "Kunne ikke sende verifiseringsmail. Kontakt oss hvis problemet vedvarer",
-  "verificationEmailSuccess": "En verifiseringsmail er sendt til din e-postadresse."
+  "verificationEmailSuccess": "En verifiseringsmail er sendt til din e-postadresse.",
+  "wrongCredentials": "Feil e-post eller passord.",
+  "emailInUse": "Det finnes allerede en konto med denne e-posten. Logg inn i stedet.",
+  "tooManyRequests": "For mange forsøk. Vent litt og prøv igjen."
 }
