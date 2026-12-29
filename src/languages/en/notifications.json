@@ -34,5 +34,8 @@
   "userDeleteFailure": "Failed to delete user",
   "userDeleted": "User deleted",
   "verificationEmailFailure": "Could not send verification email. Please contact us if the problem persists",
-  "verificationEmailSuccess": "A verification email has been sent to your email address."
+  "verificationEmailSuccess": "A verification email has been sent to your email address.",
+  "wrongCredentials": "Wrong email or password.",
+  "emailInUse": "An account with this email already exists. Log in instead.",
+  "tooManyRequests": "Too many attempts. Wait a little and try again."
 }
