@@ -4,7 +4,7 @@
 	university pages, DBH numbers are never added to the portal's own counts.
 -->
 <template>
-	<div class="destination-page">
+	<div class="destination-page" :class="{ 'no-courses': noCourses }">
 		<router-link class="back-link" :to="{ name: isSchool ? 'Schools' : 'Countries' }">
 			<v-icon size="small">mdi-arrow-left</v-icon>
 			{{ $t(isSchool ? "destination.allSchools" : "destination.allCountries") }}
@@ -23,7 +23,7 @@
 				</p>
 			</header>
 
-			<section class="section">
+			<section class="section courses-section">
 				<h2>{{ $t("destination.coursesHeading") }}</h2>
 				<p v-if="portalLoading" class="muted">…</p>
 				<p v-else-if="portalError" class="muted">{{ $t("destination.coursesError") }}</p>
@@ -51,7 +51,7 @@
 				</v-btn>
 			</section>
 
-			<section v-if="universities.length" class="section">
+			<section v-if="universities.length" class="section universities-section">
 				<h2>{{ $t("destination.universitiesHeading") }}</h2>
 				<ol class="rank-list">
 					<li v-for="u in universities" :key="u.label">
@@ -182,6 +182,10 @@ export default {
 				? s.homeUniversity === this.item.fullName
 				: s.country === this.item.key));
 		},
+		// With nothing shared yet, the page leads with the universities instead.
+		noCourses() {
+			return !this.portalLoading && !this.portalError && !this.courses.length && this.universities.length > 0;
+		},
 		shownCourses() {
 			return this.showAll ? this.courses : this.courses.slice(0, 8);
 		},
@@ -260,6 +264,26 @@ export default {
 	margin: 0 auto;
 	padding: 8px 16px 32px;
 	text-align: left;
+}
+.no-courses {
+	display: flex;
+	flex-direction: column;
+}
+.no-courses > * {
+	order: 3;
+}
+.no-courses > .back-link {
+	order: 0;
+	align-self: flex-start;
+}
+.no-courses > header {
+	order: 1;
+}
+.no-courses > .universities-section {
+	order: 2;
+}
+.no-courses > .section {
+	margin: 8px 0;
 }
 .back-link {
 	display: inline-flex;

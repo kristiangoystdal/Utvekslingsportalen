@@ -12,7 +12,7 @@
 		</p>
 	</div>
 
-	<br />
+	<div class="section-gap"></div>
 
 	<!-- Search Summary -->
 	<div class="search-summary" :style="{ visibility: datatableLoading ? 'hidden' : 'visible' }">
@@ -71,7 +71,7 @@
 		</div>
 	</div>
 
-	<br />
+	<div class="section-gap"></div>
 
 	<!-- Data Table -->
 	<div v-if="!isMobile">
@@ -242,7 +242,7 @@
 
 			<!-- Expand button with an accessible name -->
 			<template v-slot:item.study="{ item }">
-				<div>{{ item.study }}</div>
+				<div class="mobile-row-study">{{ item.study }}</div>
 				<div class="mobile-row-meta">{{ mobileMeta(item) }}</div>
 			</template>
 
@@ -614,6 +614,7 @@ export default {
 				{
 					align: "start",
 					key: "country",
+					width: "40px",
 				},
 				{
 					title: this.$t("database.university"),
@@ -1895,6 +1896,42 @@ body {
 </style>
 
 <style scoped>
+.mobile-row-study {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.section-gap {
+	height: 24px;
+}
+
+/* Less space above and inside the table, so more exchanges fit on a phone. */
+@media (max-width: 768px) {
+	.section-gap {
+		height: 8px;
+	}
+
+	.fixed-table {
+		margin-top: 0;
+	}
+
+	.fixed-table :deep(thead th) {
+		height: 36px !important;
+	}
+}
+.fixed-table :deep(th),
+.fixed-table :deep(td:not(#coursesStyle)) {
+	padding: 4px 6px !important;
+	line-height: 1.3;
+}
+
+.fixed-table :deep(.v-data-table-column--no-padding),
+.fixed-table :deep(.v-data-table__td--expanded-row) {
+	padding: 0 !important;
+}
+
 .mobile-row-meta {
 	font-size: 0.75rem;
 	opacity: 0.65;
