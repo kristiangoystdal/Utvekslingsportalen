@@ -5,6 +5,7 @@ import vuetify from "./plugins/vuetify";
 import router from "./js/router.js";
 import { loadAnalytics } from "./js/consent.js";
 import { trackErrors } from "./js/analytics.js";
+import { trackInteractions } from "./js/interactions.js";
 import Vue3Toastify from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import i18n from "./js/i18n.js";
@@ -30,6 +31,7 @@ loadAnalytics();
 
 const app = createApp(App);
 trackErrors(app);
+trackInteractions(router);
 
 app
 	.use(store)
