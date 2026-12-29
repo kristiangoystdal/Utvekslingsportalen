@@ -2,19 +2,24 @@
 	<div>
 		<div class="footer-icons">
 			<router-link class="footer-icon" to="/" :aria-label="$t('nav.homeHeader')" @click="removeDropdowns">
-				<v-icon size="30px">mdi-home</v-icon>
+				<v-icon size="26px">mdi-home</v-icon>
+				<span class="bar-label">{{ $t("nav.homeHeader") }}</span>
 			</router-link>
 			<router-link class="footer-icon" to="/utvekslinger" :aria-label="$t('nav.programHeader')" @click="removeDropdowns">
-				<v-icon size="30px">mdi-airplane-search</v-icon>
+				<v-icon size="26px">mdi-airplane-search</v-icon>
+				<span class="bar-label">{{ $t("nav.programHeader") }}</span>
 			</router-link>
 			<a class="footer-icon" :aria-label="$t('nav.menuHeader')" @click="toggleMenu">
-				<v-icon size="30px">mdi-menu</v-icon>
+				<v-icon size="26px">mdi-menu</v-icon>
+				<span class="bar-label">{{ $t("nav.menuHeader") }}</span>
 			</a>
 			<router-link class="footer-icon" to="/erfaringer" :aria-label="$t('nav.experiencesHeader')" @click="removeDropdowns">
-				<v-icon size="30px">mdi-file-document-outline</v-icon>
+				<v-icon size="26px">mdi-file-document-outline</v-icon>
+				<span class="bar-label">{{ $t("nav.experiencesHeader") }}</span>
 			</router-link>
 			<router-link class="footer-icon" to="/profil" :aria-label="$t('nav.profileHeader')" @click="removeDropdowns">
-				<v-icon size="30px">mdi-account</v-icon>
+				<v-icon size="26px">mdi-account</v-icon>
+				<span class="bar-label">{{ $t("nav.profileHeader") }}</span>
 			</router-link>
 		</div>
 
@@ -109,6 +114,20 @@ export default {
 	color: var(--second-color);
 	height: 7vh;
 	text-decoration: none;
+}
+
+.footer-icons > .footer-icon {
+	flex: 1;
+	min-width: 0;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.footer-icons .bar-label {
+	font-size: 11px;
+	line-height: 1.2;
+	margin: 2px 0 0;
+	white-space: nowrap;
 }
 
 .footer-icon v-icon {

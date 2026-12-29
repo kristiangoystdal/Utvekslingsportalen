@@ -28,7 +28,7 @@ function readOptOut() {
   }
 }
 
-export const optedOut = readOptOut();
+export let optedOut = readOptOut();
 export const consent = ref(read()); // "yes", "no" or null (not asked)
 export const bannerOpen = ref(!optedOut && consent.value === null);
 
@@ -60,6 +60,20 @@ function deleteAnalyticsCookies() {
       document.cookie = `${name}=; Max-Age=0; path=/${d}`;
     }
   }
+}
+
+// Called when the admin signs in: from then on this browser is not counted.
+export function optOutDevice() {
+  optedOut = true;
+  bannerOpen.value = false;
+  // Stops a Google Analytics script that has already loaded.
+  window[`ga-disable-${GA_ID}`] = true;
+  try {
+    localStorage.setItem(OPT_OUT_KEY, "1");
+  } catch {
+    // Without storage it only lasts until the page is closed.
+  }
+  deleteAnalyticsCookies();
 }
 
 export function setConsent(value) {

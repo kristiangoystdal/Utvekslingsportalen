@@ -59,4 +59,14 @@ describe("consent", () => {
     expect(script()).not.toBeNull();
     window.history.replaceState(null, "", "/");
   });
+
+  it("stops counting a device when the admin signs in", async () => {
+    const { loadAnalytics, optOutDevice, bannerOpen } = await import("../src/js/consent.js");
+    loadAnalytics();
+    optOutDevice();
+    expect(window["ga-disable-G-31CD94Y5G7"]).toBe(true);
+    expect(localStorage.getItem("analyticsOptOut")).toBe("1");
+    expect(bannerOpen.value).toBe(false);
+    delete window["ga-disable-G-31CD94Y5G7"];
+  });
 });

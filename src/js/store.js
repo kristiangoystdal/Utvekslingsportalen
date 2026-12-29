@@ -1,6 +1,7 @@
 // src/js/store.js
 import { createStore } from 'vuex';
 import { auth, db } from './firebaseConfig.js';
+import { optOutDevice } from './consent.js';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ref as dbRef, get, set } from 'firebase/database';
 
@@ -30,6 +31,7 @@ const store = createStore({
       if (unsubscribeAuth) return authReadyPromise;
       unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
         if (user) {
+          if (user.uid === import.meta.env.VITE_ADMIN_USER_ID) optOutDevice();
           commit('setUser', { uid: user.uid, email: user.email, displayName: user.displayName, photoURL: user.photoURL, emailVerified: user.emailVerified });
           const userDocRef = dbRef(db, `users/${user.uid}`);
           const userDoc = await get(userDocRef);
