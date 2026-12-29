@@ -37,4 +37,26 @@ describe("consent", () => {
     expect(config().client_storage).toBe("none");
     expect(bannerOpen.value).toBe(false);
   });
+
+  it("never loads analytics on an opted-out device", async () => {
+    window.history.replaceState(null, "", "/?ikkespor");
+    let mod = await import("../src/js/consent.js");
+    mod.loadAnalytics();
+    expect(script()).toBeNull();
+    expect(mod.bannerOpen.value).toBe(false);
+
+    // Remembered on the next visit, without the parameter.
+    window.history.replaceState(null, "", "/");
+    vi.resetModules();
+    mod = await import("../src/js/consent.js");
+    mod.setConsent("yes");
+    expect(script()).toBeNull();
+
+    window.history.replaceState(null, "", "/?spor");
+    vi.resetModules();
+    mod = await import("../src/js/consent.js");
+    mod.loadAnalytics();
+    expect(script()).not.toBeNull();
+    window.history.replaceState(null, "", "/");
+  });
 });

@@ -13,11 +13,27 @@ function read() {
   }
 }
 
+// Keeps our own devices out of the statistics: open any page with ?ikkespor to
+// switch Google Analytics off in this browser, and ?spor to switch it back on.
+const OPT_OUT_KEY = "analyticsOptOut";
+
+function readOptOut() {
+  const params = new URLSearchParams(window.location.search);
+  try {
+    if (params.has("ikkespor")) localStorage.setItem(OPT_OUT_KEY, "1");
+    if (params.has("spor")) localStorage.removeItem(OPT_OUT_KEY);
+    return localStorage.getItem(OPT_OUT_KEY) === "1";
+  } catch {
+    return params.has("ikkespor");
+  }
+}
+
+export const optedOut = readOptOut();
 export const consent = ref(read()); // "yes", "no" or null (not asked)
-export const bannerOpen = ref(consent.value === null);
+export const bannerOpen = ref(!optedOut && consent.value === null);
 
 export function loadAnalytics() {
-  if (window.gtag) return;
+  if (optedOut || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
