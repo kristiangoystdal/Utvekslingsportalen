@@ -11,15 +11,33 @@
 
 			<form class="hero-search" role="search" @submit.prevent="search">
 				<v-icon class="hero-search-icon" aria-hidden="true">mdi-magnify</v-icon>
-				<input v-model="searchText" type="search" class="hero-search-input"
-					:placeholder="$t('homepage.searchPlaceholder')" :aria-label="$t('homepage.searchPlaceholder')" />
+				<input v-model="searchText" type="search" class="hero-search-input" role="combobox" autocomplete="off"
+					aria-autocomplete="list" aria-controls="hero-suggestions" :aria-expanded="showSuggestions"
+					:aria-activedescendant="highlighted >= 0 ? `hero-suggestion-${highlighted}` : undefined"
+					:placeholder="$t('homepage.searchPlaceholder')" :aria-label="$t('homepage.searchPlaceholder')"
+					@focus="searchFocused = true" @blur="searchFocused = false" @input="onSearchInput"
+					@keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.esc="searchFocused = false" />
 				<button type="submit" class="hero-search-button">{{ $t("homepage.searchButton") }}</button>
+				<ul v-show="showSuggestions" id="hero-suggestions" class="hero-suggestions" role="listbox">
+					<li v-for="(s, i) in matches" :id="`hero-suggestion-${i}`" :key="s.label" role="option"
+						:aria-selected="i === highlighted" :class="{ highlighted: i === highlighted }"
+						@mousedown.prevent="pick(s)">
+						<span>{{ s.label }}</span>
+						<span class="hero-suggestion-type">{{ s.type }}</span>
+					</li>
+				</ul>
 			</form>
 
 			<p v-if="popularCountries.length" class="hero-popular">
 				<span>{{ $t("homepage.popular") }}</span>
 				<router-link v-for="country in popularCountries" :key="country" class="filter-pill"
 					:to="{ name: 'Exchanges', query: { search: country } }" @click="track('popular_country', { country })">{{ country }}</router-link>
+			</p>
+
+			<p v-if="popularStudies.length" class="hero-popular">
+				<span>{{ $t("homepage.popularStudies") }}</span>
+				<router-link v-for="study in popularStudies" :key="study.name" class="filter-pill" :title="study.name"
+					:to="{ name: 'Exchanges', query: { search: study.name } }" @click="track('popular_study', { study: study.name })">{{ study.label }}</router-link>
 			</p>
 
 			<p class="hero-share">
@@ -74,6 +92,7 @@ import { getFlagUrl } from '../../js/i18nHelpers';
 
 import { getExchangesData } from "../../js/exchangesCache";
 import { track } from "../../js/analytics.js";
+import { buildSuggestions, filterSuggestions, shortStudy } from "../../js/homeSuggestions.js";
 import { getExchangeIdsWithCourses } from "../../js/coursesCache";
 
 // Destination universities of an exchange (two when the semesters were split).
@@ -111,6 +130,9 @@ export default {
 			countriesToHighlight: [],
 			stats: null,
 			searchText: "",
+			searchFocused: false,
+			highlighted: -1,
+			searchValues: { countries: [], universities: [], studies: [] },
 			topCountries: [],
 			topStudyPrograms: [],
 			countriesInfo: countriesInformation,
@@ -125,6 +147,32 @@ export default {
 		},
 		popularCountries() {
 			return this.topCountriesTranslated.slice(0, 4).map((c) => c.name);
+		},
+		popularStudies() {
+			// Same programme at different levels gives the same short name.
+			const byLabel = new Map();
+			for (const { name } of this.topStudyPrograms) {
+				const label = shortStudy(name);
+				if (!byLabel.has(label)) byLabel.set(label, { name, label });
+			}
+			return [...byLabel.values()].slice(0, 4);
+		},
+		matches() {
+			const suggestions = buildSuggestions(
+				{
+					...this.searchValues,
+					countries: this.searchValues.countries.map((c) => this.$t(`countries.${c}`)),
+				},
+				{
+					country: this.$t("database.country"),
+					university: this.$t("database.university"),
+					study: this.$t("database.study"),
+				},
+			);
+			return filterSuggestions(suggestions, this.searchText);
+		},
+		showSuggestions() {
+			return this.searchFocused && this.matches.length > 0;
 		},
 		statItems() {
 			return [
@@ -213,6 +261,12 @@ export default {
 					studyPrograms: Object.keys(studyProgramsCount).length,
 				};
 
+				this.searchValues = {
+					countries: [...allCountries],
+					universities: [...allUniversities],
+					studies: Object.keys(studyProgramsCount),
+				};
+
 				this.topCountries = topN(countriesCount, 10);
 				this.topStudyPrograms = topN(studyProgramsCount, 10);
 
@@ -224,7 +278,23 @@ export default {
 				console.error("Error fetching values from database:", error);
 			}
 		},
+		onSearchInput() {
+			this.searchFocused = true;
+			this.highlighted = -1;
+		},
+		move(step) {
+			const last = this.matches.length - 1;
+			this.highlighted = Math.max(-1, Math.min(last, this.highlighted + step));
+		},
+		pick(suggestion) {
+			track("home_search", { search_term: suggestion.label });
+			this.$router.push({ name: "Exchanges", query: { search: suggestion.label } });
+		},
 		search() {
+			if (this.showSuggestions && this.matches[this.highlighted]) {
+				this.pick(this.matches[this.highlighted]);
+				return;
+			}
 			const text = this.searchText.trim();
 			if (text) track("home_search", { search_term: text });
 			this.$router.push(text ? { name: "Exchanges", query: { search: text } } : { name: "Exchanges" });
@@ -401,6 +471,7 @@ export default {
 }
 
 .hero-search {
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -447,6 +518,42 @@ export default {
 .hero-search-button:focus-visible {
 	outline: 2px solid var(--first-color);
 	outline-offset: 2px;
+}
+
+.hero-suggestions {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+	z-index: 20;
+	margin: 0;
+	padding: 6px 0;
+	list-style: none;
+	text-align: left;
+	background: #fff;
+	border: 1px solid var(--third-color, #dbe2ef);
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(17, 45, 78, 0.14);
+}
+
+.hero-suggestions li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 9px 18px;
+	cursor: pointer;
+	color: var(--first-color);
+}
+
+.hero-suggestions li:hover,
+.hero-suggestions li.highlighted {
+	background: rgba(var(--third-color-rgb), 0.6);
+}
+
+.hero-suggestion-type {
+	flex-shrink: 0;
+	font-size: 0.8rem;
+	color: #6b7280;
 }
 
 .hero-popular {

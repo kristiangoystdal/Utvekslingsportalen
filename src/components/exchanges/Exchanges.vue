@@ -489,9 +489,11 @@ export default {
 	},
 	async created() {
 		await this.loadExchangeData();
+		// The lists must be ready before the search in the URL is read, or a
+		// study name from a link is split into single words.
+		await this.getValuesFromDatabase();
 		await Promise.all([
 			this.fetchExchangeData(),
-			this.getValuesFromDatabase(),
 			this.loadFavoriteCourses(),
 			this.loadExperiences(),
 		]);
