@@ -28,16 +28,10 @@
 				</ul>
 			</form>
 
-			<p v-if="popularCountries.length" class="hero-popular">
+			<p v-if="popular.length" class="hero-popular">
 				<span>{{ $t("homepage.popular") }}</span>
-				<router-link v-for="country in popularCountries" :key="country" class="filter-pill"
-					:to="{ name: 'Exchanges', query: { search: country } }" @click="track('popular_country', { country })">{{ country }}</router-link>
-			</p>
-
-			<p v-if="popularStudies.length" class="hero-popular">
-				<span>{{ $t("homepage.popularStudies") }}</span>
-				<router-link v-for="study in popularStudies" :key="study.name" class="filter-pill" :title="study.name"
-					:to="{ name: 'Exchanges', query: { search: study.name } }" @click="track('popular_study', { study: study.name })">{{ study.label }}</router-link>
+				<router-link v-for="item in popular" :key="item.search" class="filter-pill" :title="item.search"
+					:to="{ name: 'Exchanges', query: { search: item.search } }" @click="track(item.event, item.params)">{{ item.label }}</router-link>
 			</p>
 
 			<p class="hero-share">
@@ -134,6 +128,7 @@ export default {
 			highlighted: -1,
 			searchValues: { countries: [], universities: [], studies: [] },
 			topCountries: [],
+			topUniversities: [],
 			topStudyPrograms: [],
 			countriesInfo: countriesInformation,
 		};
@@ -145,17 +140,24 @@ export default {
 		locale() {
 			return this.$i18n.locale === "en" ? "en-GB" : "nb-NO";
 		},
-		popularCountries() {
-			return this.topCountriesTranslated.slice(0, 4).map((c) => c.name);
-		},
-		popularStudies() {
+		// Two countries, universities and studies, mixed in one row.
+		popular() {
+			const countries = this.topCountries.slice(0, 2).map(({ name }) => {
+				const country = this.$t(`countries.${name}`);
+				return { label: country, search: country, event: "popular_country", params: { country } };
+			});
+			const universities = this.topUniversities.slice(0, 2).map(({ name }) => ({
+				label: name, search: name, event: "popular_university", params: { university: name },
+			}));
 			// Same programme at different levels gives the same short name.
-			const byLabel = new Map();
+			const studies = [];
 			for (const { name } of this.topStudyPrograms) {
 				const label = shortStudy(name);
-				if (!byLabel.has(label)) byLabel.set(label, { name, label });
+				if (studies.length < 2 && !studies.some((s) => s.label === label)) {
+					studies.push({ label, search: name, event: "popular_study", params: { study: name } });
+				}
 			}
-			return [...byLabel.values()].slice(0, 4);
+			return [0, 1].flatMap((i) => [countries[i], universities[i], studies[i]]).filter(Boolean);
 		},
 		matches() {
 			const suggestions = buildSuggestions(
@@ -267,6 +269,14 @@ export default {
 					studies: Object.keys(studyProgramsCount),
 				};
 
+				const universityCount = {};
+				for (const exchange of exchangesList) {
+					for (const uni of destinationUniversities(exchange)) {
+						const name = uni.split("(")[0].trim();
+						universityCount[name] = (universityCount[name] || 0) + 1;
+					}
+				}
+				this.topUniversities = topN(universityCount, 2);
 				this.topCountries = topN(countriesCount, 10);
 				this.topStudyPrograms = topN(studyProgramsCount, 10);
 
