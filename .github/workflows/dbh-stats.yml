@@ -52,7 +52,7 @@ jobs:
         run: npm run dbh:map
 
       - name: Upload unmatched report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dbh-unmatched-report
           path: scripts/dbh/output/unmatched-report.md
