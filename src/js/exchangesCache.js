@@ -1,6 +1,8 @@
 import { getDatabase, ref as dbRef, child, get } from "firebase/database";
+import { useSnapshot, fetchSnapshot, readStored, writeStored, clearStored } from "./publicData.js";
 import { normalizeExchanges } from "./normalizeExchanges.js";
 
+const STORED_KEY = "exchanges_snapshot_v1";
 const CACHE_KEY = "exchanges_cache_v1";
 const CACHE_TIME_KEY = "exchanges_cache_time_v1";
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
@@ -37,16 +39,24 @@ export function writeCachedExchanges(data) {
 }
 
 export function clearCachedExchanges() {
+  clearStored(STORED_KEY);
   sessionStorage.removeItem(CACHE_KEY);
   sessionStorage.removeItem(CACHE_TIME_KEY);
 }
 
-export async function getExchangesData() {
-  const cached = readCachedExchanges();
+// live: skip the snapshot and read the database.
+export async function getExchangesData({ live = false } = {}) {
+  const snapshotMode = !live && (await useSnapshot());
+  const cached = snapshotMode ? readStored(STORED_KEY) : readCachedExchanges();
 
-  if (cached) {
-    console.log("Loaded exchanges from sessionStorage cache");
-    return normalizeExchanges(cached);
+  if (cached) return normalizeExchanges(cached);
+
+  if (snapshotMode) {
+    const data = await fetchSnapshot("exchanges");
+    if (data) {
+      writeStored(STORED_KEY, data);
+      return normalizeExchanges(data);
+    }
   }
 
   const db = getDatabase();
@@ -58,14 +68,13 @@ export async function getExchangesData() {
   }
 
   const exchanges = snapshot.val();
-  writeCachedExchanges(exchanges);
-
-  console.log("Loaded exchanges from Firebase");
+  if (snapshotMode) writeStored(STORED_KEY, exchanges);
+  else writeCachedExchanges(exchanges);
 
   return normalizeExchanges(exchanges);
 }
 
 export async function refreshExchangesData() {
   clearCachedExchanges();
-  return await getExchangesData();
+  return await getExchangesData({ live: true });
 }

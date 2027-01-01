@@ -1,6 +1,8 @@
 import { getDatabase, ref as dbRef, child, get } from "firebase/database";
+import { useSnapshot, fetchSnapshot, readStored, writeStored, clearStored } from "./publicData.js";
 import { getExchangesData } from "./exchangesCache.js";
 
+const STORED_KEY = "courses_snapshot_v1";
 const CACHE_KEY = "courses_cache_v1";
 const CACHE_TIME_KEY = "courses_cache_time_v1";
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
@@ -37,16 +39,24 @@ export function writeCachedCourses(data) {
 }
 
 export function clearCachedCourses() {
+  clearStored(STORED_KEY);
   sessionStorage.removeItem(CACHE_KEY);
   sessionStorage.removeItem(CACHE_TIME_KEY);
 }
 
-export async function getCoursesData() {
-  const cached = readCachedCourses();
+// live: skip the snapshot and read the database.
+export async function getCoursesData({ live = false } = {}) {
+  const snapshotMode = !live && (await useSnapshot());
+  const cached = snapshotMode ? readStored(STORED_KEY) : readCachedCourses();
 
-  if (cached) {
-    console.log("Loaded courses from sessionStorage cache");
-    return cached;
+  if (cached) return cached;
+
+  if (snapshotMode) {
+    const data = await fetchSnapshot("courses");
+    if (data) {
+      writeStored(STORED_KEY, data);
+      return data;
+    }
   }
 
   const db = getDatabase();
@@ -58,16 +68,15 @@ export async function getCoursesData() {
   }
 
   const courses = snapshot.val();
-  writeCachedCourses(courses);
-
-  console.log("Loaded courses from Firebase");
+  if (snapshotMode) writeStored(STORED_KEY, courses);
+  else writeCachedCourses(courses);
 
   return courses;
 }
 
 export async function refreshCoursesData() {
   clearCachedCourses();
-  return await getCoursesData();
+  return await getCoursesData({ live: true });
 }
 
 export async function getCoursesForExchange(exchangeId) {
@@ -146,6 +155,11 @@ export async function getExchangeIdsWithCourses() {
   }
 
   try {
+    if (await useSnapshot()) {
+      const snapshotIds = await fetchSnapshot("course-ids");
+      if (snapshotIds) return new Set(snapshotIds);
+    }
+
     const base = import.meta.env.VITE_FIREBASE_DATABASE_URL.replace(/\/$/, "");
     const res = await fetch(`${base}/courses.json?shallow=true`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
